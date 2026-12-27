@@ -1,0 +1,2498 @@
+[
+ {
+  "type": "svg",
+  "in": "folder-nj-qa-small.svg",
+  "out": "_png/folder-nj-qa-16.png",
+  "size": 16
+ },
+ {
+  "type": "svg",
+  "in": "folder-nj-qa-small.svg",
+  "out": "_png/folder-nj-qa-20.png",
+  "size": 20
+ },
+ {
+  "type": "svg",
+  "in": "folder-nj-qa-small.svg",
+  "out": "_png/folder-nj-qa-24.png",
+  "size": 24
+ },
+ {
+  "type": "svg",
+  "in": "folder-nj-qa-small.svg",
+  "out": "_png/folder-nj-qa-28.png",
+  "size": 28
+ },
+ {
+  "type": "svg",
+  "in": "folder-nj-qa-small.svg",
+  "out": "_png/folder-nj-qa-30.png",
+  "size": 30
+ },
+ {
+  "type": "svg",
+  "in": "folder-nj-qa-small.svg",
+  "out": "_png/folder-nj-qa-32.png",
+  "size": 32
+ },
+ {
+  "type": "svg",
+  "in": "folder-nj-qa.svg",
+  "out": "_png/folder-nj-qa-36.png",
+  "size": 36
+ },
+ {
+  "type": "svg",
+  "in": "folder-nj-qa.svg",
+  "out": "_png/folder-nj-qa-40.png",
+  "size": 40
+ },
+ {
+  "type": "svg",
+  "in": "folder-nj-qa.svg",
+  "out": "_png/folder-nj-qa-42.png",
+  "size": 42
+ },
+ {
+  "type": "svg",
+  "in": "folder-nj-qa.svg",
+  "out": "_png/folder-nj-qa-48.png",
+  "size": 48
+ },
+ {
+  "type": "svg",
+  "in": "folder-nj-qa.svg",
+  "out": "_png/folder-nj-qa-56.png",
+  "size": 56
+ },
+ {
+  "type": "svg",
+  "in": "folder-nj-qa.svg",
+  "out": "_png/folder-nj-qa-60.png",
+  "size": 60
+ },
+ {
+  "type": "svg",
+  "in": "folder-nj-qa.svg",
+  "out": "_png/folder-nj-qa-64.png",
+  "size": 64
+ },
+ {
+  "type": "svg",
+  "in": "folder-nj-qa.svg",
+  "out": "_png/folder-nj-qa-72.png",
+  "size": 72
+ },
+ {
+  "type": "svg",
+  "in": "folder-nj-qa.svg",
+  "out": "_png/folder-nj-qa-80.png",
+  "size": 80
+ },
+ {
+  "type": "svg",
+  "in": "folder-nj-qa.svg",
+  "out": "_png/folder-nj-qa-84.png",
+  "size": 84
+ },
+ {
+  "type": "svg",
+  "in": "folder-nj-qa.svg",
+  "out": "_png/folder-nj-qa-96.png",
+  "size": 96
+ },
+ {
+  "type": "svg",
+  "in": "folder-nj-qa.svg",
+  "out": "_png/folder-nj-qa-112.png",
+  "size": 112
+ },
+ {
+  "type": "svg",
+  "in": "folder-nj-qa.svg",
+  "out": "_png/folder-nj-qa-120.png",
+  "size": 120
+ },
+ {
+  "type": "svg",
+  "in": "folder-nj-qa.svg",
+  "out": "_png/folder-nj-qa-128.png",
+  "size": 128
+ },
+ {
+  "type": "svg",
+  "in": "folder-nj-qa.svg",
+  "out": "_png/folder-nj-qa-144.png",
+  "size": 144
+ },
+ {
+  "type": "svg",
+  "in": "folder-nj-qa.svg",
+  "out": "_png/folder-nj-qa-160.png",
+  "size": 160
+ },
+ {
+  "type": "svg",
+  "in": "folder-nj-qa.svg",
+  "out": "_png/folder-nj-qa-168.png",
+  "size": 168
+ },
+ {
+  "type": "svg",
+  "in": "folder-nj-qa.svg",
+  "out": "_png/folder-nj-qa-192.png",
+  "size": 192
+ },
+ {
+  "type": "svg",
+  "in": "folder-nj-qa.svg",
+  "out": "_png/folder-nj-qa-224.png",
+  "size": 224
+ },
+ {
+  "type": "svg",
+  "in": "folder-nj-qa.svg",
+  "out": "_png/folder-nj-qa-256.png",
+  "size": 256
+ },
+ {
+  "type": "svg",
+  "in": "folder-hub-small.svg",
+  "out": "_png/folder-hub-16.png",
+  "size": 16
+ },
+ {
+  "type": "svg",
+  "in": "folder-hub-small.svg",
+  "out": "_png/folder-hub-20.png",
+  "size": 20
+ },
+ {
+  "type": "svg",
+  "in": "folder-hub-small.svg",
+  "out": "_png/folder-hub-24.png",
+  "size": 24
+ },
+ {
+  "type": "svg",
+  "in": "folder-hub-small.svg",
+  "out": "_png/folder-hub-28.png",
+  "size": 28
+ },
+ {
+  "type": "svg",
+  "in": "folder-hub-small.svg",
+  "out": "_png/folder-hub-30.png",
+  "size": 30
+ },
+ {
+  "type": "svg",
+  "in": "folder-hub-small.svg",
+  "out": "_png/folder-hub-32.png",
+  "size": 32
+ },
+ {
+  "type": "svg",
+  "in": "folder-hub.svg",
+  "out": "_png/folder-hub-36.png",
+  "size": 36
+ },
+ {
+  "type": "svg",
+  "in": "folder-hub.svg",
+  "out": "_png/folder-hub-40.png",
+  "size": 40
+ },
+ {
+  "type": "svg",
+  "in": "folder-hub.svg",
+  "out": "_png/folder-hub-42.png",
+  "size": 42
+ },
+ {
+  "type": "svg",
+  "in": "folder-hub.svg",
+  "out": "_png/folder-hub-48.png",
+  "size": 48
+ },
+ {
+  "type": "svg",
+  "in": "folder-hub.svg",
+  "out": "_png/folder-hub-56.png",
+  "size": 56
+ },
+ {
+  "type": "svg",
+  "in": "folder-hub.svg",
+  "out": "_png/folder-hub-60.png",
+  "size": 60
+ },
+ {
+  "type": "svg",
+  "in": "folder-hub.svg",
+  "out": "_png/folder-hub-64.png",
+  "size": 64
+ },
+ {
+  "type": "svg",
+  "in": "folder-hub.svg",
+  "out": "_png/folder-hub-72.png",
+  "size": 72
+ },
+ {
+  "type": "svg",
+  "in": "folder-hub.svg",
+  "out": "_png/folder-hub-80.png",
+  "size": 80
+ },
+ {
+  "type": "svg",
+  "in": "folder-hub.svg",
+  "out": "_png/folder-hub-84.png",
+  "size": 84
+ },
+ {
+  "type": "svg",
+  "in": "folder-hub.svg",
+  "out": "_png/folder-hub-96.png",
+  "size": 96
+ },
+ {
+  "type": "svg",
+  "in": "folder-hub.svg",
+  "out": "_png/folder-hub-112.png",
+  "size": 112
+ },
+ {
+  "type": "svg",
+  "in": "folder-hub.svg",
+  "out": "_png/folder-hub-120.png",
+  "size": 120
+ },
+ {
+  "type": "svg",
+  "in": "folder-hub.svg",
+  "out": "_png/folder-hub-128.png",
+  "size": 128
+ },
+ {
+  "type": "svg",
+  "in": "folder-hub.svg",
+  "out": "_png/folder-hub-144.png",
+  "size": 144
+ },
+ {
+  "type": "svg",
+  "in": "folder-hub.svg",
+  "out": "_png/folder-hub-160.png",
+  "size": 160
+ },
+ {
+  "type": "svg",
+  "in": "folder-hub.svg",
+  "out": "_png/folder-hub-168.png",
+  "size": 168
+ },
+ {
+  "type": "svg",
+  "in": "folder-hub.svg",
+  "out": "_png/folder-hub-192.png",
+  "size": 192
+ },
+ {
+  "type": "svg",
+  "in": "folder-hub.svg",
+  "out": "_png/folder-hub-224.png",
+  "size": 224
+ },
+ {
+  "type": "svg",
+  "in": "folder-hub.svg",
+  "out": "_png/folder-hub-256.png",
+  "size": 256
+ },
+ {
+  "type": "svg",
+  "in": "folder-mcp-small.svg",
+  "out": "_png/folder-mcp-16.png",
+  "size": 16
+ },
+ {
+  "type": "svg",
+  "in": "folder-mcp-small.svg",
+  "out": "_png/folder-mcp-20.png",
+  "size": 20
+ },
+ {
+  "type": "svg",
+  "in": "folder-mcp-small.svg",
+  "out": "_png/folder-mcp-24.png",
+  "size": 24
+ },
+ {
+  "type": "svg",
+  "in": "folder-mcp-small.svg",
+  "out": "_png/folder-mcp-28.png",
+  "size": 28
+ },
+ {
+  "type": "svg",
+  "in": "folder-mcp-small.svg",
+  "out": "_png/folder-mcp-30.png",
+  "size": 30
+ },
+ {
+  "type": "svg",
+  "in": "folder-mcp-small.svg",
+  "out": "_png/folder-mcp-32.png",
+  "size": 32
+ },
+ {
+  "type": "svg",
+  "in": "folder-mcp.svg",
+  "out": "_png/folder-mcp-36.png",
+  "size": 36
+ },
+ {
+  "type": "svg",
+  "in": "folder-mcp.svg",
+  "out": "_png/folder-mcp-40.png",
+  "size": 40
+ },
+ {
+  "type": "svg",
+  "in": "folder-mcp.svg",
+  "out": "_png/folder-mcp-42.png",
+  "size": 42
+ },
+ {
+  "type": "svg",
+  "in": "folder-mcp.svg",
+  "out": "_png/folder-mcp-48.png",
+  "size": 48
+ },
+ {
+  "type": "svg",
+  "in": "folder-mcp.svg",
+  "out": "_png/folder-mcp-56.png",
+  "size": 56
+ },
+ {
+  "type": "svg",
+  "in": "folder-mcp.svg",
+  "out": "_png/folder-mcp-60.png",
+  "size": 60
+ },
+ {
+  "type": "svg",
+  "in": "folder-mcp.svg",
+  "out": "_png/folder-mcp-64.png",
+  "size": 64
+ },
+ {
+  "type": "svg",
+  "in": "folder-mcp.svg",
+  "out": "_png/folder-mcp-72.png",
+  "size": 72
+ },
+ {
+  "type": "svg",
+  "in": "folder-mcp.svg",
+  "out": "_png/folder-mcp-80.png",
+  "size": 80
+ },
+ {
+  "type": "svg",
+  "in": "folder-mcp.svg",
+  "out": "_png/folder-mcp-84.png",
+  "size": 84
+ },
+ {
+  "type": "svg",
+  "in": "folder-mcp.svg",
+  "out": "_png/folder-mcp-96.png",
+  "size": 96
+ },
+ {
+  "type": "svg",
+  "in": "folder-mcp.svg",
+  "out": "_png/folder-mcp-112.png",
+  "size": 112
+ },
+ {
+  "type": "svg",
+  "in": "folder-mcp.svg",
+  "out": "_png/folder-mcp-120.png",
+  "size": 120
+ },
+ {
+  "type": "svg",
+  "in": "folder-mcp.svg",
+  "out": "_png/folder-mcp-128.png",
+  "size": 128
+ },
+ {
+  "type": "svg",
+  "in": "folder-mcp.svg",
+  "out": "_png/folder-mcp-144.png",
+  "size": 144
+ },
+ {
+  "type": "svg",
+  "in": "folder-mcp.svg",
+  "out": "_png/folder-mcp-160.png",
+  "size": 160
+ },
+ {
+  "type": "svg",
+  "in": "folder-mcp.svg",
+  "out": "_png/folder-mcp-168.png",
+  "size": 168
+ },
+ {
+  "type": "svg",
+  "in": "folder-mcp.svg",
+  "out": "_png/folder-mcp-192.png",
+  "size": 192
+ },
+ {
+  "type": "svg",
+  "in": "folder-mcp.svg",
+  "out": "_png/folder-mcp-224.png",
+  "size": 224
+ },
+ {
+  "type": "svg",
+  "in": "folder-mcp.svg",
+  "out": "_png/folder-mcp-256.png",
+  "size": 256
+ },
+ {
+  "type": "svg",
+  "in": "folder-agents-small.svg",
+  "out": "_png/folder-agents-16.png",
+  "size": 16
+ },
+ {
+  "type": "svg",
+  "in": "folder-agents-small.svg",
+  "out": "_png/folder-agents-20.png",
+  "size": 20
+ },
+ {
+  "type": "svg",
+  "in": "folder-agents-small.svg",
+  "out": "_png/folder-agents-24.png",
+  "size": 24
+ },
+ {
+  "type": "svg",
+  "in": "folder-agents-small.svg",
+  "out": "_png/folder-agents-28.png",
+  "size": 28
+ },
+ {
+  "type": "svg",
+  "in": "folder-agents-small.svg",
+  "out": "_png/folder-agents-30.png",
+  "size": 30
+ },
+ {
+  "type": "svg",
+  "in": "folder-agents-small.svg",
+  "out": "_png/folder-agents-32.png",
+  "size": 32
+ },
+ {
+  "type": "svg",
+  "in": "folder-agents.svg",
+  "out": "_png/folder-agents-36.png",
+  "size": 36
+ },
+ {
+  "type": "svg",
+  "in": "folder-agents.svg",
+  "out": "_png/folder-agents-40.png",
+  "size": 40
+ },
+ {
+  "type": "svg",
+  "in": "folder-agents.svg",
+  "out": "_png/folder-agents-42.png",
+  "size": 42
+ },
+ {
+  "type": "svg",
+  "in": "folder-agents.svg",
+  "out": "_png/folder-agents-48.png",
+  "size": 48
+ },
+ {
+  "type": "svg",
+  "in": "folder-agents.svg",
+  "out": "_png/folder-agents-56.png",
+  "size": 56
+ },
+ {
+  "type": "svg",
+  "in": "folder-agents.svg",
+  "out": "_png/folder-agents-60.png",
+  "size": 60
+ },
+ {
+  "type": "svg",
+  "in": "folder-agents.svg",
+  "out": "_png/folder-agents-64.png",
+  "size": 64
+ },
+ {
+  "type": "svg",
+  "in": "folder-agents.svg",
+  "out": "_png/folder-agents-72.png",
+  "size": 72
+ },
+ {
+  "type": "svg",
+  "in": "folder-agents.svg",
+  "out": "_png/folder-agents-80.png",
+  "size": 80
+ },
+ {
+  "type": "svg",
+  "in": "folder-agents.svg",
+  "out": "_png/folder-agents-84.png",
+  "size": 84
+ },
+ {
+  "type": "svg",
+  "in": "folder-agents.svg",
+  "out": "_png/folder-agents-96.png",
+  "size": 96
+ },
+ {
+  "type": "svg",
+  "in": "folder-agents.svg",
+  "out": "_png/folder-agents-112.png",
+  "size": 112
+ },
+ {
+  "type": "svg",
+  "in": "folder-agents.svg",
+  "out": "_png/folder-agents-120.png",
+  "size": 120
+ },
+ {
+  "type": "svg",
+  "in": "folder-agents.svg",
+  "out": "_png/folder-agents-128.png",
+  "size": 128
+ },
+ {
+  "type": "svg",
+  "in": "folder-agents.svg",
+  "out": "_png/folder-agents-144.png",
+  "size": 144
+ },
+ {
+  "type": "svg",
+  "in": "folder-agents.svg",
+  "out": "_png/folder-agents-160.png",
+  "size": 160
+ },
+ {
+  "type": "svg",
+  "in": "folder-agents.svg",
+  "out": "_png/folder-agents-168.png",
+  "size": 168
+ },
+ {
+  "type": "svg",
+  "in": "folder-agents.svg",
+  "out": "_png/folder-agents-192.png",
+  "size": 192
+ },
+ {
+  "type": "svg",
+  "in": "folder-agents.svg",
+  "out": "_png/folder-agents-224.png",
+  "size": 224
+ },
+ {
+  "type": "svg",
+  "in": "folder-agents.svg",
+  "out": "_png/folder-agents-256.png",
+  "size": 256
+ },
+ {
+  "type": "svg",
+  "in": "folder-skills-small.svg",
+  "out": "_png/folder-skills-16.png",
+  "size": 16
+ },
+ {
+  "type": "svg",
+  "in": "folder-skills-small.svg",
+  "out": "_png/folder-skills-20.png",
+  "size": 20
+ },
+ {
+  "type": "svg",
+  "in": "folder-skills-small.svg",
+  "out": "_png/folder-skills-24.png",
+  "size": 24
+ },
+ {
+  "type": "svg",
+  "in": "folder-skills-small.svg",
+  "out": "_png/folder-skills-28.png",
+  "size": 28
+ },
+ {
+  "type": "svg",
+  "in": "folder-skills-small.svg",
+  "out": "_png/folder-skills-30.png",
+  "size": 30
+ },
+ {
+  "type": "svg",
+  "in": "folder-skills-small.svg",
+  "out": "_png/folder-skills-32.png",
+  "size": 32
+ },
+ {
+  "type": "svg",
+  "in": "folder-skills.svg",
+  "out": "_png/folder-skills-36.png",
+  "size": 36
+ },
+ {
+  "type": "svg",
+  "in": "folder-skills.svg",
+  "out": "_png/folder-skills-40.png",
+  "size": 40
+ },
+ {
+  "type": "svg",
+  "in": "folder-skills.svg",
+  "out": "_png/folder-skills-42.png",
+  "size": 42
+ },
+ {
+  "type": "svg",
+  "in": "folder-skills.svg",
+  "out": "_png/folder-skills-48.png",
+  "size": 48
+ },
+ {
+  "type": "svg",
+  "in": "folder-skills.svg",
+  "out": "_png/folder-skills-56.png",
+  "size": 56
+ },
+ {
+  "type": "svg",
+  "in": "folder-skills.svg",
+  "out": "_png/folder-skills-60.png",
+  "size": 60
+ },
+ {
+  "type": "svg",
+  "in": "folder-skills.svg",
+  "out": "_png/folder-skills-64.png",
+  "size": 64
+ },
+ {
+  "type": "svg",
+  "in": "folder-skills.svg",
+  "out": "_png/folder-skills-72.png",
+  "size": 72
+ },
+ {
+  "type": "svg",
+  "in": "folder-skills.svg",
+  "out": "_png/folder-skills-80.png",
+  "size": 80
+ },
+ {
+  "type": "svg",
+  "in": "folder-skills.svg",
+  "out": "_png/folder-skills-84.png",
+  "size": 84
+ },
+ {
+  "type": "svg",
+  "in": "folder-skills.svg",
+  "out": "_png/folder-skills-96.png",
+  "size": 96
+ },
+ {
+  "type": "svg",
+  "in": "folder-skills.svg",
+  "out": "_png/folder-skills-112.png",
+  "size": 112
+ },
+ {
+  "type": "svg",
+  "in": "folder-skills.svg",
+  "out": "_png/folder-skills-120.png",
+  "size": 120
+ },
+ {
+  "type": "svg",
+  "in": "folder-skills.svg",
+  "out": "_png/folder-skills-128.png",
+  "size": 128
+ },
+ {
+  "type": "svg",
+  "in": "folder-skills.svg",
+  "out": "_png/folder-skills-144.png",
+  "size": 144
+ },
+ {
+  "type": "svg",
+  "in": "folder-skills.svg",
+  "out": "_png/folder-skills-160.png",
+  "size": 160
+ },
+ {
+  "type": "svg",
+  "in": "folder-skills.svg",
+  "out": "_png/folder-skills-168.png",
+  "size": 168
+ },
+ {
+  "type": "svg",
+  "in": "folder-skills.svg",
+  "out": "_png/folder-skills-192.png",
+  "size": 192
+ },
+ {
+  "type": "svg",
+  "in": "folder-skills.svg",
+  "out": "_png/folder-skills-224.png",
+  "size": 224
+ },
+ {
+  "type": "svg",
+  "in": "folder-skills.svg",
+  "out": "_png/folder-skills-256.png",
+  "size": 256
+ },
+ {
+  "type": "svg",
+  "in": "folder-engine-small.svg",
+  "out": "_png/folder-engine-16.png",
+  "size": 16
+ },
+ {
+  "type": "svg",
+  "in": "folder-engine-small.svg",
+  "out": "_png/folder-engine-20.png",
+  "size": 20
+ },
+ {
+  "type": "svg",
+  "in": "folder-engine-small.svg",
+  "out": "_png/folder-engine-24.png",
+  "size": 24
+ },
+ {
+  "type": "svg",
+  "in": "folder-engine-small.svg",
+  "out": "_png/folder-engine-28.png",
+  "size": 28
+ },
+ {
+  "type": "svg",
+  "in": "folder-engine-small.svg",
+  "out": "_png/folder-engine-30.png",
+  "size": 30
+ },
+ {
+  "type": "svg",
+  "in": "folder-engine-small.svg",
+  "out": "_png/folder-engine-32.png",
+  "size": 32
+ },
+ {
+  "type": "svg",
+  "in": "folder-engine.svg",
+  "out": "_png/folder-engine-36.png",
+  "size": 36
+ },
+ {
+  "type": "svg",
+  "in": "folder-engine.svg",
+  "out": "_png/folder-engine-40.png",
+  "size": 40
+ },
+ {
+  "type": "svg",
+  "in": "folder-engine.svg",
+  "out": "_png/folder-engine-42.png",
+  "size": 42
+ },
+ {
+  "type": "svg",
+  "in": "folder-engine.svg",
+  "out": "_png/folder-engine-48.png",
+  "size": 48
+ },
+ {
+  "type": "svg",
+  "in": "folder-engine.svg",
+  "out": "_png/folder-engine-56.png",
+  "size": 56
+ },
+ {
+  "type": "svg",
+  "in": "folder-engine.svg",
+  "out": "_png/folder-engine-60.png",
+  "size": 60
+ },
+ {
+  "type": "svg",
+  "in": "folder-engine.svg",
+  "out": "_png/folder-engine-64.png",
+  "size": 64
+ },
+ {
+  "type": "svg",
+  "in": "folder-engine.svg",
+  "out": "_png/folder-engine-72.png",
+  "size": 72
+ },
+ {
+  "type": "svg",
+  "in": "folder-engine.svg",
+  "out": "_png/folder-engine-80.png",
+  "size": 80
+ },
+ {
+  "type": "svg",
+  "in": "folder-engine.svg",
+  "out": "_png/folder-engine-84.png",
+  "size": 84
+ },
+ {
+  "type": "svg",
+  "in": "folder-engine.svg",
+  "out": "_png/folder-engine-96.png",
+  "size": 96
+ },
+ {
+  "type": "svg",
+  "in": "folder-engine.svg",
+  "out": "_png/folder-engine-112.png",
+  "size": 112
+ },
+ {
+  "type": "svg",
+  "in": "folder-engine.svg",
+  "out": "_png/folder-engine-120.png",
+  "size": 120
+ },
+ {
+  "type": "svg",
+  "in": "folder-engine.svg",
+  "out": "_png/folder-engine-128.png",
+  "size": 128
+ },
+ {
+  "type": "svg",
+  "in": "folder-engine.svg",
+  "out": "_png/folder-engine-144.png",
+  "size": 144
+ },
+ {
+  "type": "svg",
+  "in": "folder-engine.svg",
+  "out": "_png/folder-engine-160.png",
+  "size": 160
+ },
+ {
+  "type": "svg",
+  "in": "folder-engine.svg",
+  "out": "_png/folder-engine-168.png",
+  "size": 168
+ },
+ {
+  "type": "svg",
+  "in": "folder-engine.svg",
+  "out": "_png/folder-engine-192.png",
+  "size": 192
+ },
+ {
+  "type": "svg",
+  "in": "folder-engine.svg",
+  "out": "_png/folder-engine-224.png",
+  "size": 224
+ },
+ {
+  "type": "svg",
+  "in": "folder-engine.svg",
+  "out": "_png/folder-engine-256.png",
+  "size": 256
+ },
+ {
+  "type": "svg",
+  "in": "folder-reference-small.svg",
+  "out": "_png/folder-reference-16.png",
+  "size": 16
+ },
+ {
+  "type": "svg",
+  "in": "folder-reference-small.svg",
+  "out": "_png/folder-reference-20.png",
+  "size": 20
+ },
+ {
+  "type": "svg",
+  "in": "folder-reference-small.svg",
+  "out": "_png/folder-reference-24.png",
+  "size": 24
+ },
+ {
+  "type": "svg",
+  "in": "folder-reference-small.svg",
+  "out": "_png/folder-reference-28.png",
+  "size": 28
+ },
+ {
+  "type": "svg",
+  "in": "folder-reference-small.svg",
+  "out": "_png/folder-reference-30.png",
+  "size": 30
+ },
+ {
+  "type": "svg",
+  "in": "folder-reference-small.svg",
+  "out": "_png/folder-reference-32.png",
+  "size": 32
+ },
+ {
+  "type": "svg",
+  "in": "folder-reference.svg",
+  "out": "_png/folder-reference-36.png",
+  "size": 36
+ },
+ {
+  "type": "svg",
+  "in": "folder-reference.svg",
+  "out": "_png/folder-reference-40.png",
+  "size": 40
+ },
+ {
+  "type": "svg",
+  "in": "folder-reference.svg",
+  "out": "_png/folder-reference-42.png",
+  "size": 42
+ },
+ {
+  "type": "svg",
+  "in": "folder-reference.svg",
+  "out": "_png/folder-reference-48.png",
+  "size": 48
+ },
+ {
+  "type": "svg",
+  "in": "folder-reference.svg",
+  "out": "_png/folder-reference-56.png",
+  "size": 56
+ },
+ {
+  "type": "svg",
+  "in": "folder-reference.svg",
+  "out": "_png/folder-reference-60.png",
+  "size": 60
+ },
+ {
+  "type": "svg",
+  "in": "folder-reference.svg",
+  "out": "_png/folder-reference-64.png",
+  "size": 64
+ },
+ {
+  "type": "svg",
+  "in": "folder-reference.svg",
+  "out": "_png/folder-reference-72.png",
+  "size": 72
+ },
+ {
+  "type": "svg",
+  "in": "folder-reference.svg",
+  "out": "_png/folder-reference-80.png",
+  "size": 80
+ },
+ {
+  "type": "svg",
+  "in": "folder-reference.svg",
+  "out": "_png/folder-reference-84.png",
+  "size": 84
+ },
+ {
+  "type": "svg",
+  "in": "folder-reference.svg",
+  "out": "_png/folder-reference-96.png",
+  "size": 96
+ },
+ {
+  "type": "svg",
+  "in": "folder-reference.svg",
+  "out": "_png/folder-reference-112.png",
+  "size": 112
+ },
+ {
+  "type": "svg",
+  "in": "folder-reference.svg",
+  "out": "_png/folder-reference-120.png",
+  "size": 120
+ },
+ {
+  "type": "svg",
+  "in": "folder-reference.svg",
+  "out": "_png/folder-reference-128.png",
+  "size": 128
+ },
+ {
+  "type": "svg",
+  "in": "folder-reference.svg",
+  "out": "_png/folder-reference-144.png",
+  "size": 144
+ },
+ {
+  "type": "svg",
+  "in": "folder-reference.svg",
+  "out": "_png/folder-reference-160.png",
+  "size": 160
+ },
+ {
+  "type": "svg",
+  "in": "folder-reference.svg",
+  "out": "_png/folder-reference-168.png",
+  "size": 168
+ },
+ {
+  "type": "svg",
+  "in": "folder-reference.svg",
+  "out": "_png/folder-reference-192.png",
+  "size": 192
+ },
+ {
+  "type": "svg",
+  "in": "folder-reference.svg",
+  "out": "_png/folder-reference-224.png",
+  "size": 224
+ },
+ {
+  "type": "svg",
+  "in": "folder-reference.svg",
+  "out": "_png/folder-reference-256.png",
+  "size": 256
+ },
+ {
+  "type": "svg",
+  "in": "folder-userdata-small.svg",
+  "out": "_png/folder-userdata-16.png",
+  "size": 16
+ },
+ {
+  "type": "svg",
+  "in": "folder-userdata-small.svg",
+  "out": "_png/folder-userdata-20.png",
+  "size": 20
+ },
+ {
+  "type": "svg",
+  "in": "folder-userdata-small.svg",
+  "out": "_png/folder-userdata-24.png",
+  "size": 24
+ },
+ {
+  "type": "svg",
+  "in": "folder-userdata-small.svg",
+  "out": "_png/folder-userdata-28.png",
+  "size": 28
+ },
+ {
+  "type": "svg",
+  "in": "folder-userdata-small.svg",
+  "out": "_png/folder-userdata-30.png",
+  "size": 30
+ },
+ {
+  "type": "svg",
+  "in": "folder-userdata-small.svg",
+  "out": "_png/folder-userdata-32.png",
+  "size": 32
+ },
+ {
+  "type": "svg",
+  "in": "folder-userdata.svg",
+  "out": "_png/folder-userdata-36.png",
+  "size": 36
+ },
+ {
+  "type": "svg",
+  "in": "folder-userdata.svg",
+  "out": "_png/folder-userdata-40.png",
+  "size": 40
+ },
+ {
+  "type": "svg",
+  "in": "folder-userdata.svg",
+  "out": "_png/folder-userdata-42.png",
+  "size": 42
+ },
+ {
+  "type": "svg",
+  "in": "folder-userdata.svg",
+  "out": "_png/folder-userdata-48.png",
+  "size": 48
+ },
+ {
+  "type": "svg",
+  "in": "folder-userdata.svg",
+  "out": "_png/folder-userdata-56.png",
+  "size": 56
+ },
+ {
+  "type": "svg",
+  "in": "folder-userdata.svg",
+  "out": "_png/folder-userdata-60.png",
+  "size": 60
+ },
+ {
+  "type": "svg",
+  "in": "folder-userdata.svg",
+  "out": "_png/folder-userdata-64.png",
+  "size": 64
+ },
+ {
+  "type": "svg",
+  "in": "folder-userdata.svg",
+  "out": "_png/folder-userdata-72.png",
+  "size": 72
+ },
+ {
+  "type": "svg",
+  "in": "folder-userdata.svg",
+  "out": "_png/folder-userdata-80.png",
+  "size": 80
+ },
+ {
+  "type": "svg",
+  "in": "folder-userdata.svg",
+  "out": "_png/folder-userdata-84.png",
+  "size": 84
+ },
+ {
+  "type": "svg",
+  "in": "folder-userdata.svg",
+  "out": "_png/folder-userdata-96.png",
+  "size": 96
+ },
+ {
+  "type": "svg",
+  "in": "folder-userdata.svg",
+  "out": "_png/folder-userdata-112.png",
+  "size": 112
+ },
+ {
+  "type": "svg",
+  "in": "folder-userdata.svg",
+  "out": "_png/folder-userdata-120.png",
+  "size": 120
+ },
+ {
+  "type": "svg",
+  "in": "folder-userdata.svg",
+  "out": "_png/folder-userdata-128.png",
+  "size": 128
+ },
+ {
+  "type": "svg",
+  "in": "folder-userdata.svg",
+  "out": "_png/folder-userdata-144.png",
+  "size": 144
+ },
+ {
+  "type": "svg",
+  "in": "folder-userdata.svg",
+  "out": "_png/folder-userdata-160.png",
+  "size": 160
+ },
+ {
+  "type": "svg",
+  "in": "folder-userdata.svg",
+  "out": "_png/folder-userdata-168.png",
+  "size": 168
+ },
+ {
+  "type": "svg",
+  "in": "folder-userdata.svg",
+  "out": "_png/folder-userdata-192.png",
+  "size": 192
+ },
+ {
+  "type": "svg",
+  "in": "folder-userdata.svg",
+  "out": "_png/folder-userdata-224.png",
+  "size": 224
+ },
+ {
+  "type": "svg",
+  "in": "folder-userdata.svg",
+  "out": "_png/folder-userdata-256.png",
+  "size": 256
+ },
+ {
+  "type": "svg",
+  "in": "folder-defaults-small.svg",
+  "out": "_png/folder-defaults-16.png",
+  "size": 16
+ },
+ {
+  "type": "svg",
+  "in": "folder-defaults-small.svg",
+  "out": "_png/folder-defaults-20.png",
+  "size": 20
+ },
+ {
+  "type": "svg",
+  "in": "folder-defaults-small.svg",
+  "out": "_png/folder-defaults-24.png",
+  "size": 24
+ },
+ {
+  "type": "svg",
+  "in": "folder-defaults-small.svg",
+  "out": "_png/folder-defaults-28.png",
+  "size": 28
+ },
+ {
+  "type": "svg",
+  "in": "folder-defaults-small.svg",
+  "out": "_png/folder-defaults-30.png",
+  "size": 30
+ },
+ {
+  "type": "svg",
+  "in": "folder-defaults-small.svg",
+  "out": "_png/folder-defaults-32.png",
+  "size": 32
+ },
+ {
+  "type": "svg",
+  "in": "folder-defaults.svg",
+  "out": "_png/folder-defaults-36.png",
+  "size": 36
+ },
+ {
+  "type": "svg",
+  "in": "folder-defaults.svg",
+  "out": "_png/folder-defaults-40.png",
+  "size": 40
+ },
+ {
+  "type": "svg",
+  "in": "folder-defaults.svg",
+  "out": "_png/folder-defaults-42.png",
+  "size": 42
+ },
+ {
+  "type": "svg",
+  "in": "folder-defaults.svg",
+  "out": "_png/folder-defaults-48.png",
+  "size": 48
+ },
+ {
+  "type": "svg",
+  "in": "folder-defaults.svg",
+  "out": "_png/folder-defaults-56.png",
+  "size": 56
+ },
+ {
+  "type": "svg",
+  "in": "folder-defaults.svg",
+  "out": "_png/folder-defaults-60.png",
+  "size": 60
+ },
+ {
+  "type": "svg",
+  "in": "folder-defaults.svg",
+  "out": "_png/folder-defaults-64.png",
+  "size": 64
+ },
+ {
+  "type": "svg",
+  "in": "folder-defaults.svg",
+  "out": "_png/folder-defaults-72.png",
+  "size": 72
+ },
+ {
+  "type": "svg",
+  "in": "folder-defaults.svg",
+  "out": "_png/folder-defaults-80.png",
+  "size": 80
+ },
+ {
+  "type": "svg",
+  "in": "folder-defaults.svg",
+  "out": "_png/folder-defaults-84.png",
+  "size": 84
+ },
+ {
+  "type": "svg",
+  "in": "folder-defaults.svg",
+  "out": "_png/folder-defaults-96.png",
+  "size": 96
+ },
+ {
+  "type": "svg",
+  "in": "folder-defaults.svg",
+  "out": "_png/folder-defaults-112.png",
+  "size": 112
+ },
+ {
+  "type": "svg",
+  "in": "folder-defaults.svg",
+  "out": "_png/folder-defaults-120.png",
+  "size": 120
+ },
+ {
+  "type": "svg",
+  "in": "folder-defaults.svg",
+  "out": "_png/folder-defaults-128.png",
+  "size": 128
+ },
+ {
+  "type": "svg",
+  "in": "folder-defaults.svg",
+  "out": "_png/folder-defaults-144.png",
+  "size": 144
+ },
+ {
+  "type": "svg",
+  "in": "folder-defaults.svg",
+  "out": "_png/folder-defaults-160.png",
+  "size": 160
+ },
+ {
+  "type": "svg",
+  "in": "folder-defaults.svg",
+  "out": "_png/folder-defaults-168.png",
+  "size": 168
+ },
+ {
+  "type": "svg",
+  "in": "folder-defaults.svg",
+  "out": "_png/folder-defaults-192.png",
+  "size": 192
+ },
+ {
+  "type": "svg",
+  "in": "folder-defaults.svg",
+  "out": "_png/folder-defaults-224.png",
+  "size": 224
+ },
+ {
+  "type": "svg",
+  "in": "folder-defaults.svg",
+  "out": "_png/folder-defaults-256.png",
+  "size": 256
+ },
+ {
+  "type": "svg",
+  "in": "folder-brand-small.svg",
+  "out": "_png/folder-brand-16.png",
+  "size": 16
+ },
+ {
+  "type": "svg",
+  "in": "folder-brand-small.svg",
+  "out": "_png/folder-brand-20.png",
+  "size": 20
+ },
+ {
+  "type": "svg",
+  "in": "folder-brand-small.svg",
+  "out": "_png/folder-brand-24.png",
+  "size": 24
+ },
+ {
+  "type": "svg",
+  "in": "folder-brand-small.svg",
+  "out": "_png/folder-brand-28.png",
+  "size": 28
+ },
+ {
+  "type": "svg",
+  "in": "folder-brand-small.svg",
+  "out": "_png/folder-brand-30.png",
+  "size": 30
+ },
+ {
+  "type": "svg",
+  "in": "folder-brand-small.svg",
+  "out": "_png/folder-brand-32.png",
+  "size": 32
+ },
+ {
+  "type": "svg",
+  "in": "folder-brand.svg",
+  "out": "_png/folder-brand-36.png",
+  "size": 36
+ },
+ {
+  "type": "svg",
+  "in": "folder-brand.svg",
+  "out": "_png/folder-brand-40.png",
+  "size": 40
+ },
+ {
+  "type": "svg",
+  "in": "folder-brand.svg",
+  "out": "_png/folder-brand-42.png",
+  "size": 42
+ },
+ {
+  "type": "svg",
+  "in": "folder-brand.svg",
+  "out": "_png/folder-brand-48.png",
+  "size": 48
+ },
+ {
+  "type": "svg",
+  "in": "folder-brand.svg",
+  "out": "_png/folder-brand-56.png",
+  "size": 56
+ },
+ {
+  "type": "svg",
+  "in": "folder-brand.svg",
+  "out": "_png/folder-brand-60.png",
+  "size": 60
+ },
+ {
+  "type": "svg",
+  "in": "folder-brand.svg",
+  "out": "_png/folder-brand-64.png",
+  "size": 64
+ },
+ {
+  "type": "svg",
+  "in": "folder-brand.svg",
+  "out": "_png/folder-brand-72.png",
+  "size": 72
+ },
+ {
+  "type": "svg",
+  "in": "folder-brand.svg",
+  "out": "_png/folder-brand-80.png",
+  "size": 80
+ },
+ {
+  "type": "svg",
+  "in": "folder-brand.svg",
+  "out": "_png/folder-brand-84.png",
+  "size": 84
+ },
+ {
+  "type": "svg",
+  "in": "folder-brand.svg",
+  "out": "_png/folder-brand-96.png",
+  "size": 96
+ },
+ {
+  "type": "svg",
+  "in": "folder-brand.svg",
+  "out": "_png/folder-brand-112.png",
+  "size": 112
+ },
+ {
+  "type": "svg",
+  "in": "folder-brand.svg",
+  "out": "_png/folder-brand-120.png",
+  "size": 120
+ },
+ {
+  "type": "svg",
+  "in": "folder-brand.svg",
+  "out": "_png/folder-brand-128.png",
+  "size": 128
+ },
+ {
+  "type": "svg",
+  "in": "folder-brand.svg",
+  "out": "_png/folder-brand-144.png",
+  "size": 144
+ },
+ {
+  "type": "svg",
+  "in": "folder-brand.svg",
+  "out": "_png/folder-brand-160.png",
+  "size": 160
+ },
+ {
+  "type": "svg",
+  "in": "folder-brand.svg",
+  "out": "_png/folder-brand-168.png",
+  "size": 168
+ },
+ {
+  "type": "svg",
+  "in": "folder-brand.svg",
+  "out": "_png/folder-brand-192.png",
+  "size": 192
+ },
+ {
+  "type": "svg",
+  "in": "folder-brand.svg",
+  "out": "_png/folder-brand-224.png",
+  "size": 224
+ },
+ {
+  "type": "svg",
+  "in": "folder-brand.svg",
+  "out": "_png/folder-brand-256.png",
+  "size": 256
+ },
+ {
+  "type": "svg",
+  "in": "folder-docs-small.svg",
+  "out": "_png/folder-docs-16.png",
+  "size": 16
+ },
+ {
+  "type": "svg",
+  "in": "folder-docs-small.svg",
+  "out": "_png/folder-docs-20.png",
+  "size": 20
+ },
+ {
+  "type": "svg",
+  "in": "folder-docs-small.svg",
+  "out": "_png/folder-docs-24.png",
+  "size": 24
+ },
+ {
+  "type": "svg",
+  "in": "folder-docs-small.svg",
+  "out": "_png/folder-docs-28.png",
+  "size": 28
+ },
+ {
+  "type": "svg",
+  "in": "folder-docs-small.svg",
+  "out": "_png/folder-docs-30.png",
+  "size": 30
+ },
+ {
+  "type": "svg",
+  "in": "folder-docs-small.svg",
+  "out": "_png/folder-docs-32.png",
+  "size": 32
+ },
+ {
+  "type": "svg",
+  "in": "folder-docs.svg",
+  "out": "_png/folder-docs-36.png",
+  "size": 36
+ },
+ {
+  "type": "svg",
+  "in": "folder-docs.svg",
+  "out": "_png/folder-docs-40.png",
+  "size": 40
+ },
+ {
+  "type": "svg",
+  "in": "folder-docs.svg",
+  "out": "_png/folder-docs-42.png",
+  "size": 42
+ },
+ {
+  "type": "svg",
+  "in": "folder-docs.svg",
+  "out": "_png/folder-docs-48.png",
+  "size": 48
+ },
+ {
+  "type": "svg",
+  "in": "folder-docs.svg",
+  "out": "_png/folder-docs-56.png",
+  "size": 56
+ },
+ {
+  "type": "svg",
+  "in": "folder-docs.svg",
+  "out": "_png/folder-docs-60.png",
+  "size": 60
+ },
+ {
+  "type": "svg",
+  "in": "folder-docs.svg",
+  "out": "_png/folder-docs-64.png",
+  "size": 64
+ },
+ {
+  "type": "svg",
+  "in": "folder-docs.svg",
+  "out": "_png/folder-docs-72.png",
+  "size": 72
+ },
+ {
+  "type": "svg",
+  "in": "folder-docs.svg",
+  "out": "_png/folder-docs-80.png",
+  "size": 80
+ },
+ {
+  "type": "svg",
+  "in": "folder-docs.svg",
+  "out": "_png/folder-docs-84.png",
+  "size": 84
+ },
+ {
+  "type": "svg",
+  "in": "folder-docs.svg",
+  "out": "_png/folder-docs-96.png",
+  "size": 96
+ },
+ {
+  "type": "svg",
+  "in": "folder-docs.svg",
+  "out": "_png/folder-docs-112.png",
+  "size": 112
+ },
+ {
+  "type": "svg",
+  "in": "folder-docs.svg",
+  "out": "_png/folder-docs-120.png",
+  "size": 120
+ },
+ {
+  "type": "svg",
+  "in": "folder-docs.svg",
+  "out": "_png/folder-docs-128.png",
+  "size": 128
+ },
+ {
+  "type": "svg",
+  "in": "folder-docs.svg",
+  "out": "_png/folder-docs-144.png",
+  "size": 144
+ },
+ {
+  "type": "svg",
+  "in": "folder-docs.svg",
+  "out": "_png/folder-docs-160.png",
+  "size": 160
+ },
+ {
+  "type": "svg",
+  "in": "folder-docs.svg",
+  "out": "_png/folder-docs-168.png",
+  "size": 168
+ },
+ {
+  "type": "svg",
+  "in": "folder-docs.svg",
+  "out": "_png/folder-docs-192.png",
+  "size": 192
+ },
+ {
+  "type": "svg",
+  "in": "folder-docs.svg",
+  "out": "_png/folder-docs-224.png",
+  "size": 224
+ },
+ {
+  "type": "svg",
+  "in": "folder-docs.svg",
+  "out": "_png/folder-docs-256.png",
+  "size": 256
+ },
+ {
+  "type": "svg",
+  "in": "folder-tools-small.svg",
+  "out": "_png/folder-tools-16.png",
+  "size": 16
+ },
+ {
+  "type": "svg",
+  "in": "folder-tools-small.svg",
+  "out": "_png/folder-tools-20.png",
+  "size": 20
+ },
+ {
+  "type": "svg",
+  "in": "folder-tools-small.svg",
+  "out": "_png/folder-tools-24.png",
+  "size": 24
+ },
+ {
+  "type": "svg",
+  "in": "folder-tools-small.svg",
+  "out": "_png/folder-tools-28.png",
+  "size": 28
+ },
+ {
+  "type": "svg",
+  "in": "folder-tools-small.svg",
+  "out": "_png/folder-tools-30.png",
+  "size": 30
+ },
+ {
+  "type": "svg",
+  "in": "folder-tools-small.svg",
+  "out": "_png/folder-tools-32.png",
+  "size": 32
+ },
+ {
+  "type": "svg",
+  "in": "folder-tools.svg",
+  "out": "_png/folder-tools-36.png",
+  "size": 36
+ },
+ {
+  "type": "svg",
+  "in": "folder-tools.svg",
+  "out": "_png/folder-tools-40.png",
+  "size": 40
+ },
+ {
+  "type": "svg",
+  "in": "folder-tools.svg",
+  "out": "_png/folder-tools-42.png",
+  "size": 42
+ },
+ {
+  "type": "svg",
+  "in": "folder-tools.svg",
+  "out": "_png/folder-tools-48.png",
+  "size": 48
+ },
+ {
+  "type": "svg",
+  "in": "folder-tools.svg",
+  "out": "_png/folder-tools-56.png",
+  "size": 56
+ },
+ {
+  "type": "svg",
+  "in": "folder-tools.svg",
+  "out": "_png/folder-tools-60.png",
+  "size": 60
+ },
+ {
+  "type": "svg",
+  "in": "folder-tools.svg",
+  "out": "_png/folder-tools-64.png",
+  "size": 64
+ },
+ {
+  "type": "svg",
+  "in": "folder-tools.svg",
+  "out": "_png/folder-tools-72.png",
+  "size": 72
+ },
+ {
+  "type": "svg",
+  "in": "folder-tools.svg",
+  "out": "_png/folder-tools-80.png",
+  "size": 80
+ },
+ {
+  "type": "svg",
+  "in": "folder-tools.svg",
+  "out": "_png/folder-tools-84.png",
+  "size": 84
+ },
+ {
+  "type": "svg",
+  "in": "folder-tools.svg",
+  "out": "_png/folder-tools-96.png",
+  "size": 96
+ },
+ {
+  "type": "svg",
+  "in": "folder-tools.svg",
+  "out": "_png/folder-tools-112.png",
+  "size": 112
+ },
+ {
+  "type": "svg",
+  "in": "folder-tools.svg",
+  "out": "_png/folder-tools-120.png",
+  "size": 120
+ },
+ {
+  "type": "svg",
+  "in": "folder-tools.svg",
+  "out": "_png/folder-tools-128.png",
+  "size": 128
+ },
+ {
+  "type": "svg",
+  "in": "folder-tools.svg",
+  "out": "_png/folder-tools-144.png",
+  "size": 144
+ },
+ {
+  "type": "svg",
+  "in": "folder-tools.svg",
+  "out": "_png/folder-tools-160.png",
+  "size": 160
+ },
+ {
+  "type": "svg",
+  "in": "folder-tools.svg",
+  "out": "_png/folder-tools-168.png",
+  "size": 168
+ },
+ {
+  "type": "svg",
+  "in": "folder-tools.svg",
+  "out": "_png/folder-tools-192.png",
+  "size": 192
+ },
+ {
+  "type": "svg",
+  "in": "folder-tools.svg",
+  "out": "_png/folder-tools-224.png",
+  "size": 224
+ },
+ {
+  "type": "svg",
+  "in": "folder-tools.svg",
+  "out": "_png/folder-tools-256.png",
+  "size": 256
+ },
+ {
+  "type": "svg",
+  "in": "folder-dist-small.svg",
+  "out": "_png/folder-dist-16.png",
+  "size": 16
+ },
+ {
+  "type": "svg",
+  "in": "folder-dist-small.svg",
+  "out": "_png/folder-dist-20.png",
+  "size": 20
+ },
+ {
+  "type": "svg",
+  "in": "folder-dist-small.svg",
+  "out": "_png/folder-dist-24.png",
+  "size": 24
+ },
+ {
+  "type": "svg",
+  "in": "folder-dist-small.svg",
+  "out": "_png/folder-dist-28.png",
+  "size": 28
+ },
+ {
+  "type": "svg",
+  "in": "folder-dist-small.svg",
+  "out": "_png/folder-dist-30.png",
+  "size": 30
+ },
+ {
+  "type": "svg",
+  "in": "folder-dist-small.svg",
+  "out": "_png/folder-dist-32.png",
+  "size": 32
+ },
+ {
+  "type": "svg",
+  "in": "folder-dist.svg",
+  "out": "_png/folder-dist-36.png",
+  "size": 36
+ },
+ {
+  "type": "svg",
+  "in": "folder-dist.svg",
+  "out": "_png/folder-dist-40.png",
+  "size": 40
+ },
+ {
+  "type": "svg",
+  "in": "folder-dist.svg",
+  "out": "_png/folder-dist-42.png",
+  "size": 42
+ },
+ {
+  "type": "svg",
+  "in": "folder-dist.svg",
+  "out": "_png/folder-dist-48.png",
+  "size": 48
+ },
+ {
+  "type": "svg",
+  "in": "folder-dist.svg",
+  "out": "_png/folder-dist-56.png",
+  "size": 56
+ },
+ {
+  "type": "svg",
+  "in": "folder-dist.svg",
+  "out": "_png/folder-dist-60.png",
+  "size": 60
+ },
+ {
+  "type": "svg",
+  "in": "folder-dist.svg",
+  "out": "_png/folder-dist-64.png",
+  "size": 64
+ },
+ {
+  "type": "svg",
+  "in": "folder-dist.svg",
+  "out": "_png/folder-dist-72.png",
+  "size": 72
+ },
+ {
+  "type": "svg",
+  "in": "folder-dist.svg",
+  "out": "_png/folder-dist-80.png",
+  "size": 80
+ },
+ {
+  "type": "svg",
+  "in": "folder-dist.svg",
+  "out": "_png/folder-dist-84.png",
+  "size": 84
+ },
+ {
+  "type": "svg",
+  "in": "folder-dist.svg",
+  "out": "_png/folder-dist-96.png",
+  "size": 96
+ },
+ {
+  "type": "svg",
+  "in": "folder-dist.svg",
+  "out": "_png/folder-dist-112.png",
+  "size": 112
+ },
+ {
+  "type": "svg",
+  "in": "folder-dist.svg",
+  "out": "_png/folder-dist-120.png",
+  "size": 120
+ },
+ {
+  "type": "svg",
+  "in": "folder-dist.svg",
+  "out": "_png/folder-dist-128.png",
+  "size": 128
+ },
+ {
+  "type": "svg",
+  "in": "folder-dist.svg",
+  "out": "_png/folder-dist-144.png",
+  "size": 144
+ },
+ {
+  "type": "svg",
+  "in": "folder-dist.svg",
+  "out": "_png/folder-dist-160.png",
+  "size": 160
+ },
+ {
+  "type": "svg",
+  "in": "folder-dist.svg",
+  "out": "_png/folder-dist-168.png",
+  "size": 168
+ },
+ {
+  "type": "svg",
+  "in": "folder-dist.svg",
+  "out": "_png/folder-dist-192.png",
+  "size": 192
+ },
+ {
+  "type": "svg",
+  "in": "folder-dist.svg",
+  "out": "_png/folder-dist-224.png",
+  "size": 224
+ },
+ {
+  "type": "svg",
+  "in": "folder-dist.svg",
+  "out": "_png/folder-dist-256.png",
+  "size": 256
+ },
+ {
+  "type": "svg",
+  "in": "folder-launcher-small.svg",
+  "out": "_png/folder-launcher-16.png",
+  "size": 16
+ },
+ {
+  "type": "svg",
+  "in": "folder-launcher-small.svg",
+  "out": "_png/folder-launcher-20.png",
+  "size": 20
+ },
+ {
+  "type": "svg",
+  "in": "folder-launcher-small.svg",
+  "out": "_png/folder-launcher-24.png",
+  "size": 24
+ },
+ {
+  "type": "svg",
+  "in": "folder-launcher-small.svg",
+  "out": "_png/folder-launcher-28.png",
+  "size": 28
+ },
+ {
+  "type": "svg",
+  "in": "folder-launcher-small.svg",
+  "out": "_png/folder-launcher-30.png",
+  "size": 30
+ },
+ {
+  "type": "svg",
+  "in": "folder-launcher-small.svg",
+  "out": "_png/folder-launcher-32.png",
+  "size": 32
+ },
+ {
+  "type": "svg",
+  "in": "folder-launcher.svg",
+  "out": "_png/folder-launcher-36.png",
+  "size": 36
+ },
+ {
+  "type": "svg",
+  "in": "folder-launcher.svg",
+  "out": "_png/folder-launcher-40.png",
+  "size": 40
+ },
+ {
+  "type": "svg",
+  "in": "folder-launcher.svg",
+  "out": "_png/folder-launcher-42.png",
+  "size": 42
+ },
+ {
+  "type": "svg",
+  "in": "folder-launcher.svg",
+  "out": "_png/folder-launcher-48.png",
+  "size": 48
+ },
+ {
+  "type": "svg",
+  "in": "folder-launcher.svg",
+  "out": "_png/folder-launcher-56.png",
+  "size": 56
+ },
+ {
+  "type": "svg",
+  "in": "folder-launcher.svg",
+  "out": "_png/folder-launcher-60.png",
+  "size": 60
+ },
+ {
+  "type": "svg",
+  "in": "folder-launcher.svg",
+  "out": "_png/folder-launcher-64.png",
+  "size": 64
+ },
+ {
+  "type": "svg",
+  "in": "folder-launcher.svg",
+  "out": "_png/folder-launcher-72.png",
+  "size": 72
+ },
+ {
+  "type": "svg",
+  "in": "folder-launcher.svg",
+  "out": "_png/folder-launcher-80.png",
+  "size": 80
+ },
+ {
+  "type": "svg",
+  "in": "folder-launcher.svg",
+  "out": "_png/folder-launcher-84.png",
+  "size": 84
+ },
+ {
+  "type": "svg",
+  "in": "folder-launcher.svg",
+  "out": "_png/folder-launcher-96.png",
+  "size": 96
+ },
+ {
+  "type": "svg",
+  "in": "folder-launcher.svg",
+  "out": "_png/folder-launcher-112.png",
+  "size": 112
+ },
+ {
+  "type": "svg",
+  "in": "folder-launcher.svg",
+  "out": "_png/folder-launcher-120.png",
+  "size": 120
+ },
+ {
+  "type": "svg",
+  "in": "folder-launcher.svg",
+  "out": "_png/folder-launcher-128.png",
+  "size": 128
+ },
+ {
+  "type": "svg",
+  "in": "folder-launcher.svg",
+  "out": "_png/folder-launcher-144.png",
+  "size": 144
+ },
+ {
+  "type": "svg",
+  "in": "folder-launcher.svg",
+  "out": "_png/folder-launcher-160.png",
+  "size": 160
+ },
+ {
+  "type": "svg",
+  "in": "folder-launcher.svg",
+  "out": "_png/folder-launcher-168.png",
+  "size": 168
+ },
+ {
+  "type": "svg",
+  "in": "folder-launcher.svg",
+  "out": "_png/folder-launcher-192.png",
+  "size": 192
+ },
+ {
+  "type": "svg",
+  "in": "folder-launcher.svg",
+  "out": "_png/folder-launcher-224.png",
+  "size": 224
+ },
+ {
+  "type": "svg",
+  "in": "folder-launcher.svg",
+  "out": "_png/folder-launcher-256.png",
+  "size": 256
+ },
+ {
+  "type": "svg",
+  "in": "folder-dev-small.svg",
+  "out": "_png/folder-dev-16.png",
+  "size": 16
+ },
+ {
+  "type": "svg",
+  "in": "folder-dev-small.svg",
+  "out": "_png/folder-dev-20.png",
+  "size": 20
+ },
+ {
+  "type": "svg",
+  "in": "folder-dev-small.svg",
+  "out": "_png/folder-dev-24.png",
+  "size": 24
+ },
+ {
+  "type": "svg",
+  "in": "folder-dev-small.svg",
+  "out": "_png/folder-dev-28.png",
+  "size": 28
+ },
+ {
+  "type": "svg",
+  "in": "folder-dev-small.svg",
+  "out": "_png/folder-dev-30.png",
+  "size": 30
+ },
+ {
+  "type": "svg",
+  "in": "folder-dev-small.svg",
+  "out": "_png/folder-dev-32.png",
+  "size": 32
+ },
+ {
+  "type": "svg",
+  "in": "folder-dev.svg",
+  "out": "_png/folder-dev-36.png",
+  "size": 36
+ },
+ {
+  "type": "svg",
+  "in": "folder-dev.svg",
+  "out": "_png/folder-dev-40.png",
+  "size": 40
+ },
+ {
+  "type": "svg",
+  "in": "folder-dev.svg",
+  "out": "_png/folder-dev-42.png",
+  "size": 42
+ },
+ {
+  "type": "svg",
+  "in": "folder-dev.svg",
+  "out": "_png/folder-dev-48.png",
+  "size": 48
+ },
+ {
+  "type": "svg",
+  "in": "folder-dev.svg",
+  "out": "_png/folder-dev-56.png",
+  "size": 56
+ },
+ {
+  "type": "svg",
+  "in": "folder-dev.svg",
+  "out": "_png/folder-dev-60.png",
+  "size": 60
+ },
+ {
+  "type": "svg",
+  "in": "folder-dev.svg",
+  "out": "_png/folder-dev-64.png",
+  "size": 64
+ },
+ {
+  "type": "svg",
+  "in": "folder-dev.svg",
+  "out": "_png/folder-dev-72.png",
+  "size": 72
+ },
+ {
+  "type": "svg",
+  "in": "folder-dev.svg",
+  "out": "_png/folder-dev-80.png",
+  "size": 80
+ },
+ {
+  "type": "svg",
+  "in": "folder-dev.svg",
+  "out": "_png/folder-dev-84.png",
+  "size": 84
+ },
+ {
+  "type": "svg",
+  "in": "folder-dev.svg",
+  "out": "_png/folder-dev-96.png",
+  "size": 96
+ },
+ {
+  "type": "svg",
+  "in": "folder-dev.svg",
+  "out": "_png/folder-dev-112.png",
+  "size": 112
+ },
+ {
+  "type": "svg",
+  "in": "folder-dev.svg",
+  "out": "_png/folder-dev-120.png",
+  "size": 120
+ },
+ {
+  "type": "svg",
+  "in": "folder-dev.svg",
+  "out": "_png/folder-dev-128.png",
+  "size": 128
+ },
+ {
+  "type": "svg",
+  "in": "folder-dev.svg",
+  "out": "_png/folder-dev-144.png",
+  "size": 144
+ },
+ {
+  "type": "svg",
+  "in": "folder-dev.svg",
+  "out": "_png/folder-dev-160.png",
+  "size": 160
+ },
+ {
+  "type": "svg",
+  "in": "folder-dev.svg",
+  "out": "_png/folder-dev-168.png",
+  "size": 168
+ },
+ {
+  "type": "svg",
+  "in": "folder-dev.svg",
+  "out": "_png/folder-dev-192.png",
+  "size": 192
+ },
+ {
+  "type": "svg",
+  "in": "folder-dev.svg",
+  "out": "_png/folder-dev-224.png",
+  "size": 224
+ },
+ {
+  "type": "svg",
+  "in": "folder-dev.svg",
+  "out": "_png/folder-dev-256.png",
+  "size": 256
+ },
+ {
+  "type": "svg",
+  "in": "folder-tests-small.svg",
+  "out": "_png/folder-tests-16.png",
+  "size": 16
+ },
+ {
+  "type": "svg",
+  "in": "folder-tests-small.svg",
+  "out": "_png/folder-tests-20.png",
+  "size": 20
+ },
+ {
+  "type": "svg",
+  "in": "folder-tests-small.svg",
+  "out": "_png/folder-tests-24.png",
+  "size": 24
+ },
+ {
+  "type": "svg",
+  "in": "folder-tests-small.svg",
+  "out": "_png/folder-tests-28.png",
+  "size": 28
+ },
+ {
+  "type": "svg",
+  "in": "folder-tests-small.svg",
+  "out": "_png/folder-tests-30.png",
+  "size": 30
+ },
+ {
+  "type": "svg",
+  "in": "folder-tests-small.svg",
+  "out": "_png/folder-tests-32.png",
+  "size": 32
+ },
+ {
+  "type": "svg",
+  "in": "folder-tests.svg",
+  "out": "_png/folder-tests-36.png",
+  "size": 36
+ },
+ {
+  "type": "svg",
+  "in": "folder-tests.svg",
+  "out": "_png/folder-tests-40.png",
+  "size": 40
+ },
+ {
+  "type": "svg",
+  "in": "folder-tests.svg",
+  "out": "_png/folder-tests-42.png",
+  "size": 42
+ },
+ {
+  "type": "svg",
+  "in": "folder-tests.svg",
+  "out": "_png/folder-tests-48.png",
+  "size": 48
+ },
+ {
+  "type": "svg",
+  "in": "folder-tests.svg",
+  "out": "_png/folder-tests-56.png",
+  "size": 56
+ },
+ {
+  "type": "svg",
+  "in": "folder-tests.svg",
+  "out": "_png/folder-tests-60.png",
+  "size": 60
+ },
+ {
+  "type": "svg",
+  "in": "folder-tests.svg",
+  "out": "_png/folder-tests-64.png",
+  "size": 64
+ },
+ {
+  "type": "svg",
+  "in": "folder-tests.svg",
+  "out": "_png/folder-tests-72.png",
+  "size": 72
+ },
+ {
+  "type": "svg",
+  "in": "folder-tests.svg",
+  "out": "_png/folder-tests-80.png",
+  "size": 80
+ },
+ {
+  "type": "svg",
+  "in": "folder-tests.svg",
+  "out": "_png/folder-tests-84.png",
+  "size": 84
+ },
+ {
+  "type": "svg",
+  "in": "folder-tests.svg",
+  "out": "_png/folder-tests-96.png",
+  "size": 96
+ },
+ {
+  "type": "svg",
+  "in": "folder-tests.svg",
+  "out": "_png/folder-tests-112.png",
+  "size": 112
+ },
+ {
+  "type": "svg",
+  "in": "folder-tests.svg",
+  "out": "_png/folder-tests-120.png",
+  "size": 120
+ },
+ {
+  "type": "svg",
+  "in": "folder-tests.svg",
+  "out": "_png/folder-tests-128.png",
+  "size": 128
+ },
+ {
+  "type": "svg",
+  "in": "folder-tests.svg",
+  "out": "_png/folder-tests-144.png",
+  "size": 144
+ },
+ {
+  "type": "svg",
+  "in": "folder-tests.svg",
+  "out": "_png/folder-tests-160.png",
+  "size": 160
+ },
+ {
+  "type": "svg",
+  "in": "folder-tests.svg",
+  "out": "_png/folder-tests-168.png",
+  "size": 168
+ },
+ {
+  "type": "svg",
+  "in": "folder-tests.svg",
+  "out": "_png/folder-tests-192.png",
+  "size": 192
+ },
+ {
+  "type": "svg",
+  "in": "folder-tests.svg",
+  "out": "_png/folder-tests-224.png",
+  "size": 224
+ },
+ {
+  "type": "svg",
+  "in": "folder-tests.svg",
+  "out": "_png/folder-tests-256.png",
+  "size": 256
+ }
+]

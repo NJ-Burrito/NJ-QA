@@ -1,0 +1,261 @@
+/* The Workbench chat, reworked (W-C 2026-11-12): composer (auto-growing box, @ and / lists, chips, pickers under the box, context meter), message actions,
+   collapsible tool and thinking cards, file-edit diffs, past-chat search/rename/delete. Loaded after workbench.css; tokens only, logical properties only,
+   nothing under 1rem. The chat keeps the four rows of workbench.css (head, options, log, composer). */
+
+.wb-chat button:focus-visible, .wb-chat summary:focus-visible, .wb-chat__input:focus-visible, .wb-pop__item:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* ---- composer */
+.wb-chat__composer { position: relative; gap: var(--sp-2); }
+.wb-chat__box { position: relative; display: grid; }
+.wb-chat .wb-chat__input { min-block-size: 2.75rem; resize: none; overflow-y: hidden; line-height: 1.5; padding-block: var(--sp-2); }
+.wb-chat__foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+.wb-chat__foot .wb-chat__opt { flex: 1 1 8rem; min-inline-size: 0; }
+.wb-chat__foot .wb-input { min-block-size: 44px; padding-block: 0; }
+.wb-chat__row { display: flex; flex: none; gap: var(--sp-2); margin-inline-start: auto; }
+.wb-chat__meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-1) var(--sp-3); color: var(--text); font: 400 1rem/1.3 var(--font-ui); }
+.wb-chat__hint { overflow-wrap: anywhere; }
+.wb-chat__ctx { display: inline-flex; align-items: center; gap: var(--sp-2); font: 500 1rem/1.3 var(--font-ui); color: var(--text); }
+.wb-chat__ctx[hidden] { display: none; }
+.wb-chat__ctxbar { position: relative; flex: none; inline-size: 3rem; block-size: .5rem; border-radius: var(--r-pill); background: var(--sunken); border: 1px solid var(--border-strong); overflow: hidden; }
+.wb-chat__ctxbar::after { content: ''; position: absolute; inset-block: 0; inset-inline-start: 0; inline-size: var(--p, 0%); background: var(--st-fixed); }
+.wb-chat__ctx[data-level="mid"] .wb-chat__ctxbar::after { background: var(--st-blocked); }
+.wb-chat__ctx[data-level="high"] .wb-chat__ctxbar::after { background: var(--st-not-fixed); }
+
+/* attached files and images */
+.wb-chat__chips { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-2); }
+.wb-chat__chips[hidden] { display: none; }
+.wb-chip { display: inline-flex; align-items: center; gap: var(--sp-1); max-inline-size: 100%; padding-inline: var(--sp-3) var(--sp-1); border: 1px solid var(--accent); border-radius: var(--r-pill); background: var(--accent-soft); color: var(--accent-ink); font: 500 1rem/1.4 var(--font-ui); }
+.wb-chip--static { padding-inline: var(--sp-3); }
+.wb-chip__n { min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wb-chip__x { flex: none; min-inline-size: 28px; min-block-size: 28px; border: 0; border-radius: var(--r-pill); background: transparent; color: inherit; font: 700 1rem/1 var(--font-ui); cursor: pointer; }
+.wb-chip__x:hover { background: var(--surface); }
+.wb-msg__files { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-2); margin: 0; }
+.wb-attach__wrap { position: relative; }
+.wb-attach { min-inline-size: 40px; padding: 0; }
+.wb-attach__menu { position: absolute; inset-inline-start: 0; inset-block-end: calc(100% + var(--sp-1)); z-index: 20; display: grid; gap: 2px; min-inline-size: 16rem; padding: var(--sp-1); background: var(--raised); border: 1px solid var(--border-strong); border-radius: var(--r-md); box-shadow: var(--shadow-2); }
+.wb-attach__menu[hidden] { display: none; }
+.wb-attach__menu button { text-align: start; min-block-size: 44px; padding: 0 var(--sp-3); border: 0; border-radius: var(--r-sm); background: transparent; color: var(--text); font: 500 1rem/1.3 var(--font-ui); cursor: pointer; }
+.wb-attach__menu button:hover:not(:disabled) { background: var(--accent-soft); color: var(--accent-ink); }
+.wb-attach__menu button:disabled { color: var(--text); cursor: not-allowed; }
+.wb-attach__note { margin: 0; padding: var(--sp-1) var(--sp-3); color: var(--text); font: 400 1rem/1.4 var(--font-ui); }
+
+/* the @ / slash / model / mode list */
+.wb-pop { position: absolute; inset-inline: 0; inset-block-end: calc(100% + var(--sp-1)); z-index: 20; margin: 0; padding: var(--sp-1); list-style: none; max-block-size: 16rem; overflow: auto; background: var(--raised); border: 1px solid var(--border-strong); border-radius: var(--r-md); box-shadow: var(--shadow-2); }
+.wb-pop[hidden] { display: none; }
+
+.wb-pop__item { display: block; padding: var(--sp-2) var(--sp-3); border-radius: var(--r-sm); cursor: pointer; font: 500 1rem/1.3 var(--font-ui); }
+.wb-pop__item[aria-selected="true"] { background: var(--accent-soft); color: var(--accent-ink); }
+.wb-pop__l { display: inline-block; max-inline-size: 100%; margin-inline-end: var(--sp-3); overflow-wrap: anywhere; unicode-bidi: isolate; }
+.wb-pop__tag { display: inline-block; padding-inline: var(--sp-2); border: 1px solid var(--border-strong); border-radius: var(--r-pill); color: var(--text); font: 500 1rem/1.3 var(--font-ui); }
+.wb-pop__d { display: block; font: 400 1rem/1.3 var(--font-ui); overflow-wrap: anywhere; unicode-bidi: isolate; }
+.wb-pop__none { padding: var(--sp-2) var(--sp-3); color: var(--text); font: 400 1rem/1.4 var(--font-ui); }
+
+/* ---- messages */
+.wb-msg__acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.wb-msg__acts button { min-block-size: 32px; padding: 0 var(--sp-3); border: 1px solid var(--border); border-radius: var(--r-sm); background: transparent; color: var(--text); font: 500 1rem/1.2 var(--font-ui); cursor: pointer; }
+.wb-msg__acts button:hover { color: var(--accent-ink); border-color: var(--accent); }
+.wb-msg__acts button[hidden] { display: none; }
+.wb-msg--help { padding: var(--sp-3); border: 1px dashed var(--border-strong); border-radius: var(--r-md); background: var(--sunken); }
+.wb-help__list { margin: 0; padding-inline-start: 1.25rem; display: grid; gap: var(--sp-1); font: 400 1rem/1.5 var(--font-ui); }
+
+/* tool calls and thinking fold; the header stays one line */
+.wb-chat details.wb-msg--tool { display: block; padding: 0; }
+.wb-tool__sum, .wb-think__sum, .wb-ask__rawsum { cursor: pointer; list-style: none; }
+.wb-tool__sum::-webkit-details-marker, .wb-think__sum::-webkit-details-marker, .wb-ask__rawsum::-webkit-details-marker { display: none; }
+.wb-tool__sum::before, .wb-think__sum::before, .wb-ask__rawsum::before { content: '◂ '; color: var(--text); }
+details[open] > .wb-tool__sum::before, details[open] > .wb-think__sum::before, details[open] > .wb-ask__rawsum::before { content: '▾ '; }
+.wb-tool__sum { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--sp-1) var(--sp-3); padding: var(--sp-2) var(--sp-3); }
+.wb-tool__brief { flex: 1 1 6rem; min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 400 1rem/1.4 var(--font-ui); color: var(--text); }
+.wb-tool__body { display: grid; gap: var(--sp-1); padding: 0 var(--sp-3) var(--sp-3); }
+.wb-tool__lbl { margin: 0; color: var(--text); font: 500 1rem/1.2 var(--font-ui); }
+.wb-tool__body pre { margin: 0; max-block-size: 12rem; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; padding: var(--sp-2); border: 1px solid var(--border); border-radius: var(--r-sm); background: var(--raised); font: 400 1rem/1.4 var(--font-ui); }
+.wb-msg--thinking { padding: var(--sp-1) var(--sp-3); }
+.wb-think__sum { font: 500 1rem/1.5 var(--font-ui); color: var(--text); }
+.wb-think__text { margin-block-start: var(--sp-1); color: var(--text); }
+.wb-ask__rawd { margin: 0; }
+.wb-ask__rawsum { font: 500 1rem/1.5 var(--font-ui); color: var(--text); }
+
+/* a file edit that asks for permission: the change as a diff (the sign says add or remove, not only the colour) */
+.wb-diff { border: 1px solid var(--border-strong); border-radius: var(--r-sm); background: var(--raised); overflow: hidden; }
+.wb-diff__file { padding: var(--sp-1) var(--sp-2); border-block-end: 1px solid var(--border); background: var(--sunken); font: 700 1rem/1.4 var(--font-ui); overflow-wrap: anywhere; }
+.wb-diff__tag { font-weight: 500; color: var(--text); }
+.wb-diff__hunk { max-block-size: 16rem; overflow: auto; }
+.wb-diff__sep { border-block-start: 2px dashed var(--border-strong); }
+.wb-diff__l { display: flex; gap: var(--sp-2); padding-inline: var(--sp-2); font: 400 1rem/1.5 var(--font-ui); }
+.wb-diff__sg { flex: none; inline-size: 1.25rem; text-align: center; font-weight: 700; color: var(--text); }
+.wb-diff__tx { min-inline-size: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.wb-diff__l--add { background: var(--st-fixed-soft); border-inline-start: 3px solid var(--st-fixed); }
+.wb-diff__l--del { background: var(--st-not-fixed-soft); border-inline-start: 3px solid var(--st-not-fixed); }
+.wb-diff__l--fold { color: var(--text); }
+
+/* ---- past chats */
+.wb-sessions__search { margin-block-start: var(--sp-2); }
+.wb-sessions__row { display: flex; align-items: stretch; gap: var(--sp-1); }
+.wb-sessions__row .wb-sessions__item { flex: 1 1 auto; min-inline-size: 0; }
+.wb-sessions__ren, .wb-sessions__del { flex: none; min-inline-size: 40px; border: 1px solid var(--border); border-radius: var(--r-sm); background: var(--surface); font: 400 1rem/1 var(--font-ui); cursor: pointer; }
+.wb-sessions__ren:hover, .wb-sessions__del:hover { border-color: var(--accent); }
+.wb-sessions__rename { flex: 1 1 8rem; }
+.wb-sessions__save, .wb-sessions__cancel { flex: none; padding: 0 var(--sp-3); }
+
+/* ================= OCD pass (crew C, 2026-11-15) ================= */
+.wb-attach, .wb-attach__menu button { min-block-size: 44px; }
+.wb-msg__acts button, .wb-pop__item, .wb-attach__menu button { border-radius: var(--r-md); }
+.wb-attach__menu, .wb-pop { border-radius: var(--r-lg); box-shadow: var(--shadow-3, var(--shadow-2)); }
+.wb-chat button:focus-visible, .wb-chat summary:focus-visible, .wb-chat__input:focus-visible, .wb-pop__item:focus-visible { outline: 2px solid transparent; outline-offset: 0; box-shadow: var(--ring-focus, 0 0 0 2px var(--raised), 0 0 0 4px var(--focus)); }
+
+/* ================= plain-words rework (2026-11-18): a chat for a person who is not technical =================
+   The chat is a column: head, [full-access warning], the log (takes all the room that is left), [sign-in line], the «now» line, the box.
+   The developer controls live in the «:settings: متقدم» fold under the box. Tokens only, logical properties only, nothing under 1rem, words at full contrast. */
+.wb-chat { display: flex; flex-direction: column; }
+.wb-chat > * { flex: none; }
+.wb-chat > .wb-chat__log { flex: 1 1 0; min-block-size: 0; }
+.wb-chat__head { padding-block: var(--sp-2); gap: var(--sp-2); }
+.wb-chat__tools .btn, .wb-chat__tools .wb-sessions__sum { padding-inline: var(--sp-2); }
+.wb-chat__tools { inline-size: auto; flex: 1 1 auto; justify-content: flex-end; }
+.wb-sessions[open] { flex: 1 1 100%; }
+.wb-chat > .wb-chat__fullwarn { margin: var(--sp-2) var(--sp-3) 0; }
+
+/* ---- the log reads like a messaging app: the person's messages sit at the end side in a bubble, Claude's run the full width */
+.wb-chat__log { padding: var(--sp-4) var(--sp-3); }
+.wb-chat .wb-msg--user { justify-self: end; max-inline-size: 88%; padding: var(--sp-2) var(--sp-3); border-radius: var(--r-lg); border-end-end-radius: var(--r-sm); }
+.wb-msg--text > .wb-msg__who { color: var(--text); }
+.wb-msg__acts button { min-block-size: 32px; padding: 0 var(--sp-2); border-color: transparent; }
+.wb-msg__acts button:hover { border-color: var(--accent); }
+.wb-chat .wb-msg--tool, .wb-chat .wb-msg--thinking, .wb-chat .wb-msg--auto { border: 1px solid var(--border); border-radius: var(--r-md); }
+.wb-chat .wb-msg--result { display: block; text-align: center; }
+
+/* ---- the empty chat: what to do, the one promise that matters, three examples that fill the box */
+/* «safe end»: in a short column (the simple Workbench is about 600px tall) the intro starts at the top and scrolls, it is never cut */
+.wb-chat__empty { display: grid; gap: var(--sp-1); align-content: safe end; justify-items: start; min-block-size: 100%; padding: 0 var(--sp-1); }
+.wb-empty__t { margin: 0; font: 700 var(--fs-head)/var(--lh-head) var(--font-ui); letter-spacing: var(--tr-head); }
+.wb-empty__b { margin: 0; max-inline-size: 38ch; font: 400 1rem/1.5 var(--font-read); }
+.wb-empty__l { margin: var(--sp-2) 0 0; font: 500 1rem/1.3 var(--font-ui); }
+.wb-empty__tries { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-2); inline-size: 100%; }
+/* the simple Workbench (the shell's default) shows no developer controls in the chat at all; they come back with the shell's «متقدم» */
+.wb-shell[data-mode="simple"] .wb-chat__adv { display: none; }
+.wb-try { min-block-size: 44px; padding: var(--sp-1) var(--sp-3); text-align: start; border: 1px solid var(--border-strong); border-radius: var(--r-lg); background: var(--surface); color: var(--text); font: 500 1rem/1.4 var(--font-ui); cursor: pointer; transition: background var(--dur-hover, 120ms) var(--ease-fade, ease-out), border-color var(--dur-hover, 120ms) var(--ease-fade, ease-out); }
+.wb-try:hover { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-ink); }
+.wb-try:active { transform: translateY(1px); }
+
+/* ---- the «now» line: one plain sentence where the person looks, right above the box */
+.wb-chat__now { display: flex; align-items: center; gap: var(--sp-2); min-block-size: 44px; padding: var(--sp-2) var(--sp-3); border-block-start: 1px solid var(--border); background: var(--sunken); transition: background var(--dur-base, 200ms) var(--ease-fade, ease-out); }
+.wb-chat .wb-chat__state { flex: 1 1 auto; min-inline-size: 0; padding: 0; border: 0; border-radius: 0; background: transparent; color: var(--text); white-space: normal; overflow-wrap: anywhere; font: 500 1rem/1.4 var(--font-ui); }
+.wb-chat__now[data-state="running"] { background: var(--st-running-soft); }
+.wb-chat__now[data-state="waiting"] { background: var(--st-blocked-soft); border-block-start-color: var(--st-blocked); }
+.wb-chat__now[data-state="waiting"] .wb-chat__state { font-weight: 700; }
+.wb-chat__now[data-state="failed"] { background: var(--st-not-fixed-soft); border-block-start-color: var(--st-not-fixed); }
+.wb-chat__jump { flex: none; min-block-size: 36px; padding: 0 var(--sp-3); }
+.wb-chat__jump[hidden] { display: none; }
+.wb-chat__dots { display: none; flex: none; gap: 4px; align-items: center; }
+.wb-chat__now[data-state="running"] .wb-chat__dots { display: inline-flex; }
+.wb-chat__dots i { inline-size: 6px; block-size: 6px; border-radius: 50%; background: var(--text); animation: wbc-dot 1.2s ease-in-out infinite; }
+.wb-chat__dots i:nth-child(2) { animation-delay: .15s; }
+.wb-chat__dots i:nth-child(3) { animation-delay: .3s; }
+@keyframes wbc-dot { 0%, 60%, 100% { opacity: .3; transform: translateY(0); } 30% { opacity: 1; transform: translateY(-3px); } }
+@media (prefers-reduced-motion: reduce) { .wb-chat__dots i { animation: none; opacity: .7; } .wb-try, .wb-chat__now { transition: none; } }
+
+/* ---- the Claude sign-in as one line and one button, shown only while the chat cannot run */
+.wb-chat__gate { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-3); padding: var(--sp-3); border-block-start: 1px solid var(--st-blocked); background: var(--st-blocked-soft); color: var(--text); font: 500 1rem/1.5 var(--font-ui); }
+.wb-chat__gate[hidden] { display: none; }
+.wb-gate__t { flex: 1 1 12rem; min-inline-size: 0; overflow-wrap: anywhere; }
+.wb-chat__gate .btn { min-block-size: 44px; padding: 0 var(--sp-4); }
+
+/* ---- the box: Attach on one side, Send on the other; everything a developer tunes is in the fold */
+.wb-chat__composer { border-block-start: 0; }
+.wb-chat__foot { justify-content: space-between; }
+.wb-attach { min-inline-size: 0; padding: 0 var(--sp-3); }
+.wb-adv > summary, .wb-chat__advsum, .ca-adv__sum { display: inline-flex; align-items: center; gap: var(--sp-1); min-block-size: 36px; padding: 0 var(--sp-2); border-radius: var(--r-md); color: var(--text); font: 500 1rem/1.2 var(--font-ui); cursor: pointer; list-style: none; }
+.wb-adv > summary::-webkit-details-marker, .wb-chat__advsum::-webkit-details-marker, .ca-adv__sum::-webkit-details-marker { display: none; }
+.wb-adv > summary::after, .wb-chat__advsum::after, .ca-adv__sum::after { content: '◂'; }
+:dir(ltr) .wb-adv > summary::after, :dir(ltr) .wb-chat__advsum::after, :dir(ltr) .ca-adv__sum::after { content: '▸'; }
+.wb-adv[open] > summary::after, .wb-chat__adv[open] > .wb-chat__advsum::after, .ca-adv[open] > .ca-adv__sum::after { content: '▾'; }
+.wb-adv > summary:hover, .wb-chat__advsum:hover, .ca-adv__sum:hover { background: var(--hover-bg, var(--sunken)); }
+.wb-adv > summary:focus-visible, .ca-adv__sum:focus-visible, .wb-try:focus-visible, .wb-chat__gate .btn:focus-visible, .wb-chat .wb-ask:focus-visible { outline: 2px solid transparent; box-shadow: var(--ring-focus, 0 0 0 2px var(--raised), 0 0 0 4px var(--focus)); }
+.wb-chat__advbody { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; gap: var(--sp-2); max-block-size: min(38vh, 16rem); overflow: auto; padding: var(--sp-2) 2px 2px; }
+.wb-chat__advnote, .wb-chat__advbody .wb-chat__meta { grid-column: 1 / -1; }
+.wb-chat__advnote { margin: 0; font: 400 1rem/1.5 var(--font-ui); }
+.wb-chat__advbody .wb-chat__optl { color: var(--text); }
+.wb-chat__advbody .wb-chat__meta { display: grid; justify-content: start; gap: var(--sp-1); }
+
+/* ---- an approval card: the question, what changes, one «موافق» / «لا»; the raw request under «التفاصيل» */
+.wb-chat .wb-ask { padding: var(--sp-3) var(--sp-4); gap: var(--sp-2); border: 2px solid var(--st-blocked); border-radius: var(--r-lg); background: var(--raised); box-shadow: var(--shadow-2); }
+.wb-ask__q { font: 700 1.125rem/1.45 var(--font-ui); overflow-wrap: anywhere; text-wrap: balance; }
+.wb-ask__fx { margin: 0; font: 400 1rem/1.6 var(--font-read); overflow-wrap: anywhere; }
+.wb-ask__foot { display: grid; gap: var(--sp-2); padding-block-start: var(--sp-2); border-block-start: 1px solid var(--border); }
+.wb-ask__safe { margin: 0; font: 500 1rem/1.4 var(--font-ui); }
+.wb-ask__acts .btn { flex: 1 1 6rem; min-block-size: 44px; font-weight: 700; }
+.wb-ask__rawd { display: grid; gap: var(--sp-1); }
+.wb-ask .wb-diff__hunk { max-block-size: 9rem; }
+.wb-ask__rawd[open] > .wb-ask__rawsum { margin-block-end: var(--sp-1); }
+.wb-ask__rawsum { display: inline-flex; align-items: center; min-block-size: 32px; }
+/* answered: the card folds to one quiet line (the question, then what the person said); the change and the request stay under «التفاصيل» */
+.wb-chat .wb-ask:not([data-status="waiting"]) { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--sp-1) var(--sp-3); padding: var(--sp-2) var(--sp-3); border: 1px solid var(--border); background: transparent; box-shadow: none; }
+.wb-ask:not([data-status="waiting"]) > * { flex: 1 1 100%; min-inline-size: 0; }
+.wb-ask:not([data-status="waiting"]) > .wb-ask__q { order: -2; flex: 1 1 12rem; font: 500 1rem/1.5 var(--font-ui); text-wrap: wrap; }
+.wb-ask:not([data-status="waiting"]) > .wb-ask__done { order: -1; flex: 0 1 auto; font: 700 1rem/1.5 var(--font-ui); }
+
+/* ---- add-ons and connected services (wb-ext.js) */
+.wb-view__sub, .wb-sec__what, .wb-adv__note { margin: 0; max-inline-size: 70ch; color: var(--text); font: 400 1rem/1.6 var(--font-read); }
+.wb-ext:not([data-adv="1"]) .wb-ext__rm, .wb-ext:not([data-adv="1"]) .wb-ext__dev { display: none; }
+.wb-adv { display: grid; gap: var(--sp-2); justify-items: start; }
+.wb-adv__acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.wb-conn__head .wb-conn__sw { margin-inline-start: auto; }
+.wb-conn__state { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-3); }
+.wb-conn__more .wb-conn__token { inline-size: 100%; }
+.wb-try, .wb-ask__acts .btn, .wb-chat__jump, .wb-conn__sw { touch-action: manipulation; }
+
+/* A failed request (2026-11-18): a card with the plain sentence, the retry and the raw line folded under «التفاصيل». Layout only. */
+.wb-chat .wb-err { display: grid; gap: var(--sp-2); padding: var(--sp-3) var(--sp-4); border: 1px solid var(--border); border-radius: var(--r-lg); background: var(--raised); }
+.wb-err__t { margin: 0; font: 500 1rem/1.6 var(--font-ui); }
+.wb-err .wb-ask__acts .btn { flex: 0 1 auto; }
+
+/* Model, effort and agent (2026-11-18): one compact row of three pickers above the box; the line «يعمل: …» sits under the state. Layout only. Every target here is 44 px high (L14, 2026-12-10; it was 40). */
+.wb-chat__pick { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-2); }
+.wb-chat__pick .wb-chat__opt { display: block; grid-column: auto; min-inline-size: 0; }
+.wb-chat__pick .wb-input { inline-size: 100%; min-inline-size: 0; min-block-size: 44px; padding-block: 0; text-overflow: ellipsis; }
+.wb-chat__now { flex-wrap: wrap; }
+.wb-chat__using { flex: 1 0 100%; font: 500 1rem/1.4 var(--font-ui); overflow-wrap: anywhere; }
+
+/* ---- the mode button, the «الأوضاع» list with the effort slider (2026-11-19) */
+.wb-mode { display: inline-flex; align-items: center; gap: var(--sp-2); min-block-size: 44px; padding-inline: var(--sp-3); font: 500 1rem/1.2 var(--font-ui); }
+.wb-mode[aria-expanded="true"] { border-color: var(--accent); color: var(--accent-ink); }
+.wb-mode[data-mode="bypassPermissions"] { background: var(--st-not-fixed-soft); border-color: var(--st-not-fixed); color: var(--st-not-fixed-ink); font-weight: 700; }
+.wb-modes { position: absolute; inset-inline-start: 0; inset-block-end: calc(100% + var(--sp-1)); z-index: 30; display: grid; gap: var(--sp-1); inline-size: min(26rem, calc(100vw - 2rem)); padding: var(--sp-2); overflow-y: auto; overscroll-behavior: contain; background: var(--raised); border: 1px solid var(--border-strong); border-radius: var(--r-md); box-shadow: var(--shadow-2); }
+.wb-modes[hidden] { display: none; }
+.wb-modes__h { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--sp-1) var(--sp-3); margin: 0; padding: var(--sp-1) var(--sp-2); font: 700 1rem/1.3 var(--font-ui); }
+.wb-modes__k { font-weight: 500; color: var(--text); unicode-bidi: isolate; }
+.wb-modes__item { display: grid; grid-template-columns: 1.5rem 1fr 1.5rem; align-items: start; gap: var(--sp-2); text-align: start; min-block-size: 44px; padding: var(--sp-2); border: 1px solid transparent; border-radius: var(--r-sm); background: transparent; color: var(--text); cursor: pointer; font: 500 1rem/1.3 var(--font-ui); }
+.wb-modes__item:hover, .wb-modes__item:focus-visible { background: var(--accent-soft); color: var(--accent-ink); }
+.wb-modes__item[aria-checked="true"] { border-color: var(--accent); }
+.wb-modes__item[data-mode="bypassPermissions"] .wb-modes__nm { color: var(--st-not-fixed-ink); }
+.wb-modes__tx { display: grid; gap: 2px; min-inline-size: 0; }
+.wb-modes__nm { font-weight: 700; }
+.wb-modes__ds { font-weight: 400; overflow-wrap: anywhere; }
+.wb-modes__ck { font-weight: 700; color: var(--accent-ink); }
+.wb-modes__eff { display: grid; gap: var(--sp-1); padding: var(--sp-2); border-block-start: 1px solid var(--border); }
+.wb-modes__el { display: flex; justify-content: space-between; gap: var(--sp-3); font: 700 1rem/1.3 var(--font-ui); }
+.wb-modes__ev { font-weight: 500; }
+.wb-modes__range { inline-size: 100%; min-block-size: 28px; accent-color: var(--accent); }
+.wb-modes__ends { display: flex; justify-content: space-between; font: 400 1rem/1.3 var(--font-ui); }
+.wb-modes__rst { justify-self: start; min-block-size: 32px; padding: 0 var(--sp-3); border: 1px solid var(--border); border-radius: var(--r-sm); background: transparent; color: var(--text); font: 500 1rem/1.2 var(--font-ui); cursor: pointer; }
+.wb-modes__rst:hover { color: var(--accent-ink); border-color: var(--accent); }
+.wb-modes__warn { margin: 0; padding: var(--sp-2) var(--sp-3); border-radius: var(--r-sm); background: var(--st-not-fixed-soft); border: 1px solid var(--st-not-fixed); color: var(--st-not-fixed-ink); font: 700 1rem/1.4 var(--font-ui); }
+.wb-modes__note { margin: 0; padding: var(--sp-1) var(--sp-2); font: 400 1rem/1.4 var(--font-ui); }
+.wb-modes button:focus-visible, .wb-mode:focus-visible, .wb-qchip button:focus-visible, .wb-qchip__in:focus-visible, .wb-modes__range:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* ---- the queue under the box: one small chip per waiting message */
+.wb-queue { display: grid; gap: var(--sp-1); }
+.wb-queue[hidden] { display: none; }
+.wb-queue__t { margin: 0; font: 500 1rem/1.3 var(--font-ui); }
+.wb-queue__p { font-weight: 700; color: var(--st-blocked-ink, var(--text)); }
+.wb-queue__l { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-2); }
+.wb-qchip { display: inline-flex; align-items: center; gap: var(--sp-1); max-inline-size: 100%; padding-inline: var(--sp-3) var(--sp-1); border: 1px solid var(--border-strong); border-radius: var(--r-pill); background: var(--sunken); color: var(--text); font: 500 1rem/1.3 var(--font-ui); }
+.wb-qchip__n { min-inline-size: 0; max-inline-size: 22rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wb-qchip__b { flex: none; min-inline-size: 28px; min-block-size: 28px; border: 0; border-radius: var(--r-pill); background: transparent; color: inherit; font: 700 1rem/1 var(--font-ui); cursor: pointer; }
+.wb-qchip__b:hover { background: var(--surface); }
+.wb-qchip .wb-qchip__in { min-block-size: 32px; min-inline-size: 12rem; padding-block: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .wb-modes:not([hidden]), .wb-qchip { animation: wb-mode-in var(--dur-fast) var(--ease-critical) both; }
+  @keyframes wb-mode-in { from { opacity: 0; transform: translateY(var(--rise)); } to { opacity: 1; transform: none; } }
+  .wb-mode { transition: background-color var(--dur-hover) var(--ease-fade), border-color var(--dur-hover) var(--ease-fade), color var(--dur-hover) var(--ease-fade); }
+}

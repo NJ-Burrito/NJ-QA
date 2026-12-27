@@ -1,0 +1,363 @@
+{
+  "v": 1,
+  "note": "Shape of defaults/credentials/defaults.json and DATA/credentials/local.json: {\"v\":1,\"values\":{\"<group>.<key>\":\"...\"}}. local.json overlays defaults per key; an empty string means use the default. Secret fields never leave through MCP, the CLI, live files or logs.",
+  "groups": [
+    {
+      "id": "sanad",
+      "label_ar": "حساب الهوية",
+      "label_en": "Sign-in identity account"
+    },
+    {
+      "id": "backoffice",
+      "label_ar": "المكتب الخلفي",
+      "label_en": "Back office"
+    },
+    {
+      "id": "walkin",
+      "label_ar": "التقديم الحضوري: متلقي الخدمة",
+      "label_en": "Walk-in: service recipients"
+    },
+    {
+      "id": "portal",
+      "label_ar": "حساب البوابة",
+      "label_en": "Portal account"
+    },
+    {
+      "id": "payment",
+      "label_ar": "الدفع",
+      "label_en": "Payment"
+    },
+    {
+      "id": "licences",
+      "label_ar": "التراخيص",
+      "label_en": "Licences"
+    },
+    {
+      "id": "flowable",
+      "label_ar": "مصمم العمليات",
+      "label_en": "Process modeler"
+    },
+    {
+      "id": "site",
+      "label_ar": "موقع المشروع",
+      "label_en": "Project site"
+    },
+    {
+      "id": "api",
+      "label_ar": "واجهة API",
+      "label_en": "API"
+    },
+    {
+      "id": "jira",
+      "label_ar": "Jira",
+      "label_en": "Jira"
+    },
+    {
+      "id": "azure",
+      "label_ar": "Azure DevOps",
+      "label_en": "Azure DevOps"
+    },
+    {
+      "id": "email",
+      "label_ar": "البريد",
+      "label_en": "Email"
+    },
+    {
+      "id": "mattermost",
+      "label_ar": "Mattermost",
+      "label_en": "Mattermost"
+    }
+  ],
+  "fields": [
+    {
+      "group": "sanad",
+      "key": "nationalId",
+      "label_ar": "الرقم الوطني",
+      "label_en": "National ID",
+      "secret": false
+    },
+    {
+      "group": "sanad",
+      "key": "password",
+      "label_ar": "كلمة المرور",
+      "label_en": "Password",
+      "secret": true
+    },
+    {
+      "group": "sanad",
+      "key": "pin",
+      "label_ar": "الرمز السري",
+      "label_en": "PIN",
+      "secret": true
+    },
+    {
+      "group": "sanad",
+      "key": "email",
+      "label_ar": "البريد الإلكتروني",
+      "label_en": "Email",
+      "secret": false
+    },
+    {
+      "group": "sanad",
+      "key": "phone",
+      "label_ar": "الهاتف",
+      "label_en": "Phone",
+      "secret": false
+    },
+    {
+      "group": "backoffice",
+      "key": "user",
+      "label_ar": "المستخدم",
+      "label_en": "User",
+      "secret": false
+    },
+    {
+      "group": "backoffice",
+      "key": "password",
+      "label_ar": "كلمة المرور",
+      "label_en": "Password",
+      "secret": true
+    },
+    {
+      "group": "walkin",
+      "key": "applicantType",
+      "label_ar": "صفة الهوية (كما في القائمة: مواطن اردني، مقيم، شركة، مؤسسة، جمعية…)",
+      "label_en": "Identity type, as the list shows it (مواطن اردني, مقيم, شركة, مؤسسة …)",
+      "secret": false
+    },
+    {
+      "group": "walkin",
+      "key": "applicantNationalId",
+      "label_ar": "الرقم الوطني للمنشأة أو للشخص",
+      "label_en": "Establishment or person national number",
+      "secret": false
+    },
+    {
+      "group": "walkin",
+      "key": "foundationDate",
+      "label_ar": "تاريخ التأسيس (إن طُلب)",
+      "label_en": "Foundation date (if asked)",
+      "secret": false
+    },
+    {
+      "group": "walkin",
+      "key": "agentType",
+      "label_ar": "نوع المفوّض",
+      "label_en": "Agent type",
+      "secret": false
+    },
+    {
+      "group": "walkin",
+      "key": "agentNationalId",
+      "label_ar": "الرقم الوطني للمفوّض",
+      "label_en": "Agent national number",
+      "secret": false
+    },
+    {
+      "group": "walkin",
+      "key": "residentStatus",
+      "label_ar": "حالة الإقامة",
+      "label_en": "Resident status",
+      "secret": false
+    },
+    {
+      "group": "walkin",
+      "key": "birthDate",
+      "label_ar": "تاريخ الميلاد",
+      "label_en": "Birth date",
+      "secret": false
+    },
+    {
+      "group": "walkin",
+      "key": "civilNo",
+      "label_ar": "رقم القيد المدني",
+      "label_en": "Civil registration number",
+      "secret": false
+    },
+    {
+      "group": "walkin",
+      "key": "email",
+      "label_ar": "البريد الإلكتروني",
+      "label_en": "Email",
+      "secret": false
+    },
+    {
+      "group": "walkin",
+      "key": "mobile",
+      "label_ar": "الهاتف",
+      "label_en": "Mobile",
+      "secret": false
+    },
+    {
+      "group": "portal",
+      "key": "establishmentNo",
+      "label_ar": "رقم المنشأة",
+      "label_en": "Establishment no.",
+      "secret": false
+    },
+    {
+      "group": "portal",
+      "key": "delegateNo",
+      "label_ar": "رقم المفوّض",
+      "label_en": "Delegate no.",
+      "secret": false
+    },
+    {
+      "group": "portal",
+      "key": "password",
+      "label_ar": "كلمة المرور",
+      "label_en": "Password",
+      "secret": true
+    },
+    {
+      "group": "payment",
+      "key": "user",
+      "label_ar": "المستخدم",
+      "label_en": "User",
+      "secret": false
+    },
+    {
+      "group": "payment",
+      "key": "password",
+      "label_ar": "كلمة المرور",
+      "label_en": "Password",
+      "secret": true
+    },
+    {
+      "group": "licences",
+      "key": "file",
+      "label_ar": "ملف التراخيص",
+      "label_en": "Licences file",
+      "secret": false,
+      "placeholder": "reference/test-data/licences.json"
+    },
+    {
+      "group": "flowable",
+      "key": "url",
+      "label_ar": "العنوان",
+      "label_en": "URL",
+      "secret": false
+    },
+    {
+      "group": "flowable",
+      "key": "user",
+      "label_ar": "المستخدم",
+      "label_en": "User",
+      "secret": false
+    },
+    {
+      "group": "flowable",
+      "key": "password",
+      "label_ar": "كلمة المرور",
+      "label_en": "Password",
+      "secret": true
+    },
+    {
+      "group": "site",
+      "key": "url",
+      "label_ar": "عنوان الموقع",
+      "label_en": "Site URL",
+      "secret": false
+    },
+    {
+      "group": "site",
+      "key": "user",
+      "label_ar": "المستخدم",
+      "label_en": "User",
+      "secret": false
+    },
+    {
+      "group": "site",
+      "key": "password",
+      "label_ar": "كلمة المرور",
+      "label_en": "Password",
+      "secret": true
+    },
+    {
+      "group": "api",
+      "key": "baseUrl",
+      "label_ar": "عنوان الواجهة",
+      "label_en": "API base URL",
+      "secret": false
+    },
+    {
+      "group": "api",
+      "key": "token",
+      "label_ar": "الرمز",
+      "label_en": "Token",
+      "secret": true
+    },
+    {
+      "group": "jira",
+      "key": "baseUrl",
+      "label_ar": "عنوان Jira",
+      "label_en": "Jira base URL",
+      "secret": false,
+      "placeholder": "https://<your-site>.atlassian.net"
+    },
+    {
+      "group": "jira",
+      "key": "user",
+      "label_ar": "المستخدم",
+      "label_en": "User",
+      "secret": false
+    },
+    {
+      "group": "jira",
+      "key": "token",
+      "label_ar": "الرمز",
+      "label_en": "API token",
+      "secret": true
+    },
+    {
+      "group": "azure",
+      "key": "org",
+      "label_ar": "المؤسسة",
+      "label_en": "Organisation",
+      "secret": false,
+      "placeholder": "https://dev.azure.com/<org>"
+    },
+    {
+      "group": "azure",
+      "key": "user",
+      "label_ar": "المستخدم",
+      "label_en": "User",
+      "secret": false
+    },
+    {
+      "group": "azure",
+      "key": "pat",
+      "label_ar": "رمز الوصول",
+      "label_en": "PAT",
+      "secret": true
+    },
+    {
+      "group": "email",
+      "key": "address",
+      "label_ar": "العنوان",
+      "label_en": "Address",
+      "secret": false
+    },
+    {
+      "group": "email",
+      "key": "password",
+      "label_ar": "كلمة المرور",
+      "label_en": "Password",
+      "secret": true
+    },
+    {
+      "group": "mattermost",
+      "key": "webhookUrl",
+      "label_ar": "رابط الـ Webhook الوارد",
+      "label_en": "Incoming webhook URL",
+      "secret": true
+    },
+    {
+      "group": "mattermost",
+      "key": "channel",
+      "label_ar": "القناة الافتراضية (مثل ‎@user أو اسم القناة)",
+      "label_en": "Default channel (@user or channel name)",
+      "secret": false
+    }
+  ]
+}

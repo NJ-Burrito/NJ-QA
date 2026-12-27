@@ -1,0 +1,57 @@
+/* The in-app folder picker (js/components/folder-picker.js). Shared components: .sheet dialog, .btn, .icon-btn, .input, .brow rows
+   (selected = accent edge and tint, hover = grey, focus = the blue ring from base.css). Logical properties only; tokens only. */
+dialog.sheet.picker { inline-size: min(46rem, calc(100vw - 2 * var(--sp-5))); max-block-size: calc(100vh - 2 * var(--sp-5)); flex-direction: column; }   /* no display here: it would override the hidden state of a closed dialog and draw the picker on every tab */
+dialog.sheet.picker[open] { display: flex; }
+.picker__body { display: grid; gap: var(--sp-3); overflow: auto; min-block-size: 0; }
+.picker__hint { margin: 0; color: var(--muted); }
+.picker__places { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.picker__place { min-block-size: var(--hit, 44px); padding: 0 var(--sp-3); }
+.picker__place.is-on { border: 2px solid var(--accent); background: var(--accent-soft); color: var(--accent-ink); font-weight: 700; box-shadow: var(--halo-tight); }
+.picker__place--mydata { border-color: var(--accent); color: var(--accent-ink); font-weight: 700; }
+.picker__nav { display: flex; align-items: center; gap: var(--sp-2); }
+.picker__crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; flex: 1 1 auto; min-inline-size: 0; padding: var(--sp-1) var(--sp-2); background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-md); }
+.picker__crumb { font: 500 1rem/1.2 var(--font-ui); min-block-size: 36px; padding: 0 var(--sp-2); border: 0; border-radius: var(--r-sm); background: transparent; color: var(--text); cursor: pointer; }
+.picker__crumb:hover { background: color-mix(in srgb, var(--surface), var(--text) 9%); }
+.picker__crumb:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.picker__crumb[aria-current="true"] { font-weight: 700; color: var(--accent-ink); }
+.picker__sep { color: var(--muted); }
+.picker__goto { display: flex; gap: var(--sp-2); }
+.picker__goto .input { flex: 1 1 auto; }
+.picker__list { list-style: none; margin: 0; padding: var(--sp-2); display: grid; gap: var(--sp-1); max-block-size: 18rem; overflow: auto; }   /* 8 px pad: room for the selected row halo inside the scroll box */
+.picker__row { inline-size: 100%; text-align: start; min-block-size: 44px; }
+.picker__row .brow__name { overflow-wrap: anywhere; }
+.picker__row .picker__ico { flex: none; inline-size: 1.5rem; text-align: center; }
+.picker__row[aria-selected="true"]::after { content: ""; display: inline-block; inline-size: 1em; block-size: 1em; background: currentColor; -webkit-mask: var(--gi-check) center / contain no-repeat; mask: var(--gi-check) center / contain no-repeat; color: var(--accent-ink); }
+.picker__row.is-on { border: 2px solid var(--accent); background: var(--accent-soft); color: var(--accent-ink); font-weight: 700; box-shadow: var(--halo-tight); }
+.picker__row:hover:not(.is-on) { background: color-mix(in srgb, var(--field-bg), var(--text) 7%); border-color: var(--text); }
+.picker__row:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.picker__msg { margin: 0; min-block-size: 1.5em; font: 500 1rem/1.5 var(--font-ui); color: var(--st-not-fixed-ink); }
+.picker__msg:empty { min-block-size: 0; }
+.picker__mk { display: flex; gap: var(--sp-2); align-items: center; flex-wrap: wrap; }
+.picker__mk .input { flex: 1 1 14rem; }
+.picker__foot { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; justify-content: space-between; padding: var(--sp-4) var(--sp-5); border-block-start: 1px solid var(--border); }
+.picker__sel { flex: 1 1 14rem; min-inline-size: 0; display: grid; gap: 2px; }
+.picker__sel .path { flex: none; }
+.picker__acts { display: flex; gap: var(--sp-3); }
+@media (max-width: 640px) { .picker__nav { flex-wrap: wrap; } }
+
+/* update card: progress */
+/* Settings › Update: two groups, install a copy and the updates folder; 8 px inside a group, 24 px between them (L43, 2026-12-10: the folder's
+   heading sat 0 px under the paragraph above it) */
+.card.upd { display: grid; gap: var(--sp-2); }
+.card.upd > h3 { margin-block-start: var(--sp-4); }
+.card.upd > :empty { display: none; }   /* the plan and result boxes add no gap until they hold something */
+.upd-bar { block-size: 10px; inline-size: 100%; border-radius: var(--r-pill); background: var(--sunken); border: 1px solid var(--border); overflow: hidden; margin-block: var(--sp-2); }
+.upd-bar__fill { display: block; block-size: 100%; background: var(--accent); border-radius: var(--r-pill); transition: inline-size var(--dur-fast, .15s) linear; }   /* motion-ok: a progress bar is the one place linear is right (L6) */
+.upd-ready { display: grid; gap: var(--sp-2); padding: var(--sp-3) var(--sp-4); margin-block-start: var(--sp-3); border: 1px solid var(--border); border-radius: var(--r-lg); background: var(--surface); }
+.upd-failed, .upd-bad { border-color: var(--st-not-fixed); }
+.upd-done { border-color: var(--st-fixed); }
+@media (prefers-reduced-motion: reduce) { .upd-bar__fill { transition: none; } }
+/* Export › share-ready release notes (export-card.js paintShare) */
+.exp-share__text { inline-size: 100%; resize: vertical; padding: var(--sp-3); border: 1px solid var(--border); border-radius: var(--r-md, 8px); background: var(--bg); color: var(--text); font: inherit; line-height: 1.7; white-space: pre-wrap; }
+
+/* ================= OCD pass (crew C, 2026-11-15) ================= */
+
+.picker__crumb:focus-visible, .picker__row:focus-visible { outline: 2px solid transparent; outline-offset: 0; box-shadow: var(--ring-focus, 0 0 0 2px var(--raised), 0 0 0 4px var(--focus)); }
+.picker__row.is-on:focus-visible, .picker__place.is-on:focus-visible { box-shadow: var(--halo-tight), var(--ring-focus, 0 0 0 2px var(--raised), 0 0 0 4px var(--focus)); }
+.picker__crumbs { box-shadow: var(--well-inset, none); }

@@ -1,0 +1,149 @@
+/* NJ-QA shell (SHELL crew, 2026-12-01). Decisions and their reasons: brand/SHELL-DECISIONS.md. Gates: hub/test/shell.mjs, hub/test/radius.mjs.
+   Loaded after brand/interactions.css, so it is the last word on the ribbon, the glass lens, buttons and the ground each layer sits on.
+   Tokens only (brand/tokens.css: --overlay, --glass-*, --shadow-bar, --tint-*, --band). Logical properties only. No backdrop-filter anywhere. */
+
+/* ---- 0. page ground and scrollbar ------------------------------------------------------------------------------------
+   The page always carries its scrollbar (R5): a tab that fits the window (Workbench) no longer sits ~17 px beside a tab that scrolls.
+   overflow-y: scroll, not scrollbar-gutter: the bar's own track fills the strip, and the intro splash keeps covering what it covered before. */
+html { overflow-y: scroll; }
+/* Every scrollbar, the page's and each inner scroller's, wears the tool's own tokens in both themes (2026-12-02; it was the system's grey/white bar):
+   thin, a rounded thumb (--r-pill, drawn 8 px inside a 14 px lane by a transparent border), the lane is the page ground (a transparent track shows
+   html's --sunken, and a card's own surface inside a card), the thumb is one border step and turns accent under the pointer, no arrow buttons.
+   Chromium ignores ::-webkit-scrollbar as soon as scrollbar-color / scrollbar-width are set, so the standard pair is only the fallback for an
+   engine without the pseudo; no other rule may set it (the two inner scrollers that did, wb-chat.css and workbench.css, no longer do). */
+::-webkit-scrollbar { width: 14px; height: 14px; background: transparent; }
+::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); background-clip: padding-box; border: 3px solid transparent; border-radius: var(--r-pill); min-height: 44px; min-width: 44px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); background-clip: padding-box; }
+::-webkit-scrollbar-thumb:active { background: var(--accent-hover); background-clip: padding-box; }
+::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+@supports not selector(::-webkit-scrollbar) { * { scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; } }
+.nq-defs { position: absolute; inline-size: 0; block-size: 0; overflow: hidden; }   /* holds the lens map only */
+.main { background: var(--sunken); }                    /* E2: the page is the lowest step; chrome, cards and popovers rise from it */
+.banners { background: var(--sunken); }
+
+/* ---- 1. ribbon: chrome -> recessed track -> glass lens (R1) ---------------------------------------------------------- */
+.app-header { background: var(--surface); border: 0; box-shadow: var(--shadow-bar); --ring-gap: var(--surface); }
+.app-footer { background: var(--surface); border: 0; box-shadow: var(--shadow-bar-up); }
+.banner { border: 0; background: var(--tint-accent); }  /* R6: a tinted band, no rule */
+
+/* the tab track hugs its tabs; the tools keep the end through their own auto margin */
+.tabs { flex: 0 0 auto; align-self: center; min-block-size: 0; padding: 3px; gap: 0; border-radius: var(--r-seg); background: var(--field-bg); box-shadow: var(--well-inset); isolation: isolate; }
+.tab { position: relative; z-index: 1; border-radius: calc(var(--r-seg) - 3px); font-weight: 500; }
+.tab:hover:not([aria-selected="true"]) { color: var(--text); background: var(--hover-bg); }
+.tab[aria-selected="true"], .tab[aria-selected="true"]:focus-visible { color: var(--accent-ink); background: none; font-weight: 500; }   /* R4: the lens and the ink say "selected"; the width never changes */
+.tab[aria-selected="true"] { box-shadow: none; }
+.tab[aria-selected="true"]:focus-visible { box-shadow: var(--ring-focus); }
+/* the lens under the selected tab: the tab's own box (real width, --tab-w), moved by one transform (--tab-x) */
+.tabs .tab-indicator { inset-block: 3px; inset-inline-start: 0; inline-size: calc(var(--tab-w, 0) * 1px); block-size: auto; z-index: 0; pointer-events: none;
+  border-radius: calc(var(--r-seg) - 3px); will-change: transform; }
+
+/* the two switches of the ribbon are tracks like the tabs: no edge, a recessed well (form switches keep their firm edge) */
+.header-tools .seg { border: 0; --seg-b: 0px; }
+
+/* profile chip (C2): a 44 px capsule round a 32 px avatar, 6 px on every near side, so the hover plate is concentric with the face */
+.me { padding: 0 6px; gap: 6px; border: 0; }
+.me__name { padding-inline-end: var(--sp-2); }
+.me:hover { background: var(--hover-bg); }
+
+/* ---- 2. buttons (B1..B3): faces lit from above, quiet hover, the press stays 0.97 --------------------------------------- */
+:root { --sheen: linear-gradient(112deg, transparent 14%, color-mix(in srgb, var(--focus) 12%, transparent) 36%, transparent 54%, color-mix(in srgb, var(--accent) 12%, transparent) 78%, transparent 97%); }   /* the glass light on small things: buttons, chips, tiles */
+.btn { background: var(--sheen), linear-gradient(to bottom, var(--overlay), color-mix(in srgb, var(--overlay), var(--raised) 60%)); border-color: var(--border-strong); color: var(--text);
+  box-shadow: inset 0 1px 0 var(--btn-edge), 0 1px 2px rgb(var(--shadow-rgb) / calc(.10 * var(--sa))); }
+.btn:hover { background: var(--sheen), color-mix(in srgb, var(--overlay), var(--text) 6%); border-color: var(--edge-strong); color: var(--text);
+  box-shadow: inset 0 1px 0 var(--btn-edge), 0 2px 6px rgb(var(--shadow-rgb) / calc(.14 * var(--sa))); }
+.btn:focus-visible { box-shadow: inset 0 1px 0 var(--btn-edge), var(--ring-focus); }
+.btn--accent, .btn--primary { background: linear-gradient(to bottom, var(--accent), var(--accent-foot)); color: var(--on-accent); border-color: var(--accent-foot);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .28), 0 1px 2px rgb(var(--shadow-rgb) / calc(.18 * var(--sa))), 0 6px 16px -6px color-mix(in srgb, var(--accent) 55%, transparent); }
+.btn--accent:hover, .btn--primary:hover { background: linear-gradient(to bottom, var(--accent-hover), var(--accent-hover-foot)); color: var(--on-accent); border-color: var(--accent-hover-foot);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .28), 0 2px 4px rgb(var(--shadow-rgb) / calc(.18 * var(--sa))), 0 8px 20px -6px color-mix(in srgb, var(--accent) 60%, transparent); }
+.btn--accent:focus-visible, .btn--primary:focus-visible { box-shadow: inset 0 1px 0 rgb(255 255 255 / .28), var(--ring-focus); }
+.btn--ghost { background: none; border-color: transparent; box-shadow: none; color: var(--accent-ink); }
+.btn--ghost:hover { background: var(--hover-bg); border-color: transparent; box-shadow: none; color: var(--accent-ink); }
+.btn--ghost:focus-visible { box-shadow: var(--ring-focus); }
+.btn:disabled, .btn:disabled:hover { background: var(--overlay); color: var(--text); border-color: var(--border-strong); box-shadow: none; }
+.btn--primary:disabled, .btn--primary:disabled:hover, .btn--accent:disabled, .btn--accent:disabled:hover { background: var(--accent); color: var(--on-accent); border-color: var(--accent); box-shadow: none; }
+.banner .btn:not(:hover) { background: var(--overlay); }
+
+/* filter pills (B5): multi-choice, so flat. On = accent tint + accent edge; the glow is kept for status */
+:is(.fbar, .h2-filters, .ncenter__types) :is(.fchip[aria-pressed="true"], .nchip.is-on) { box-shadow: none; }
+.fcl[data-mode="all"] .fchip[aria-pressed="true"] { background: var(--overlay); box-shadow: inset 0 1px 0 var(--btn-edge); }
+
+/* ---- 3. liquid glass lens (G1..G5) --------------------------------------------------------------------------------------
+   One per single-choice group: the selected tab, the chosen segment, the chosen Settings category, the chosen decision.
+   Layers: fill (--overlay) + specular rim + inner light edge + lower inner shade (box-shadow), a refracted layer (::before, bent by the static
+   #nq-lens map in index.html) and a soft caustic at the foot (::after), both kept to the edges by --lens-clear. Labels sit above, unfiltered.
+   Without the filter the layers still read as a lit plate. */
+@property --glass { syntax: "<integer>"; inherits: false; initial-value: 0; }
+:is(.tab-indicator, .seg__thumb, .set-tab[aria-selected="true"], .dbar__b[aria-pressed="true"], .gls [aria-pressed="true"]) {
+  --glass: 1; --lens-rim: color-mix(in srgb, var(--accent) 66%, transparent); --lens-glow: color-mix(in srgb, var(--accent) 30%, transparent);
+  --lens-shadow: inset 0 0 0 1px var(--lens-rim), inset 0 2px 0 var(--glass-edge), inset 0 -2px 2px -1px var(--glass-shade),
+    0 1px 2px rgb(var(--shadow-rgb) / calc(.16 * var(--sa))), 0 5px 12px -5px rgb(var(--shadow-rgb) / calc(.22 * var(--sa)));
+  /* the light is strongest at the lens's upper and lower edge, as on real glass, and carries on at 70 % across the label band (owner 2026-12-01: an
+     edges-only lens read as no glass at all); hub/test/shell.mjs gates both: the label band is visibly glass, and the pixels under every label keep 4.5:1 */
+  --lens-clear: linear-gradient(to bottom, #000 0, #000 10%, rgb(0 0 0 / .7) 30%, rgb(0 0 0 / .7) 72%, #000 92%, #000 100%);
+  background: var(--overlay); overflow: hidden; isolation: isolate; box-shadow: var(--lens-shadow);
+}
+:is(.tab-indicator, .seg__thumb, .set-tab[aria-selected="true"], .dbar__b[aria-pressed="true"], .gls [aria-pressed="true"])::before { content: ""; position: absolute; inset: -8px; z-index: -1; pointer-events: none;
+  background: radial-gradient(42% 70% at 22% 20%, var(--glass-edge), transparent 70%),
+    linear-gradient(112deg, transparent 20%, var(--lens-glow) 37%, transparent 50%, color-mix(in srgb, var(--focus) 24%, transparent) 66%, transparent 80%);
+  filter: url("#nq-lens"); -webkit-mask: var(--lens-clear); mask: var(--lens-clear); }
+:is(.tab-indicator, .seg__thumb, .set-tab[aria-selected="true"], .dbar__b[aria-pressed="true"], .gls [aria-pressed="true"])::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit;
+  background: radial-gradient(70% 90% at 50% 125%, var(--lens-glow), transparent 70%); transform: none; -webkit-mask: var(--lens-clear); mask: var(--lens-clear); }
+.set-tab[aria-selected="true"], .dbar__b[aria-pressed="true"] { position: relative; }
+/* the label on a lens */
+.seg__o[aria-checked="true"] { color: var(--accent-ink); }
+.seg:not(.has-thumb) .seg__o[aria-checked="true"] { background: var(--overlay); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 66%, transparent); }   /* before the thumb exists */
+.seg__o[aria-checked="true"]:focus-visible { box-shadow: var(--ring-focus); }
+:is(.seg__o[aria-checked="true"], .set-tab[aria-selected="true"], .dbar__b[aria-pressed="true"]) .nq-i { --ic-main: var(--accent-ink); --ic-accent: var(--accent-ink); }
+.set-tab[aria-selected="true"] { color: var(--accent-ink); font-weight: 700; }
+.set-tab[aria-selected="true"]:focus-visible, .dbar__b[aria-pressed="true"]:focus-visible { box-shadow: var(--lens-shadow), var(--ring-focus); }
+/* the decision bar: each choice shows its meaning on hover, and the chosen one is the lens with that meaning on its rim (B4) */
+.dbar__b--approve { --dec: var(--st-fixed); --dec-ink: var(--st-fixed-ink); --dec-tint: var(--tint-ok); }
+.dbar__b--edit { --dec: var(--accent); --dec-ink: var(--accent-ink); --dec-tint: var(--tint-accent); }
+.dbar__b--reject { --dec: var(--st-not-fixed); --dec-ink: var(--st-not-fixed-ink); --dec-tint: var(--tint-bad); }
+.dbar__b--question { --dec: var(--brand-a); --dec-ink: var(--brand-a-ink); --dec-tint: var(--tint-info); }
+.dbar__b:not(.btn--accent):not([aria-pressed="true"]):hover:not(:disabled) { background: var(--dec-tint); border-color: var(--dec); color: var(--dec-ink); }
+.dbar__b[aria-pressed="true"], .dbar__b[aria-pressed="true"]:disabled:hover { --lens-rim: var(--dec); --lens-glow: color-mix(in srgb, var(--dec) 26%, transparent);
+  background: var(--overlay); border-color: transparent; color: var(--dec-ink); font-weight: 700; box-shadow: var(--lens-shadow); }   /* the chosen «اعتماد» is disabled: it keeps its lens under the pointer too */
+.dbar__b[aria-pressed="true"]:disabled:disabled .nq-i.dbar__ico { --_m: var(--dec-ink); --_a: var(--dec-ink); opacity: 1; }   /* the chosen decision cannot be pressed again, but it is the answer: its icon is not greyed */
+@media (prefers-contrast: more), (forced-colors: active) {
+  :is(.tab-indicator, .seg__thumb, .set-tab[aria-selected="true"], .dbar__b[aria-pressed="true"], .gls [aria-pressed="true"]) { box-shadow: inset 0 0 0 2px var(--accent); }
+  :is(.tab-indicator, .seg__thumb, .set-tab[aria-selected="true"], .dbar__b[aria-pressed="true"], .gls [aria-pressed="true"])::before,
+  :is(.tab-indicator, .seg__thumb, .set-tab[aria-selected="true"], .dbar__b[aria-pressed="true"], .gls [aria-pressed="true"])::after { content: none; }
+}
+@media (forced-colors: active) { .tab-indicator, .seg__thumb { background: Highlight; } }
+
+/* ---- 4. the top step: popovers, menus, dialogs and toasts sit on --overlay (E1) ----------------------------------------- */
+.fpop, .fpop__h, #toasts .toast, dialog.sheet, .lb, .crew-pop, .wb-menu, .wb-pop, .wb-attach__menu, .wb-modes, .wb-qp__box { background: var(--overlay); }
+
+/* ---- 5. section bands (E6): a head that was parted from its body by a hairline is a band of --band now, with the corner of the box it sits in ---- */
+.sheet__head { border-block-end: 0; background: var(--band); border-start-start-radius: calc(var(--r-xl) - 1px); border-start-end-radius: calc(var(--r-xl) - 1px); }
+.group > summary { background: var(--band); border-radius: calc(var(--r-lg) - 1px); }
+.group[open] > summary { border-end-start-radius: 0; border-end-end-radius: 0; }
+.group, .group__body { background: var(--raised); }
+.group__body { border-block-start: 0; border-end-start-radius: calc(var(--r-lg) - 1px); border-end-end-radius: calc(var(--r-lg) - 1px); }
+
+/* ---- 6. ribbon icons: one colour, the tab's own ink (ICON crew hook: --ic-main / --ic-accent). The filled drawing and the lens mark the selected tab;
+   two-tone icons stay for the pages, where colour carries meaning. No :hover / :active motion here: icon motion is one-shot, from brand/interactions.js. ---- */
+.tab .nq-i { --ic-main: currentColor; --ic-accent: currentColor; }
+
+/* ---- panes: the house glass behind every card and panel (owner 2026-12-03: History first, then every tab and the notification centre) ----
+   One picture per theme (brand/tools/build_glass.mjs) over the element's own colour, so a tinted card keeps its meaning. No filter, no extra layer.
+   A pane has no gold rim: that stays the mark of a choice (section 3). A card inside a card is plain, one sheet of glass at a time. */
+:root { --pane-img: url("../../brand/glass/pane-light.webp"); }
+:root[data-theme="dark"] { --pane-img: url("../../brand/glass/pane-dark.webp"); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --pane-img: url("../../brand/glass/pane-dark.webp"); } }
+:is(.main .card, .main .set-nav, .main .wb-shell, .ncenter) {
+  background-image: var(--pane-img), linear-gradient(160deg, color-mix(in srgb, var(--brand-a) 8%, transparent), transparent 46%, color-mix(in srgb, var(--accent) 6%, transparent));
+  background-size: max(100%, 900px) 520px, 100% 100%; background-position: right top; background-repeat: no-repeat;
+  border-color: transparent;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--glass-edge) 45%, transparent), inset 0 2px 0 var(--glass-edge), inset 0 -2px 3px -1px var(--glass-shade), var(--shadow-2);
+}
+.wb-shell :is(.wb-side, .wb-aside, .wb-panel, .wb-files, .wb-chat, .wb-editor, .wb-term) { background-color: transparent; }   /* the Workbench is one sheet: its columns let it through, its bars and wells are cut into it */
+.wb-shell :is(.wb-act, .wb-ed__head, .wb-panel__head, .wb-sbar, .wb-chat__now, .wb-term__log) { background-color: color-mix(in srgb, var(--sunken) 74%, transparent); }
+/* plates: the smaller cards and chips that lie on a pane or on the page. Only their light is set here; colour, edge and glow stay their state's. */
+.app .main :is(.fcl .fchip[aria-pressed="true"], .tile, .rv-metric, .gchip, .rv-list__i, .tsvc__link, .ttask__c, .fchip, .dbar__done, .agent, .needs__i) {
+  background-image: linear-gradient(to bottom, color-mix(in srgb, var(--glass-edge) 60%, transparent), transparent 3px), var(--sheen); }
+.main .card .card { background-image: none; box-shadow: var(--shadow-1); border-color: var(--border); }
+@media (prefers-contrast: more), (forced-colors: active) { :is(.main .card, .main .set-nav, .main .wb-shell, .ncenter) { background-image: none; border-color: var(--border-strong); } }

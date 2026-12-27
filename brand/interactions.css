@@ -1,0 +1,238 @@
+/* NJ-QA interactions: the animated logo, and hover / press / focus feedback for icons, buttons, avatars and fields.
+   Needs tokens.css + motion.css (durations, springs); runtime in interactions.js. Loaded after the hub's own CSS, so it refines
+   .btn, .input, .seg, .switch and .avatar in one place.
+   House rules (motion.md + apple-design): transform, opacity and colour only; hover 120 to 180 ms; press answers on pointer-down
+   (:active) and releases on a critically damped spring; everything is a transition so it retargets mid-flight; loops pause
+   when the window is hidden (html[data-paused]); reduced motion keeps colour, drops travel. Exceptions, each one-shot:
+   the logo's ring and check draw with stroke-dashoffset (as icons.css nq-draw does), and the primary sheen is a --dur-sheen sweep. */
+
+/* durations, distances and press scales come from motion.css (one scale for the whole hub); --dur-hover is defined there too */
+
+/* focus rings fade in: colour only, the ring itself never moves (an animation, so it works whatever transition a control has).
+   Declared first so a later one-shot (the field shake) wins on the same element. Forced-colours mode keeps the system ring. */
+@media (forced-colors: none) { :focus-visible { animation: nqx-ring var(--dur-hover) var(--ease-fade); } }
+@keyframes nqx-ring { from { outline-color: transparent; } }
+
+/* ===== 1. Logo (inline lockup from logo/logo.js): mark, wordmark and by-line are ONE unit with one hit area ===== */
+.nq-logo-host { display: inline-flex; line-height: 0; }
+.nq-logo { display: block; block-size: 42px; inline-size: auto; overflow: visible; transform-origin: center;
+  transition: transform var(--dur-base) var(--ease-critical); }
+/* index.html ships both directions inline for the first paint; only the page's own shows until the script keeps it */
+[dir="rtl"] .nq-logo[data-v="ltr"], [dir="ltr"] .nq-logo[data-v="rtl"] { display: none; }
+.nq-logo .nq-word { fill: var(--text); }
+.nq-logo .nq-l { transform-box: fill-box; transform-origin: center bottom; }
+.nq-logo .nq-hy { fill: var(--accent); }   /* the hyphen is gold, like the bezel */
+.nq-logo .nq-by { fill: var(--muted); }
+/* the eye is the real Lens Warden (src/lens-warden-mark.svg: pearl, gold bezel, eight-blade iris, night-glass plate: its own colours, both
+   themes). Only the hooks below are CSS: a pale highlight traced round the bezel and the iris, and the three first blades (nq-d1..3). */
+.nq-logo .nq-ring { stroke: rgb(255 240 196 / .62); stroke-width: .8; }
+.nq-logo .nq-check { stroke: rgb(255 236 170 / .7); stroke-width: .7; }
+.nq-logo :is(.nq-d1, .nq-d2, .nq-d3, .nq-blades, .nq-spark) { transform-box: fill-box; transform-origin: center; }
+.nq-logo .nq-spark { opacity: 0; }                      /* the pupil's glint: only on hover */
+.nq-logo .nq-lid-u { transform: translateY(-24px); }   /* the pearl eyelids rest open, clear of the iris (the blink brings them to the seam) */
+.nq-logo .nq-lid-l { transform: translateY(24px); }
+.nq-logo .nq-mark { transform-box: fill-box; transform-origin: center; transition: transform var(--dur-base) var(--ease-critical); }
+
+/* load, 1.18 s, once: the ring draws (the route), the stations light as the pen passes them (applicant, desk, output), the check
+   strokes in, then the wordmark writes on letter by letter in reading order and the by-line fades in. interactions.js removes
+   .is-intro when the last one-shot ends, so nothing is left running. */
+.nq-logo.is-intro :is(.nq-ring, .nq-check) { stroke-dasharray: 1 1; }
+.nq-logo.is-intro .nq-ring { animation: nql-draw 500ms ease-in-out both; }   /* motion-ok: the logo mark's own draw and lap (brand, 2.0.35-2.0.37), not UI feedback */
+.nq-logo.is-intro .nq-base { animation: nql-fade 300ms var(--ease-critical) 120ms both; }   /* motion-ok: the load animation, once, nothing is waiting on it */
+.nq-logo.is-intro .nq-d1 { animation: nql-station 240ms var(--ease-critical) 225ms both; }
+.nq-logo.is-intro .nq-d2 { animation: nql-station 240ms var(--ease-critical) 355ms both; }
+.nq-logo.is-intro .nq-d3 { animation: nql-station 240ms var(--ease-critical) 480ms both; }
+.nq-logo.is-intro .nq-check { animation: nql-draw 300ms var(--ease-critical) 540ms both; }
+.nq-logo.is-intro .nq-l { animation: nql-write 260ms var(--ease-critical) calc(720ms + var(--i, 0) * 45ms) both; }
+.nq-logo.is-intro .nq-by { animation: nql-fade 300ms var(--ease-critical) 880ms both; }
+@keyframes nql-draw { 0% { stroke-dashoffset: 1; opacity: 0; } 6% { opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 1; } }
+@keyframes nql-station { from { transform: scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes nql-write { from { opacity: 0; transform: translateY(2px); } to { opacity: 1; transform: none; } }
+@keyframes nql-fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* hover or keyboard focus anywhere on the lockup: one pass, then rest. The stations pulse along the ring, the wordmark letters
+   lift 2 px in a wave (30 ms apart, reading order), the by-line takes the accent tint and lets it go. interactions.js adds
+   .is-pulse on pointer-enter / focus-visible and removes it when the pass ends, so leaving mid-pass never cuts it. */
+.nq-logo.is-pulse .nq-d1 { animation: nql-pulse 300ms var(--ease-critical) both; }
+.nq-logo.is-pulse .nq-d2 { animation: nql-pulse 300ms var(--ease-critical) 100ms both; }
+.nq-logo.is-pulse .nq-d3 { animation: nql-pulse 300ms var(--ease-critical) 200ms both; }
+.nq-logo.is-pulse .nq-l { animation: nql-lift 300ms var(--ease-critical) calc(260ms + var(--i, 0) * 30ms) both; }
+.nq-logo.is-pulse .nq-by { animation: nql-tint 400ms var(--ease-fade) 200ms both; }   /* motion-ok: a colour tint that holds, no travel */
+@keyframes nql-pulse { 0%, 100% { transform: none; } 40% { transform: scale(1.32); } }
+@keyframes nql-lift { 0%, 100% { transform: none; } 40% { transform: translateY(-2px); } }
+@keyframes nql-tint { 0%, 100% { fill: var(--muted); } 40%, 60% { fill: var(--accent-ink); } }
+@keyframes nql-tint-word { 0%, 100% { fill: var(--text); } 35%, 65% { fill: var(--accent-ink); } }
+
+/* hover, the Lens Warden way (same one pass, every piece 400 ms or less, no loop): the eight blades tighten and turn a little, the pupil glints,
+   a gold light runs the bezel once. A pulse that was playing finishes; nothing is left running. */
+.nq-logo.is-pulse .nq-blades { animation: nql-tighten 400ms var(--ease-critical) both; }   /* motion-ok: the logo mark's own draw and lap (brand, 2.0.35-2.0.37), not UI feedback */
+.nq-logo.is-pulse .nq-spark { animation: nql-glint 360ms ease-out 90ms both; }   /* motion-ok: the logo mark's own draw and lap (brand, 2.0.35-2.0.37), not UI feedback */
+@keyframes nql-tighten { 0%, 100% { transform: none; } 45% { transform: rotate(-16deg) scale(.93); } }
+@keyframes nql-glint { 0% { opacity: 0; transform: scale(.4); } 40% { opacity: 1; transform: scale(1.5); } 100% { opacity: 0; transform: scale(1); } }
+
+/* click on the eye: it BLINKS (260 ms, once; a second click while it plays blinks once more). The pearl eyelids close over the iris to the
+   lash line, which follows the almond (they are clipped to it), and open again; the blades snap like a camera shutter underneath
+   (the lens that takes the evidence). Closing is quicker than opening. */
+.nq-logo.is-blink .nq-lid-u { animation: nql-lid-u 260ms both; }
+.nq-logo.is-blink .nq-lid-l { animation: nql-lid-l 260ms both; }
+.nq-logo.is-blink .nq-blades { animation: nql-snap 260ms var(--ease-critical) both; }
+.nq-logo.is-blink .nq-check { animation: nql-dim-ring 260ms var(--ease-fade) both; }   /* the iris highlight steps aside while the lids cover the iris */
+@keyframes nql-lid-u { 0% { transform: translateY(-24px); animation-timing-function: cubic-bezier(.3, .1, .7, 1); } 38%, 44% { transform: none; animation-timing-function: cubic-bezier(.15, .7, .3, 1); } 100% { transform: translateY(-24px); } }
+@keyframes nql-lid-l { 0% { transform: translateY(24px); animation-timing-function: cubic-bezier(.3, .1, .7, 1); } 38%, 44% { transform: none; animation-timing-function: cubic-bezier(.15, .7, .3, 1); } 100% { transform: translateY(24px); } }
+@keyframes nql-snap { 0%, 100% { transform: none; } 40% { transform: rotate(-24deg) scale(.9); } }
+@keyframes nql-dim-ring { 0%, 100% { opacity: 1; } 25%, 60% { opacity: 0; } }
+@keyframes nql-dim { 0%, 100% { opacity: 1; } 40% { opacity: .55; } }
+
+/* press anywhere on it: a seal stamp on the mark (.96) and a subtle give of the whole lockup (.985); both spring back */
+:active > .nq-logo-host .nq-logo, .nq-logo-host:active .nq-logo { transform: scale(.985); transition-duration: var(--dur-press); }
+:active > .nq-logo-host .nq-mark, .nq-logo-host:active .nq-mark { transform: scale(.96); transition-duration: var(--dur-press); }
+
+/* a batch is running: one slow pale-gold glint runs round the eye's bezel (6 s a lap). Only while visible: html[data-paused] drops it. */
+html[data-paused] .nq-logo .nq-shim { transition: none; }   /* hidden: gone at once, no fade left running */
+.nq-logo .nq-shim { fill: none; stroke: #FFF6D8; stroke-width: 1.9; stroke-linecap: round; stroke-dasharray: 18 82; opacity: 0;
+  transform-box: fill-box; transform-origin: center; transition: opacity var(--dur-slow) var(--ease-fade); }
+html:not([data-paused]) .nq-logo.is-busy .nq-shim { stroke-dashoffset: -16; animation: nql-orbit 6s linear infinite; }
+/* the glint runs along the upper lid, then the lower: each lid is an arc of a circle whose centre sits 14.25 units past the eye's, so a turn about it
+   follows the line. Transform and opacity only: moving the dash repaints the page every frame (9 % CPU measured 2026-12-03). */
+@keyframes nql-orbit {
+  0% { transform: rotate(0deg) translateY(14.25px) rotate(-39deg) translateY(-14.25px); opacity: 0; }
+  8% { transform: rotate(0deg) translateY(14.25px) rotate(-26.5deg) translateY(-14.25px); opacity: .9; }
+  42% { transform: rotate(0deg) translateY(14.25px) rotate(26.5deg) translateY(-14.25px); opacity: .9; }
+  49.99% { transform: rotate(0deg) translateY(14.25px) rotate(39deg) translateY(-14.25px); opacity: 0; }
+  50% { transform: rotate(180deg) translateY(14.25px) rotate(-39deg) translateY(-14.25px); opacity: 0; }
+  58% { transform: rotate(180deg) translateY(14.25px) rotate(-26.5deg) translateY(-14.25px); opacity: .9; }
+  92% { transform: rotate(180deg) translateY(14.25px) rotate(26.5deg) translateY(-14.25px); opacity: .9; }
+  100% { transform: rotate(180deg) translateY(14.25px) rotate(39deg) translateY(-14.25px); opacity: 0; }
+}
+html:not([data-paused]) .nq-logo.is-pulse .nq-shim { opacity: 0; animation: nql-run 400ms ease-in-out both; }   /* hover: one gold lap, then the busy loop (if any) resumes */   /* motion-ok: the logo mark's own draw and lap (brand, 2.0.35-2.0.37), not UI feedback */
+@keyframes nql-run { from { stroke-dashoffset: 0; opacity: 0; } 15%, 85% { opacity: .95; } to { stroke-dashoffset: -100; opacity: 0; } }
+
+/* other homes of the lockup: the Profile welcome card and the splash (boot card) */
+.pf-welcome__logo .nq-logo { block-size: 44px; margin-block-end: var(--sp-3); }
+.bootcard__logo .nq-logo { block-size: 64px; }
+
+/* ===== 2. Icons: hover tint everywhere, micro-motion on interactive hosts (data-icon-hover, set by interactions.js) ===== */
+.nq-i, .ico { transition: color var(--dur-hover) var(--ease-fade), opacity var(--dur-hover) var(--ease-fade); }   /* the hover lean (translate, scale) is declared in brand/icons/icons.css, on icons inside interactive hosts only */
+.gchip:hover .gchip__gi { color: var(--text); }
+.gchip { transition: background-color var(--dur-hover) var(--ease-fade), border-color var(--dur-hover) var(--ease-fade); }
+.gchip:hover { border-color: var(--pc); }
+.tab:hover .ico, .fold__sum:hover .ico, .frow__sum:hover .ico { color: var(--accent-ink); }
+:disabled .nq-i *, [aria-disabled="true"] .nq-i * { animation: none !important; }
+
+/* ===== 3. Buttons =============================================================================================== */
+.btn { transition: background-color var(--dur-hover) var(--ease-fade), color var(--dur-hover) var(--ease-fade), border-color var(--dur-hover) var(--ease-fade),
+  outline-color var(--dur-hover) linear, transform var(--dur-base) var(--ease-gentle); }
+.btn:active:not(:disabled) { transform: scale(var(--press-ctl)); transition: transform var(--dur-press) var(--ease-critical), background-color var(--dur-hover) var(--ease-fade), color var(--dur-hover) var(--ease-fade); }
+.btn:disabled, .btn:disabled:active { transform: none; transition: none; }
+/* the primary action: a soft sheen sweeps across once on hover (it leaves instantly, so a quick pass never lingers) */
+.btn--primary, .btn--accent { position: relative; overflow: hidden; isolation: isolate; }
+.btn--primary::after, .btn--accent::after { content: ""; position: absolute; inset: -2px; pointer-events: none; z-index: -1;
+  background: linear-gradient(105deg, transparent 35%, color-mix(in srgb, var(--on-accent) 18%, transparent) 50%, transparent 65%);
+  transform: translateX(-100%); }
+:is(.btn--primary, .btn--accent):hover:not(:disabled)::after { transform: translateX(100%); transition: transform var(--dur-sheen) var(--ease-critical); }
+[dir="rtl"] :is(.btn--primary, .btn--accent)::after { transform: translateX(100%); }
+[dir="rtl"] :is(.btn--primary, .btn--accent):hover:not(:disabled)::after { transform: translateX(-100%); }
+.icon-btn { transition: color var(--dur-hover) var(--ease-fade); }
+.icon-btn::before { transition: opacity var(--dur-hover) var(--ease-fade); }
+
+
+/* ===== 4. Avatar (the user's own photo or initials; never the agent characters) ================================== */
+.avatar { position: relative; isolation: isolate; transition: transform var(--dur-hover) var(--ease-critical), outline-color var(--dur-hover) var(--ease-fade); }
+@media (forced-colors: none) { .avatar { outline: 2px solid transparent; outline-offset: 2px; } }
+.me { position: relative; }
+.me:hover .avatar, .pf-preview__face .avatar:hover { transform: translateY(-2px); outline-color: var(--accent); }
+.me:active .avatar, .pf-preview__face .avatar:active { transform: translateY(-1px) scale(1.06, .9); transition-duration: var(--dur-press); }
+/* initials: an accent-hover band drifts across on hover (both stops pass AA with --on-accent, as the primary button does) */
+.avatar--initials::before { content: ""; position: absolute; inset: -30%; z-index: -1; pointer-events: none;
+  background: linear-gradient(120deg, var(--accent) 25%, var(--accent-hover) 50%, var(--accent) 75%);
+  opacity: 0; transform: translateX(-20%); transition: opacity var(--dur-hover) var(--ease-fade), transform var(--dur-hover) var(--ease-critical); }
+.me:hover .avatar--initials::before, .pf-preview__face .avatar--initials:hover::before { opacity: 1; transform: translateX(20%); }
+/* photo or initials change: the old face sits on top and fades out (interactions.js crossfade) */
+.avatar--old { position: absolute; z-index: 2; pointer-events: none; animation: nqx-out var(--dur-base) var(--ease-fade) both; }
+.pf-preview__face { position: relative; display: inline-grid; }
+@keyframes nqx-out { from { opacity: 1; } to { opacity: 0; } }
+
+/* ===== 5. Fields ================================================================================================= */
+.input, .dbar__ta, select.input, textarea.input {
+  box-shadow: 0 0 0 1px transparent, 0 0 0 5px transparent;
+  transition: border-color var(--dur-hover) var(--ease-fade), box-shadow var(--dur-hover) var(--ease-fade), background-color var(--dur-hover) var(--ease-fade), color var(--dur-hover) var(--ease-fade); }
+.input:hover:not(:focus):not(:disabled), .dbar__ta:hover:not(:focus) { border-color: var(--text); background: color-mix(in srgb, var(--field-bg), var(--text) 4%); }
+/* focus: the border turns focus-blue and thickens by a hairline ring, a soft glow comes up behind it (colour-only change) */
+.input:focus, .dbar__ta:focus { outline: none; border-color: var(--focus);
+  box-shadow: 0 0 0 1px var(--focus), 0 0 0 5px color-mix(in srgb, var(--focus) 18%, transparent); }
+.input[aria-invalid="true"], .dbar__ta[aria-invalid="true"] { border-color: var(--st-not-fixed); }
+.input[aria-invalid="true"]:focus, .dbar__ta[aria-invalid="true"]:focus { border-color: var(--st-not-fixed);
+  box-shadow: 0 0 0 1px var(--st-not-fixed), 0 0 0 5px color-mix(in srgb, var(--st-not-fixed) 16%, transparent); }
+@media (forced-colors: active) { .input:focus, .dbar__ta:focus { outline: 2px solid CanvasText; outline-offset: 2px; } }
+/* the label colours and lifts 1 px while its field has focus */
+.field :is(label, .field__label), .dbar__lbl { display: inline-block; transition: color var(--dur-hover) var(--ease-fade), transform var(--dur-hover) var(--ease-critical); }
+.field:focus-within .field__top label, .field:focus-within > .field__label, .dbar__box:focus-within .dbar__lbl { color: var(--accent-ink); transform: translateY(-1px); }
+/* validation: one small shake when an error appears (never while it stays), a brief tick when it is fixed */
+.is-shake { animation: nqx-shake var(--dur-sheen) var(--ease-critical) 1; }
+@keyframes nqx-shake { 0%, 100% { transform: none; } 20% { transform: translateX(-3px); } 45% { transform: translateX(3px); } 70% { transform: translateX(-2px); } 88% { transform: translateX(1px); } }
+.vtick { position: absolute; inset-block-start: 50%; inset-inline-end: 10px; inline-size: 22px; block-size: 22px; margin-block-start: -11px;
+  display: grid; place-items: center; border-radius: 50%; background: var(--st-fixed); color: var(--raised); pointer-events: none;
+  animation: nqx-tick 1100ms var(--ease-critical) both; }   /* motion-ok: a status shown for a second, only 18 % of it moves */
+.field__ctl:has(.eye) .vtick { inset-inline-end: calc(var(--hit) + 2px); }
+.vtick svg { inline-size: 14px; block-size: 14px; }
+@keyframes nqx-tick { 0% { opacity: 0; transform: scale(.5); } 18% { opacity: 1; transform: none; } 75% { opacity: 1; transform: none; } 100% { opacity: 0; transform: none; } }
+
+/* segmented control (language, theme, period, scope): the filled accent thumb slides under the choice on the critically damped
+   spring. Segments are equal width (base.css), so the thumb keeps one size and only travels: transform alone, rounded corners
+   that never distort. */
+.seg.has-thumb { position: relative; isolation: isolate; }
+.seg__thumb { position: absolute; inset-block: 3px; inset-inline-start: 0; inline-size: calc(var(--seg-w, 0) * 1px); z-index: -1; pointer-events: none;
+  border-radius: calc(var(--r-seg) - 3px - var(--seg-b, 1.5px));   /* concentric with the track; the glass look is hub/css/shell.css section 3 */
+  transform: translateX(calc(var(--seg-x, 0) * 1px * var(--dir)));
+  transition: transform var(--dur-slow) var(--ease-critical), opacity var(--dur-fast) var(--ease-fade); }   /* 240 ms: the one pill, kept */
+.seg.has-thumb .seg__o, .seg.has-thumb .seg__o[aria-checked="true"] { background: transparent; box-shadow: none; }
+.seg.has-thumb .seg__o:active { transform: scale(var(--press-ctl)); transition: transform var(--dur-press) var(--ease-critical); }
+.seg.has-thumb .seg__o { transition: color var(--dur-hover) var(--ease-fade), transform var(--dur-base) var(--ease-gentle); }
+/* a theme switch eases colours with !important (motion.css rule 8); the thumb keeps its slide through it */
+@media (prefers-reduced-motion: no-preference) {
+  html.theme-fade .seg__thumb { transition: transform var(--dur-slow) var(--ease-critical), background-color var(--dur-slow) var(--ease-fade), box-shadow var(--dur-slow) var(--ease-fade) !important; }
+}
+/* switch: the thumb squishes on press, slides on the spring */
+.switch:active .switch__thumb { transform: scale(.92); transition-duration: var(--dur-press); }   /* a squash, never below .9 (L1, 2026-12-10; it was .88) */
+.switch:active .switch__box:checked + .switch__track .switch__thumb { transform: translateX(calc(20px * var(--dir))) scale(.92); }
+
+/* ===== 6. Selection, one system (Nader 2026-11-09) ================================================================
+   Selected: compact choices (segments, filter chips, tabs) take the accent fill with on-accent text and a ✓; rows and cards take
+   an accent edge and a 4 px accent bar on the soft tint. Hover is a neutral tint (never accent), focus the blue ring: the three
+   never look alike. Contrast in base.css. */
+.nchip.is-on, .fchip[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); box-shadow: none; font-weight: 700; }
+.nchip.is-on .nchip__n, .fchip[aria-pressed="true"] .fchip__n { color: inherit; }
+.nchip.is-on::before, .fchip[aria-pressed="true"]::before { content: ""; display: inline-block; inline-size: 1em; block-size: 1em; background: currentColor; -webkit-mask: var(--gi-check) center / contain no-repeat; mask: var(--gi-check) center / contain no-repeat; }
+.nchip:hover:not(.is-on), .fchip:hover:not([aria-pressed="true"]) { background: var(--hover-bg); border-color: var(--text); }
+.rv-list__i:hover:not(.is-on), .tsvc__link:hover { background: var(--hover-bg); }
+.rv-list__i.is-on, .tsvc.is-on > .tsvc__main > .tsvc__link { background: var(--accent-soft); border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent), inset -4px 0 0 var(--accent); }
+[dir="ltr"] :is(.rv-list__i.is-on, .tsvc.is-on > .tsvc__main > .tsvc__link) { box-shadow: inset 0 0 0 1px var(--accent), inset 4px 0 0 var(--accent); }
+.tab[aria-selected="true"] .ico { color: var(--accent-ink); }
+/* a selected tab is the one place an icon is one colour again: the host overrides the icon's two tones (brand/icons/icons.css, --ic-main / --ic-accent) */
+.tab[aria-selected="true"] .nq-i { --ic-main: var(--accent-ink); --ic-accent: var(--accent-ink); }
+/* an icon on a solid accent ground (primary button, badge) takes the on-accent ink in both tones, or it would vanish into the fill */
+:is(.btn--primary, .btn--accent, .badge, .nbell__badge, .avatar--initials) .nq-i { --ic-main: var(--on-accent); --ic-accent: var(--on-accent); }
+
+/* ===== Reduced motion: colour only, no travel; the logo shows its final state =================================== */
+@media (prefers-reduced-motion: reduce) {
+  /* the logo: final state at once; hover and focus keep only the colour shift (the wordmark and by-line take the accent tint) */
+  .nq-logo.is-intro *, .nq-logo.is-pulse :is(.nq-d1, .nq-d2, .nq-d3) { animation: none !important; }
+  .nq-logo.is-pulse .nq-l { animation: none; }
+  .nq-logo.is-pulse :is(.nq-blades, .nq-spark) { animation: none; }
+  .nq-logo.is-blink :is(.nq-lid, .nq-blades, .nq-check) { animation: none; }
+  .nq-logo.is-blink .nq-base { animation: nql-dim 220ms var(--ease-fade) both; }   /* motion-ok: an opacity dim, no travel */
+  .nq-logo.is-pulse .nq-word { animation: nql-tint-word 900ms var(--ease-fade) both; }   /* motion-ok: a colour tint that holds, no travel */
+  .nq-logo .nq-shim { display: none; }
+  .nq-logo, .nq-logo .nq-mark, :active > .nq-logo-host :is(.nq-logo, .nq-mark), .nq-logo-host:active :is(.nq-logo, .nq-mark) { transform: none !important; }
+  .btn:active:not(:disabled), .seg.has-thumb .seg__o:active { transform: none; }
+  .btn--primary::after, .btn--accent::after { display: none; }
+  .me:hover .avatar, .me:active .avatar, .pf-preview__face .avatar:hover, .pf-preview__face .avatar:active { transform: none; }
+  .avatar--initials::before { transform: none !important; }
+  .field :is(label, .field__label), .dbar__lbl, .field:focus-within .field__top label, .field:focus-within > .field__label, .dbar__box:focus-within .dbar__lbl { transform: none; }  .is-shake { animation: none; }
+  .vtick { animation-name: nqx-tick-fade; }
+  @keyframes nqx-tick-fade { 0%, 100% { opacity: 0; } 15%, 75% { opacity: 1; } }
+  .seg__thumb { transition: opacity var(--dur-fast) var(--ease-fade); }
+  .switch:active .switch__thumb { transform: none; }
+  .switch:active .switch__box:checked + .switch__track .switch__thumb { transform: translateX(calc(20px * var(--dir))); }
+}

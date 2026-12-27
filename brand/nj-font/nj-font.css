@@ -1,0 +1,4 @@
+/* NJ-Font (NJ-Burrito/NJ-Font), SIL Open Font License 1.1: OFL.txt beside this file. Variable woff2, one file per family. */
+@font-face{font-family:"NJ Sans";src:url("NJSans.woff2") format("woff2");font-weight:200 900;font-display:swap}
+@font-face{font-family:"NJ Serif Text";src:url("NJSerifText.woff2") format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"NJ Serif Display";src:url("NJSerifDisplay.woff2") format("woff2");font-weight:400 700;font-display:swap}

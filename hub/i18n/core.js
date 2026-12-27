@@ -1,0 +1,62 @@
+/* Shell strings. Service names stay Arabic and codes stay Latin in both languages (never translated here). */
+(function (N) {
+  'use strict';
+  N.i18n.add({
+    ar: {
+      'app.name.en': 'مركز NJ-QA',
+      'tab.live': 'الآن', 'tab.review': 'المراجعة', 'tab.history': 'السجل', 'tab.settings': 'الإعدادات',
+      'tabs.aria': 'أقسام المركز',
+      'lang.label': 'اللغة', 'lang.ar': 'عربي', 'lang.en': 'English',
+      'theme.label': 'المظهر', 'theme.light': 'فاتح', 'theme.dark': 'داكن', 'theme.system': 'النظام',
+      'needs.badge': '{n} بانتظارك',
+      'footer.updated': 'آخر تحديث {t}', 'footer.never': 'لا بيانات حيّة بعد', 'footer.data': 'مجلد البيانات', 'footer.version': 'الإصدار',
+      'boot.title': 'افتح NJ-QA من أيقونة سطح المكتب',
+      'boot.body': 'هذه النافذة تحتاج إلى مسار البيانات الذي يمرّره المشغّل. شغّل NJ-QA من أيقونته على سطح المكتب.',
+      'banner.unsaved': '{n} قرارات غير محفوظة في الملف', 'banner.unsaved1': 'قرار واحد غير محفوظ في الملف',
+      'banner.connect': 'اربط مجلد البيانات',
+      'banner.update': 'حدّث NJ-QA: بيانات المراقبة أحدث من هذه النافذة.',
+      'banner.retry': 'أعد المحاولة',
+      'banner.reload': 'تحديث متاح — أعد التحميل', 'banner.reloadBtn': 'أعد التحميل',
+      'connect.title': 'اربط مجلد البيانات',
+      'connect.body': 'القرارات وبيانات الدخول تُحفظ في مجلد على جهازك خارج مجلد NJ-QA. اختر هذا المجلد مرة واحدة:',
+      'connect.pick': 'اختر المجلد', 'connect.ok': 'تم ربط مجلد البيانات',
+      'connect.fail': 'تعذّر ربط المجلد',
+      'connect.missing': 'مجلد البيانات غير موجود بعد على هذا الجهاز (‎{path}‎). شغّل setup.cmd أو NJ-QA.exe مرة واحدة فيُنشأ، ثم اختره.',
+      'act.copy': 'نسخ', 'act.close': 'إغلاق', 'act.save': 'حفظ', 'act.reset': 'استعادة الافتراضي', 'act.retry': 'أعد المحاولة',
+      'toast.copied': 'تم النسخ', 'toast.copyfail': 'تعذّر النسخ', 'toast.error': 'حدث خطأ', 'err.save': 'تعذّر الحفظ: {why}. حاول مرة أخرى.', 'err.do': 'تعذّر تنفيذ ذلك: {why}. حاول مرة أخرى.', 'err.export': 'تعذّر التصدير: {why}. حاول مرة أخرى.', 'err.import': 'تعذّر الاستيراد: {why}. حاول مرة أخرى.',
+      'export.empty': 'لا توجد قرارات للتصدير', 'export.done': 'صُدّرت القرارات ({n}): نُسخت إلى الحافظة', 'export.saved': 'حُفظت القرارات ({n}) في ملف',
+      'keys.title': 'اختصارات لوحة المفاتيح', 'keys.global': 'عامة',
+      'keys.tabs': 'التنقل بين الأقسام', 'keys.help': 'عرض هذه القائمة', 'keys.export': 'تصدير القرارات (حافظة وملف)',
+      'fmt.now': 'الآن', 'fmt.ago.s': 'قبل {n} ث', 'fmt.ago.m': 'قبل {n} د', 'fmt.ago.h': 'قبل {n} س', 'fmt.ago.d': 'قبل {n} ي',
+      'tab.soon': 'هذا القسم لم يُحمَّل بعد.'
+    },
+    en: {
+      'app.name.en': 'NJ-QA Hub',
+      'tab.live': 'Live', 'tab.review': 'Review', 'tab.history': 'History', 'tab.settings': 'Settings',
+      'tabs.aria': 'Hub sections',
+      'lang.label': 'Language', 'lang.ar': 'عربي', 'lang.en': 'English',
+      'theme.label': 'Theme', 'theme.light': 'Light', 'theme.dark': 'Dark', 'theme.system': 'System',
+      'needs.badge': '{n} need you',
+      'footer.updated': 'Last updated {t}', 'footer.never': 'No live data yet', 'footer.data': 'Data folder', 'footer.version': 'Version',
+      'boot.title': 'Open NJ-QA from its desktop icon',
+      'boot.body': 'This window needs the data location the launcher passes in. Start NJ-QA from its desktop icon.',
+      'banner.unsaved': '{n} decisions not saved to file', 'banner.unsaved1': '1 decision not saved to file',
+      'banner.connect': 'Connect data folder',
+      'banner.update': 'Update NJ-QA: the live data is newer than this window.',
+      'banner.retry': 'Retry',
+      'banner.reload': 'Update ready — reload', 'banner.reloadBtn': 'Reload',
+      'connect.title': 'Connect your data folder',
+      'connect.body': 'Decisions and credentials are saved in a folder on your machine, outside the NJ-QA folder. Choose it once:',
+      'connect.pick': 'Choose folder', 'connect.ok': 'Data folder connected',
+      'connect.fail': 'Could not connect the folder',
+      'connect.missing': 'The data folder does not exist on this machine yet ({path}). Run setup.cmd or NJ-QA.exe once to create it, then choose it.',
+      'act.copy': 'Copy', 'act.close': 'Close', 'act.save': 'Save', 'act.reset': 'Reset to default', 'act.retry': 'Retry',
+      'toast.copied': 'Copied', 'toast.copyfail': 'Could not copy', 'toast.error': 'Something went wrong', 'err.save': 'Could not save: {why}. Try again.', 'err.do': 'That did not work: {why}. Try again.', 'err.export': 'Could not export: {why}. Try again.', 'err.import': 'Could not import: {why}. Try again.',
+      'export.empty': 'No decisions to export', 'export.done': 'Decisions exported ({n}): copied to the clipboard', 'export.saved': 'Decisions saved to a file ({n})',
+      'keys.title': 'Keyboard shortcuts', 'keys.global': 'Everywhere',
+      'keys.tabs': 'Switch section', 'keys.help': 'Show this sheet', 'keys.export': 'Export decisions (clipboard and file)',
+      'fmt.now': 'now', 'fmt.ago.s': '{n} s ago', 'fmt.ago.m': '{n} min ago', 'fmt.ago.h': '{n} h ago', 'fmt.ago.d': '{n} d ago',
+      'tab.soon': 'This section has not loaded yet.'
+    }
+  });
+})(window.NJQA);

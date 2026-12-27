@@ -1,0 +1,14 @@
+/* Nader's signature in Settings › About (js/components/signature.js). The ink is the text token, so it is dark on light and light on dark;
+   the pen is round and one width. The drawing is never mirrored: RTL moves the button to the inline start, the strokes stay as written. */
+.sig { display: block; inline-size: min(100%, 20rem); margin-block: var(--sp-3) var(--sp-2); padding: var(--sp-2) 0; border: 0; border-radius: var(--r-sm);
+  background: none; color: var(--text); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.sig__svg { display: block; inline-size: 100%; block-size: auto; overflow: visible; fill: none; stroke: currentColor; stroke-width: 9.2; stroke-linecap: round; stroke-linejoin: round; }
+.sig__ghost { opacity: 0; }
+/* the flourish's glow: the accent behind the ink, rising as the underline starts and fading by itself */
+.sig.is-glow .sig__svg { animation: sig-glow 640ms ease-out var(--sig-glow-delay, 0ms) both; /* motion-ok: one-shot flourish, the glow is its ending */ }
+@keyframes sig-glow {
+  0%   { filter: drop-shadow(0 0 0 transparent); }
+  35%  { filter: drop-shadow(0 0 7px color-mix(in srgb, var(--accent) 75%, transparent)); }
+  100% { filter: drop-shadow(0 0 0 transparent); }
+}
+@media (prefers-reduced-motion: reduce) { .sig.is-glow .sig__svg { animation: none; } }

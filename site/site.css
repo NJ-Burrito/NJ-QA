@@ -1,0 +1,34 @@
+/* NJ-QA website. Colours come from the app's own brand/tokens.css (night glass and pearl); only layout lives here. */
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:5rem;background:var(--sunken)}
+body{margin:0;background:var(--sunken);color:var(--text);font:400 1.125rem/1.6 "NJ Sans",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{font-family:"NJ Serif Display",serif;font-weight:700;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.9rem,7.4vw,7.4rem);line-height:1;letter-spacing:-.03em}h2{font-size:clamp(2rem,4.4vw,3.75rem);line-height:1.08;letter-spacing:-.02em;max-width:18ch}
+[lang=ar] h1{line-height:1.25;letter-spacing:0;font-size:clamp(2.5rem,6.8vw,6.4rem)}[lang=ar] h2{line-height:1.35;letter-spacing:0}
+p{margin:0;max-width:56ch;text-wrap:pretty}a{color:inherit}ul,ol{margin:0;padding:0;list-style:none}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:4px}
+main>section{padding:clamp(4.5rem,10vw,9rem) clamp(1.25rem,5vw,5rem)}
+.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem clamp(1.25rem,5vw,5rem);background:#0B1226;color:#E3E1DA}
+.bar .logo{display:flex}.bar img{height:34px;width:auto}.bar nav{display:flex;gap:clamp(.9rem,2.4vw,2rem);font-size:1rem}.bar nav a{text-decoration:none;padding:.6rem 0;white-space:nowrap}.bar nav a:hover{color:#E2B965}
+main>.hero{padding:clamp(2.5rem,6vw,5.5rem) 0 0}.hero .top,.hero .say{padding-inline:clamp(1.25rem,5vw,5rem)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:2rem}.top h1{max-width:13ch;flex:0 1 auto}.eye{width:min(34vw,520px);height:auto;flex:none}
+.say{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1.5rem 4rem;padding-block:clamp(1.5rem,3vw,2.5rem) clamp(2rem,4vw,3.5rem)}.say>p:first-child{font-size:1.25rem;flex:1 1 24rem;max-width:44ch}
+.cut{display:block;width:100%;aspect-ratio:16/9;max-height:92vh;object-fit:cover;background:#0B1226}
+.act{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.5rem;max-width:none}
+.go,button{font:600 1.0625rem/1.2 "NJ Sans",sans-serif;min-height:48px;border-radius:8px;padding:.8rem 1.3rem;cursor:pointer;transition:transform .12s ease-out,background .15s}
+.go{display:inline-flex;align-items:center;background:var(--accent);color:var(--on-accent);text-decoration:none;border:0}.go:hover{background:var(--accent-hover)}
+button{background:none;color:var(--text);border:1px solid var(--border-strong)}button:hover{background:var(--raised)}.go:active,button:active{transform:scale(.97)}
+main>.try{background:var(--surface);padding-inline:clamp(0rem,3vw,3rem)}.try>h2,.try>p{margin-inline:clamp(1.25rem,2vw,2rem)}.try>h2{max-width:20ch}.try>p{margin-block-start:1.25rem}
+.stage{position:relative;overflow:hidden;margin-block:2.5rem 0;aspect-ratio:16/10;max-height:86vh;width:100%;background:#0B1226;box-shadow:0 0 0 2px #B98A3E,0 30px 80px rgb(5 7 15/.45)}
+.stage iframe{position:absolute;inset:0 auto auto 0;border:0;transform-origin:0 0;width:100%;height:100%}
+main>.crew{padding-inline:0;padding-block-end:0}.crew h2{padding-inline:clamp(1.25rem,5vw,5rem);max-width:none;margin-block-end:clamp(2rem,4vw,3.5rem)}
+.crew ul{display:grid;grid-template-columns:repeat(12,1fr)}.crew li{grid-column:span 4;background:var(--surface);padding-block-end:1.75rem}.crew li:nth-child(7n+1),.crew li:nth-child(7n+2),.crew li:nth-child(7n+3),.crew li:nth-child(7n+4){grid-column:span 3}
+.crew video{display:block;width:100%;aspect-ratio:1.86;object-fit:cover;background:var(--c)}.crew h3{font-size:1.75rem;line-height:1.2;margin:1.1rem 1.25rem .3rem}.crew li p{margin-inline:1.25rem;color:var(--muted);font-size:1.0625rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(3rem,7vw,7rem)}.two h2{font-size:clamp(1.9rem,3.2vw,2.9rem);margin-block-end:1.75rem}.two li{padding-block:1rem;border-block-start:1px solid var(--border);font-size:1.25rem;line-height:1.45;max-width:34ch}
+main>.get{background:#0B1226;color:#E3E1DA}.get ol{counter-reset:n;display:grid;grid-template-columns:repeat(3,1fr);gap:2rem clamp(2rem,5vw,5rem);margin-block:3rem}.get li{counter-increment:n;font-size:1.25rem;line-height:1.5}.get li:before{content:counter(n);display:block;font:700 4rem/1 "NJ Serif Display",serif;color:#E2B965;margin-block-end:.8rem}.get .go{background:#D2A863;color:#0B1530}.get .go:hover{background:#DCB578}
+footer{display:flex;flex-wrap:wrap;gap:1rem 2.5rem;padding:2rem clamp(1.25rem,5vw,5rem);background:#070B17;color:#B0B7CA;font-size:1rem}footer a:hover{color:#E2B965}
+.screen{border:0;padding:0;background:#000;width:min(96vw,170vh);max-width:none;overflow:visible}.screen::backdrop{background:rgb(3 5 12/.88)}.screen video{display:block;width:100%;aspect-ratio:16/9}.screen button{position:absolute;inset-block-start:-3.4rem;inset-inline-end:0;color:#E3E1DA;border:0;font-size:2rem;padding:.4rem 1rem}.screen button:hover{background:#1b2440}
+@media(max-width:900px){.crew li,.crew li:nth-child(n){grid-column:span 6}.two,.get ol{grid-template-columns:1fr}.stage{aspect-ratio:4/5}}
+@media(max-width:700px){.top{flex-direction:column-reverse;align-items:flex-start}.eye{width:9rem}}
+@media(max-width:699px){.skip{display:none}}
+@media(max-width:560px){.crew li:nth-child(n){grid-column:span 12}.bar nav a:not(.lang):not([href="#try"]){display:none}.say .act>*{flex:1 1 100%;justify-content:center;text-align:center}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}

@@ -1,0 +1,24 @@
+/* Settings › Demo: two tiles, and the film's stage (js/demo/film.js). House glass: the pane picture and the lens edge (shell.css), no backdrop-filter. */
+.njd-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: var(--sp-5); }
+.njd-tiles .d-tile { display: grid; grid-template-rows: auto auto 1fr auto; gap: var(--sp-3); justify-items: start; }
+.njd-tiles img { inline-size: 100%; aspect-ratio: 1280 / 616; object-fit: cover; border-radius: var(--r-lg); background: var(--sunken); box-shadow: inset 0 1px 0 var(--glass-edge), 0 0 0 1px var(--border); }
+.njd-tiles h3 { margin: 0; font: 700 var(--fs-head)/var(--lh-head) var(--font-display); } .njd-tiles p { margin: 0; color: var(--muted); }
+.njd-stage { position: fixed; inset: 0; z-index: 900; display: grid; grid-template-rows: auto 1fr; gap: var(--sp-3); padding: var(--sp-4) var(--sp-5); color: var(--text); background: var(--pane-img) center / cover, var(--sunken); }
+.njd-stage header { display: flex; justify-content: space-between; align-items: center; } .njd-stage b { font: 700 var(--fs-head)/1.2 var(--font-display); }
+.njd-stage iframe { inline-size: 100%; block-size: 100%; border: 0; color-scheme: light; }   /* the same scheme as the film's page, or the browser paints the frame white */
+
+/* ---- the crew under the demos (js/components/demo-crew.js): the frames of «The crew» section (crew.css) */
+.da-all { display: grid; gap: var(--sp-2); margin-block-start: var(--sp-6); } .da-all > :is(h3, p) { margin: 0; } .da-t { font: 700 var(--fs-title)/1.25 var(--font-display); }
+.da-sec { display: grid; gap: var(--sp-3); margin-block-start: var(--sp-5); } .da-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); } .da-catb { font: 700 var(--fs-head)/1.3 var(--font-display); }
+.da-m { position: relative; transition: transform .2s var(--ease-out, ease-out), box-shadow .2s var(--ease-out, ease-out); }
+.da-m:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px var(--ag), var(--shadow-3, none); }
+.da-open { justify-self: start; padding: 0; border: 0; background: none; color: inherit; font: 700 var(--fs-head)/1.3 var(--font-display); text-align: start; cursor: pointer; }
+.da-open::after { content: ""; position: absolute; inset: 0; border-radius: var(--r-lg); } .da-open:focus-visible { outline: 0; } .da-open:focus-visible::after { outline: 2px solid var(--focus); outline-offset: 2px; }
+dialog.sheet.da { inline-size: min(60rem, calc(100vw - 2 * var(--sp-5))); max-block-size: calc(100vh - 2 * var(--sp-5)); padding: var(--sp-6); overflow: auto; background: var(--pane-img) center / cover, var(--overlay); }
+.da-x { position: absolute; inset-block-start: var(--sp-4); inset-inline-end: var(--sp-4); z-index: 2; }
+.da-hero { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--sp-6); align-items: center; } .da-big.crew-m__face { inline-size: 296px; block-size: 296px; pointer-events: none; }
+.da :is(h2, p, dl, dd) { margin: 0; } .da h2 { font: 700 var(--fs-display)/1.2 var(--font-display); } .da dl { display: grid; gap: var(--sp-4); margin-block-start: var(--sp-5); }
+.da dt { font: 700 var(--fs-body)/1.4 var(--font-ui); color: color-mix(in srgb, var(--ag) 70%, var(--text)); } .da dd { font: 400 var(--fs-body)/1.6 var(--font-read); }
+.da-foot { display: flex; justify-content: space-between; gap: var(--sp-3); margin-block-start: var(--sp-6); } .da-cat { display: grid; gap: var(--sp-2); margin-block-end: var(--sp-5); padding-inline-end: 56px; }
+@media (max-width: 46rem) { .da-hero { grid-template-columns: minmax(0, 1fr); justify-items: center; } }
+@media (prefers-reduced-motion: reduce) { .da-m { transition: none; } }

@@ -1,0 +1,177 @@
+/* Review filter chips and the Project → Group → Service tree. Tokens from brand/tokens.css + brand/motion.css only; logical properties
+   (the drag ghost alone rides physical pointer coordinates). Chips are .btn, so the shared button motion applies. */
+
+/* ---------- filter bar ---------- */
+.fbar { display: grid; gap: var(--sp-4); padding: var(--sp-4); }
+.fbar__row { display: grid; gap: var(--sp-2); }
+.fbar__row + .fbar__row { padding-block-start: var(--sp-4); border-block-start: 1px solid var(--border); }
+.fbar__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-3); }
+.fbar__label { font: 700 var(--fs-label)/1.3 var(--font-ui); }
+.fbar__count { font: 500 var(--fs-label)/1.3 var(--font-ui); }
+.fbar__chips { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); align-items: center; }
+.fbar__cl { display: inline-flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; padding-inline-start: var(--sp-3); border-inline-start: 1px solid var(--border); }
+.fbar__cl-l { font: 500 var(--fs-label)/1.2 var(--font-ui); margin-inline-end: var(--sp-1); }
+.fchip { min-block-size: var(--hit, 44px); padding: 0 var(--sp-3); border-radius: var(--r-pill); gap: var(--sp-2); background: var(--surface); }
+.fchip__emo { font-size: 1rem; line-height: 1; }
+.fchip__n { min-inline-size: 1.5ch; text-align: left; color: var(--muted); }
+.fchip[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent-ink); border-color: var(--accent); box-shadow: var(--halo-accent, inset 0 0 0 1px var(--accent)); }
+.fchip[aria-pressed="true"] .fchip__n { color: var(--accent-ink); font-weight: 700; }
+.fchip:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: var(--r-pill); }
+.fempty { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); padding: var(--sp-3) var(--sp-4); border: 1px dashed var(--border-strong); border-radius: var(--r-lg);
+  font: 500 var(--fs-label)/1.4 var(--font-ui); }
+
+/* ---------- group-by switch ---------- */
+.gtoggle { display: flex; align-items: center; gap: var(--sp-3); min-block-size: var(--hit); }
+.gtoggle__l { font: 500 var(--fs-label)/1.3 var(--font-ui); cursor: pointer; }
+
+/* ---------- tree ---------- */
+.tree { display: grid; gap: var(--sp-4); }
+.ttools { gap: var(--sp-2); }
+.tprojects, .tgroups, .tsvcs, .tmove { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-2); }
+.tgroups { padding-inline-start: var(--sp-4); border-inline-start: 1px solid var(--border); margin-inline-start: var(--sp-3); }
+.tsvcs { padding-inline-start: var(--sp-3); }
+.tnode { display: grid; gap: var(--sp-2); }
+.tnode__row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-2); border-radius: var(--r-lg); padding: 2px;
+  transition: background-color var(--dur-fast) var(--ease-fade), box-shadow var(--dur-fast) var(--ease-fade); }
+.tnode__tog { flex: 1 1 10rem; display: inline-flex; align-items: center; gap: var(--sp-2); min-block-size: var(--hit); padding: 0 var(--sp-2); text-align: start;
+  background: none; border: 0; border-radius: var(--r-md); cursor: pointer; color: var(--text); font: 700 var(--fs-label)/1.3 var(--font-ui); min-inline-size: 0; }
+.tnode--group > .tnode__row .tnode__tog { font-weight: 500; }
+.tnode__tog:hover { color: var(--accent-ink); }
+.tnode__tog:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.tnode__name { overflow-wrap: anywhere; }
+.tnode__sub { font-weight: 500; white-space: nowrap; }
+.tnode__chev { display: inline-flex; transition: transform var(--dur-base) var(--ease-critical); }
+.tnode__tog[aria-expanded="true"] .tnode__chev { transform: rotate(90deg); }
+[dir="rtl"] .tnode__chev .ico { transform: scaleX(-1); }
+[dir="rtl"] .tnode__tog[aria-expanded="true"] .tnode__chev { transform: rotate(-90deg); }
+.tcounts { flex: 1 0 100%; padding-inline-start: calc(18px + var(--sp-4)); }
+.tcount__wait { --pc: var(--border-strong); --pc-soft: var(--surface); --pc-ink: var(--muted); }
+.tcount__wait.is-waiting { --pc: var(--accent); --pc-soft: var(--accent-soft); --pc-ink: var(--accent-ink); }
+.tnode__empty { padding-inline-start: var(--sp-5); }
+.tnode__menu { min-inline-size: var(--hit); padding: 0; font-size: 1.25rem; }
+
+.tsvc { display: flex; align-items: flex-start; gap: var(--sp-1); border-radius: var(--r-lg); }
+.tsvc__main { flex: 1; min-inline-size: 0; display: grid; gap: var(--sp-1); }
+.tsvc__link { display: grid; gap: var(--sp-1); padding: var(--sp-2) var(--sp-3); border-radius: var(--r-lg); border: var(--outline-subtle, 1px solid var(--border)); background: var(--raised-lift, var(--raised)); box-shadow: var(--shadow-1, none);
+  color: var(--text); text-decoration: none; transition: background-color var(--dur-fast) var(--ease-fade), border-color var(--dur-fast) var(--ease-fade); }
+.tsvc__link:hover { background: var(--accent-soft); }
+.tsvc__link:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.tsvc.is-on > .tsvc__main > .tsvc__link { border-color: var(--accent); box-shadow: inset 4px 0 0 var(--accent), var(--halo-tight); }
+[dir="rtl"] .tsvc.is-on > .tsvc__main > .tsvc__link { box-shadow: inset -4px 0 0 var(--accent), var(--halo-tight); }
+.tsvc__meta { display: flex; flex-wrap: wrap; gap: var(--sp-2); font: 500 var(--fs-label)/1.2 var(--font-ui); }
+.tsvc .tcounts { padding-inline-start: 0; }
+.tsvc__runs { margin: 0; padding-inline-start: var(--sp-3); font: 500 var(--fs-label)/1.4 var(--font-ui); }
+.tsvc__runs a.is-on { font-weight: 700; }
+
+/* grip: a 44 px button; the drag starts after 8 px of movement */
+.tgrip, .tgrip-space { flex: none; inline-size: 32px; min-block-size: var(--hit); }
+.tgrip { display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: var(--r-md); background: transparent; color: var(--muted);
+  cursor: grab; touch-action: none; font: 700 1.25rem/1 var(--font-ui); }
+.tgrip:hover { color: var(--accent-ink); background: var(--accent-soft); }
+.tgrip:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.tgrip-space { display: none; }
+.is-organizing .tgrip-space { display: inline-block; }
+.is-tree-drag, .is-tree-drag * { cursor: grabbing !important; user-select: none; }
+.is-dragging { opacity: .4; }
+.tnode__row.is-drop { background: var(--accent-soft); box-shadow: inset 0 0 0 2px var(--accent); }
+.tghost { position: fixed; z-index: 60; pointer-events: none; margin: 0; list-style: none; background: var(--raised); border: 1px solid var(--accent); border-radius: var(--r-lg);
+  box-shadow: var(--shadow-2); opacity: .96; will-change: transform; }
+.tghost.is-return { transition: transform var(--dur-slow) var(--ease-critical), opacity var(--dur-slow) var(--ease-fade); opacity: 0; }
+.tghost.is-landing { transition: opacity var(--dur-fast) var(--ease-fade); opacity: 0; }
+
+/* seed proposal */
+.tseed { display: grid; gap: var(--sp-3); margin: 0; border-color: var(--accent); }
+.tseed h3 { margin: 0; }
+.tseed__tree, .tseed__tree ul { list-style: none; margin: 0; padding-inline-start: var(--sp-4); display: grid; gap: var(--sp-1); font: 400 var(--fs-body)/1.5 var(--font-read); }
+.tseed__tree { padding-inline-start: 0; }
+
+/* sheets */
+.tsheet__form { display: grid; gap: var(--sp-3); }
+.tmove__o { inline-size: 100%; justify-content: flex-start; flex-wrap: wrap; text-align: start; white-space: normal; gap: var(--sp-2); padding-block: var(--sp-2); }
+
+/* Live / History grouping */
+.live__tools { display: flex; justify-content: flex-end; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tnode__chev, .tnode__row, .tsvc__link { transition: none; }
+  .tghost.is-return, .tghost.is-landing { transition: opacity var(--dur-fast) var(--ease-fade); }
+}
+
+/* Review aside, History head */
+.rv-aside, .rv-aside__runs { display: grid; gap: var(--sp-4); }
+
+/* codes never break at their hyphen; in a node row the counts come last, under the name, so the menu stays beside it */
+.tree .code, .tseed .code { white-space: normal; overflow-wrap: anywhere; min-inline-size: 0; }   /* 2026-12-09: nowrap let a long work key (DEMO-101) run out of its card; a key that fits stays on one line (containment.mjs) */
+.tnode__row > .tcounts { order: 2; }
+
+/* ---------- 2026-11-10: service level, review-task status, test mode, credential projects ---------- */
+.tservices { padding-inline-start: var(--sp-3); }
+.tnode--service > .tnode__row .tnode__tog { font: 400 var(--fs-body)/1.45 var(--font-read); }
+.tnode--service > .tnode__body > .tsvcs { padding-inline-start: var(--sp-5); }
+.tsvc__key { font-weight: 700; }
+.ttask { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.ttask__c { min-block-size: var(--hit); cursor: pointer; gap: 6px; }
+.tsvc__st, .rv-task__st { gap: 4px; }
+.ttask__c.is-on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-ink); font-weight: 700; box-shadow: var(--halo-tight); }
+.ttask__c:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.tsvc__st[data-st="done"], .rv-task__st[data-st="done"] { border-color: var(--st-fixed); background: var(--st-fixed-soft); color: var(--st-fixed-ink); }
+.tsvc__st[data-st="blocked"], .rv-task__st[data-st="blocked"] { border-color: var(--st-blocked); background: var(--st-blocked-soft); color: var(--st-blocked-ink); }
+.tsvc__st[data-st="deleted"], .rv-task__st[data-st="deleted"] { border-style: dashed; color: var(--muted); }
+.rv-task { gap: var(--sp-2); align-items: center; flex-wrap: wrap; }
+.svc__mode--set { margin: 0; font: 500 var(--fs-label)/1.4 var(--font-ui); }
+.mode__subs { margin: var(--sp-2) 0 0; padding-inline-start: var(--sp-4); font: 400 var(--fs-label)/1.5 var(--font-ui); }
+.credp { display: grid; gap: var(--sp-2); margin-block: var(--sp-3); }
+.credp .row { gap: var(--sp-2); flex-wrap: wrap; align-items: center; }
+.credp select { min-inline-size: 14rem; }
+
+/* ---------- containment (2026-11-10): every node is its own box, names always get the full line, no word-per-line squeeze ---------- */
+.tgroups { padding-inline-start: var(--sp-2); margin-inline-start: var(--sp-2); }
+.tservices, .tnode--service > .tnode__body > .tsvcs { padding-inline-start: 0; }
+.tnode__tog { flex: 1 1 100%; flex-wrap: wrap; }
+.tnode__name { flex: 1 1 auto; min-inline-size: 0; }
+.tnode__sub { flex: 1 1 100%; padding-inline-start: calc(18px + var(--sp-2)); white-space: normal; }
+.tnode--project > .tnode__row, .tnode--group > .tnode__row, .tnode--ungrouped > .tnode__row { gap: var(--sp-1); }
+.tnode--service { gap: var(--sp-2); padding: var(--sp-2); border: var(--outline-subtle, 1px solid var(--border)); border-radius: var(--r-lg); background: var(--surface); min-inline-size: 0; box-shadow: var(--shadow-1, none); }
+.tnode--service > .tnode__row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; padding: 0; }
+.tnode--service > .tnode__row > .tnode__tog { padding-inline: var(--sp-1); }
+.tnode--service > .tnode__row > .tnode__meta, .tnode--service > .tnode__row > .tcounts { grid-column: 1 / -1; }
+.tnode__meta { margin: 0; padding-inline-start: calc(18px + var(--sp-3)); font: 500 var(--fs-label)/1.4 var(--font-ui); display: flex; flex-wrap: wrap; gap: 0 var(--sp-1); }
+.tnode--service .tcounts { padding-inline-start: calc(18px + var(--sp-3)); }
+.tsvc, .tsvc__main, .tsvc__link { min-inline-size: 0; }
+.tsvc__meta { align-items: center; }
+.ttask__c { flex: 1 1 calc(50% - var(--sp-2)); justify-content: center; }
+
+/* ---------- every level of the tree is a card (Nader 2026-11-10): project › directorate › service › ticket, one spacing scale ---------- */
+.tnode--project, .tnode--ungrouped { padding: var(--sp-2); border: var(--outline-subtle, 1px solid var(--border)); border-radius: var(--r-lg); background: var(--surface); gap: var(--sp-2); min-inline-size: 0; }
+.tnode--group { padding: var(--sp-2); border: var(--outline-subtle, 1px solid var(--border)); border-radius: var(--r-lg); background: var(--raised-lift, var(--raised)); box-shadow: var(--shadow-1, none); gap: var(--sp-2); min-inline-size: 0; }
+.tgroups { padding: 0; margin: 0; border: 0; gap: var(--sp-2); }
+.tnode--group > .tnode__body > .tservices, .tnode--ungrouped > .tnode__body > .tservices { padding: 0; gap: var(--sp-2); }
+.tnode--service { background: var(--surface); }
+.tnode > .tnode__row { padding: 0; }
+.tnode .tcounts { padding-inline-start: calc(18px + var(--sp-3)); }
+.tnode__empty { padding-inline-start: calc(18px + var(--sp-3)); margin: 0; }
+.tprojects { gap: var(--sp-3); }
+/* counts + in progress on every directorate / project (2026-11-12) */
+.tnode__row > .tnode__stats { grid-column: 1 / -1; }
+.tnode__work { font: 600 var(--fs-label)/1.3 var(--font-ui); padding: 0 var(--sp-2); border: 1px solid currentColor; color: var(--st-running-ink); }
+
+/* ================= OCD pass (crew C, 2026-11-15) ================= */
+
+.fchip__n, .tnode__work, .tsvc__meta, .tnode__meta { font-variant-numeric: tabular-nums lining-nums; }
+.fchip:focus-visible, .tnode__tog:focus-visible, .tgrip:focus-visible, .ttask__c:focus-visible { outline: 2px solid transparent; outline-offset: 0; box-shadow: var(--ring-focus, 0 0 0 2px var(--raised), 0 0 0 4px var(--focus)); }
+.fchip[aria-pressed="true"]:focus-visible { box-shadow: var(--halo-accent, none), var(--ring-focus, 0 0 0 2px var(--raised), 0 0 0 4px var(--focus)); }
+.tsvc__link:focus-visible { outline: 2px solid transparent; outline-offset: 0; box-shadow: var(--shadow-1, none), var(--ring-focus, 0 0 0 2px var(--raised), 0 0 0 4px var(--focus)); }
+.tsvc.is-on > .tsvc__main > .tsvc__link:focus-visible { box-shadow: inset 4px 0 0 var(--accent), var(--halo-tight), var(--ring-focus, 0 0 0 2px var(--raised), 0 0 0 4px var(--focus)); }
+[dir="rtl"] .tsvc.is-on > .tsvc__main > .tsvc__link:focus-visible { box-shadow: inset -4px 0 0 var(--accent), var(--halo-tight), var(--ring-focus, 0 0 0 2px var(--raised), 0 0 0 4px var(--focus)); }
+.ttask__c.is-on:focus-visible { box-shadow: var(--halo-tight), var(--ring-focus, 0 0 0 2px var(--raised), 0 0 0 4px var(--focus)); }
+.tnode__row.is-drop { box-shadow: var(--halo-tight), inset 0 0 0 2px var(--accent); }
+
+/* UX layout pass 2026-11-18: a run link in the tree was 20 px tall; it gets a taller press area (the text does not move line height) */
+.tsvc__runs a { display: inline-block; padding-block: var(--sp-2); }
+
+/* :bolt: fast mode (2026-12-07): the card badge, the recommended tag, the reason line and the Review header line; tokens only, no new colours */
+.svc__modewrap { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+.svc__fast, .rv-head__fast { margin: 0; font: 500 var(--fs-label)/1.4 var(--font-ui); color: var(--accent); }
+.work__fast { color: var(--accent); }
+.mode__rec { margin-inline-start: var(--sp-2); }
+.mode__why { margin: var(--sp-2) 0 0; font: 500 var(--fs-label)/1.5 var(--font-ui); color: var(--accent); }

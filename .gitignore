@@ -1,0 +1,15 @@
+_site/
+node_modules/
+engine/reports/
+NJ-QA.exe
+NJ-QA.old.exe
+*.lnk
+*.tmp
+__pycache__/
+.env
+*.local.json
+jira.json
+credentials/
+install-id
+dist/
+desktop.ini

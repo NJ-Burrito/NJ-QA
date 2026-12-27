@@ -1,0 +1,91 @@
+// The MCP tools of the Workbench (workbench_*): everything the hub's Workbench tab does, without the tab. The chat sessions live in the bridge process,
+// so every tool goes through the bridge (mcp/lib/wb-ops.mjs); a bridge that is not running is started on the first call and ends by itself when idle.
+// A tool never returns a token or a header value; the chat asks before every tool exactly as the tab does (workbench_chat_approve answers a card).
+import { bridgeCall } from './bridge-ctl.mjs';
+import { S } from './util.mjs';
+import { redactEmail } from './claude-auth.mjs';
+
+const call = (op, map = (a) => a) => async (a) => bridgeCall(op, map(a || {}), { start: true, timeout: 60000 });
+const redactAuth = (r) => (r && r.email ? { ...r, email: redactEmail(r.email) } : r);
+const TAB = S({ description: 'chat tab id (default "main")' });
+
+export function wbTools() {
+  return [
+    { name: 'workbench_chat_send', description: 'Send a message to Claude in the Workbench chat (one session per tab id, on the owner\'s own Claude login, never an API key). It returns at once; read the answer with workbench_chat_state. Every tool Claude wants appears as a request that waits for workbench_chat_approve. cwd must be an added folder; permission_mode: default | acceptEdits | plan | auto | bypassPermissions; model: haiku | sonnet | opus.',
+      inputSchema: { type: 'object', required: ['prompt'], properties: { tab: TAB, prompt: S(), cwd: S(), model: S({ description: 'haiku | sonnet | opus | a claude-… id | "" for the default (workbench_chat_caps lists what the SDK accepts)' }), permission_mode: S({ enum: ['default', 'acceptEdits', 'plan', 'auto', 'bypassPermissions'] }), resume: S({ description: 'a past session id to continue' }),
+        files: { type: 'array', maxItems: 5, description: 'files to attach as context, the @ picker: [{folder, rel}] inside an added folder (find them with workbench_files_search)', items: { type: 'object', required: ['folder', 'rel'], properties: { folder: S(), rel: S() } } },
+        images: { type: 'array', maxItems: 3, description: 'images to attach, the 📎 button: [{name, type: image/png|jpeg|gif|webp, data: base64}]', items: { type: 'object', required: ['type', 'data'], properties: { name: S(), type: S(), data: S() } } } } },
+      handler: call('wb.chat.send', (a) => ({ tab: a.tab, prompt: a.prompt, cwd: a.cwd, model: a.model, permissionMode: a.permission_mode, resume: a.resume, files: a.files, images: a.images })) },
+    { name: 'workbench_chat_state', description: 'The chat of a tab: state (idle | running), session id, folder, mode, model, the waiting tool requests (pending ids) and the log (messages, tool calls with status, requests with allowed/denied/waiting). tail limits the log to its last N items (default 40).',
+      inputSchema: { type: 'object', properties: { tab: TAB, tail: { type: 'integer', minimum: 1 } } },
+      handler: async (a) => { const r = await bridgeCall('wb.chat.state', { tab: a?.tab }, { start: true }); return { ...r, log: r.log.slice(-(a?.tail || 40)) }; } },
+    { name: 'workbench_chat_approve', description: 'Answer one waiting tool request of the chat (the ✅ Allow / ❌ Deny card): id from workbench_chat_state pending, allow true or false, optional message for a denial.',
+      inputSchema: { type: 'object', required: ['id', 'allow'], properties: { tab: TAB, id: S(), allow: { type: 'boolean' }, message: S() } }, handler: call('wb.chat.approve') },
+    { name: 'workbench_chat_stop', description: 'Stop the running chat of a tab (the Stop button): aborts the turn and denies every waiting request.',
+      inputSchema: { type: 'object', properties: { tab: TAB } }, handler: call('wb.chat.stop') },
+    { name: 'workbench_chat_new', description: 'Start a fresh chat in a tab (the New chat button): stops a running one, clears the log and the edit snapshots, keeps mode, model and folder.',
+      inputSchema: { type: 'object', properties: { tab: TAB } }, handler: call('wb.chat.new') },
+    { name: 'workbench_chat_mode', description: 'Set the permission mode (default | acceptEdits | plan | auto | bypassPermissions), the model (haiku | sonnet | opus | "" for the default), the effort (low | medium | high | xhigh | max | "" for the default) and/or the agent the message is addressed to ("" = the Director, Farid; a crew agent listed by workbench_chat_caps: the Director relays the message to it, the chat never runs as that agent) of a tab\'s chat, as the selectors do. The three choices are kept per tab.',
+      inputSchema: { type: 'object', properties: { tab: TAB, permission_mode: S({ enum: ['default', 'acceptEdits', 'plan', 'auto', 'bypassPermissions'] }), model: S({ description: 'haiku | sonnet | opus | a claude-… id | "" for the default' }), effort: S({ enum: ['', 'low', 'medium', 'high', 'xhigh', 'max'] }), agent: S({ description: '"" for the Director (Farid), or a crew agent name to relay to such as nj-qa-tester (workbench_chat_caps lists them)' }) } }, handler: call('wb.chat.mode', (a) => ({ tab: a.tab, permissionMode: a.permission_mode, model: a.model, effort: a.effort, agent: a.agent })) },
+    { name: 'workbench_chat_sessions', description: 'Past chats of a folder (the «Past chats» list), newest first: id, title, time. Pass an id to workbench_chat_send as resume, or use workbench_chat_resume to load its history into a tab.',
+      inputSchema: { type: 'object', properties: { cwd: S() } }, handler: call('wb.chat.sessions') },
+    { name: 'workbench_chat_resume', description: 'Load a past session into a tab (a click in «Past chats»): its messages appear in the log and the next message continues it.',
+      inputSchema: { type: 'object', required: ['session'], properties: { tab: TAB, session: S(), cwd: S() } },
+      handler: async (a) => { const r = await bridgeCall('wb.chat.resume', a, { start: true }); return { ...r, log: r.log.slice(-40) }; } },
+    { name: 'workbench_folders', description: 'The folders added to the Workbench explorer (the only places it and Claude may read or write): action list (default), add {path} (a folder, never a whole drive) or remove {id} (forgets the folder; nothing on disk is touched).',
+      inputSchema: { type: 'object', properties: { action: S({ enum: ['list', 'add', 'remove'] }), path: S(), id: S() } },
+      handler: async (a) => (a?.action === 'add' ? bridgeCall('wb.folders.add', { path: a.path }, { start: true }) : a?.action === 'remove' ? bridgeCall('wb.folders.remove', { id: a.id }, { start: true }) : bridgeCall('wb.folders.get', {}, { start: true })) },
+    { name: 'workbench_files', description: 'The explorer and editor of the Workbench inside an added folder: action list {folder, rel} · read {folder, rel} (text up to 2 MB) · write {folder, rel, text, etag?} (etag from read: refused if the file changed since) · diff {folder, rel} (the file before Claude\'s first edit this chat, and now) · keep {folder, rel} (accept the change). A path outside the folder is refused.',
+      inputSchema: { type: 'object', required: ['action', 'folder'], properties: { action: S({ enum: ['list', 'read', 'write', 'diff', 'keep'] }), folder: S(), rel: S(), text: S(), etag: S() } },
+      handler: async (a) => bridgeCall('wb.fs.' + a.action, { folder: a.folder, rel: a.rel || '', text: a.text, etag: a.etag }, { start: true }) },
+    { name: 'workbench_extensions', description: 'What Claude can use, as the Extensions panel lists it: skills, plugins, agents (from ~/.claude) and MCP servers with their live status from the Claude Agent SDK (connected | failed | needs-auth | pending | disabled). refresh:true reads the status again. Env and header values are never returned.',
+      inputSchema: { type: 'object', properties: { refresh: { type: 'boolean' } } }, handler: call('wb.ext.list') },
+    { name: 'workbench_extension_change', description: 'Add or remove a skill folder {kind:"skill", path | name}, a local plugin {kind:"plugin", path}, or an MCP server {kind:"mcp", name, type:"stdio"|"http", command, args, env | url, headers, community}. Writes only the user-level config (~/.claude/skills, ~/.claude.json after a backup); removing a skill goes to the Recycle Bin; npx/cmd commands are refused. Community servers (default) ask on every call.',
+      inputSchema: { type: 'object', required: ['kind', 'action'], properties: { kind: S({ enum: ['skill', 'plugin', 'mcp'] }), action: S({ enum: ['add', 'remove'] }), path: S(), name: S(), type: S({ enum: ['stdio', 'http'] }), command: S(), args: { type: 'array', items: S() }, env: { type: 'object' }, url: S(), headers: { type: 'object' }, community: { type: 'boolean' } } },
+      handler: async (a) => bridgeCall(`wb.ext.${a.kind}.${a.action}`, a, { start: true }) },
+    { name: 'workbench_connections', description: 'The connection cards (Folders, GitHub, Jira, Slack, Windows desktop apps, Outlook) with the status read from the SDK; needs-auth means sign-in finishes in Claude\'s own flow (/mcp in a Claude session). action list (default) | add {id, token?} | remove {id}. Community cards are forced to ask on every call.',
+      inputSchema: { type: 'object', properties: { action: S({ enum: ['list', 'add', 'remove'] }), id: S(), token: S(), refresh: { type: 'boolean' } } },
+      handler: async (a) => (a?.action === 'add' ? bridgeCall('wb.conn.add', { id: a.id, token: a.token }, { start: true }) : a?.action === 'remove' ? bridgeCall('wb.conn.remove', { id: a.id }, { start: true }) : bridgeCall('wb.conn.list', { refresh: a?.refresh }, { start: true })) },
+    { name: 'workbench_about', description: 'The About panel: every third-party part (Claude Agent SDK, the claude program, Monaco, ECharts, fonts, each MCP server) with owner, version and licence text as written.',
+      inputSchema: { type: 'object', properties: {} }, handler: call('wb.about') },
+    { name: 'workbench_terminal_open', description: 'Open a terminal tab in the Workbench (PowerShell 7, else Windows PowerShell, else cmd; hidden, pipes only: no full-screen programs). cwd must be an added folder (default: the first). Returns the tab id for the other workbench_terminal_* tools. At most 8 tabs; its process ends when the tab is closed or the bridge stops.',
+      inputSchema: { type: 'object', properties: { cwd: S(), shell: S({ enum: ['pwsh', 'powershell', 'cmd'] }), title: S() } }, handler: call('wb.term.open') },
+    { name: 'workbench_terminal_send', description: 'Run one command in a terminal tab (the input line). One command at a time per tab (a second is refused while one runs); variables and the folder persist between commands. wait_ms (default 0, max 120000) waits for it to finish and returns the output (text, the last 8000 characters), exit code and state; otherwise read it with workbench_terminal_list.',
+      inputSchema: { type: 'object', required: ['tab', 'text'], properties: { tab: S(), text: S(), wait_ms: { type: 'integer', minimum: 0, maximum: 120000 } } },
+      handler: async (a) => {
+        await bridgeCall('wb.term.send', { tab: a.tab, text: a.text }, { start: true });
+        const until = Date.now() + Math.min(a.wait_ms || 0, 120000);
+        let st = await bridgeCall('wb.term.state', { tab: a.tab, tail: 60 }, { start: true });
+        while (st.state === 'running' && Date.now() < until) { await new Promise((r) => setTimeout(r, 200)); st = await bridgeCall('wb.term.state', { tab: a.tab, tail: 60 }, { start: true }); }
+        return { tab: st.id, state: st.state, last: st.last, cwd: st.cwd, text: st.text };
+      } },
+    { name: 'workbench_terminal_stop', description: 'Ctrl+C: kill the running command of a terminal tab and its whole process tree (never the bridge). The next command starts a fresh shell in the same folder (variables are lost).',
+      inputSchema: { type: 'object', required: ['tab'], properties: { tab: S() } }, handler: call('wb.term.stop') },
+    { name: 'workbench_terminal_clear', description: 'Clear a terminal tab\'s output (the 🧹 button). Also works on the read-only Claude tab.',
+      inputSchema: { type: 'object', required: ['tab'], properties: { tab: S() } }, handler: call('wb.term.clear') },
+    { name: 'workbench_terminal_close', description: 'Close a terminal tab (the ✖ button): its shell and every process under it are killed. The Claude tab is only a log; closing it ends nothing.',
+      inputSchema: { type: 'object', required: ['tab'], properties: { tab: S() } }, handler: call('wb.term.close') },
+    { name: 'workbench_terminal_list', description: 'The terminal tabs (id, title, folder, shell, state running | idle, last result done | failed | stopped with exit code, read-only for the Claude tab). With tab: that tab\'s output as text (the last 8000 characters) and log; tail limits the log items. The Claude tab is id "claude" (every Bash/PowerShell command Claude ran, with its output).',
+      inputSchema: { type: 'object', properties: { tab: S(), tail: { type: 'integer', minimum: 1 } } },
+      handler: async (a) => (a?.tab ? bridgeCall('wb.term.state', { tab: a.tab, tail: a.tail }, { start: true }) : bridgeCall('wb.term.list', {}, { start: true })) },
+    { name: 'workbench_machine_access', description: 'Machine access of the chat («صلاحيات الجهاز»): no argument reads it. level ask (default: every tool request is a card) | folders (file edits inside added folders run without a card; shell commands still ask) | full (everything, off by default, needs confirm:true). Destructive commands (delete outside the Recycle Bin, format, registry delete, forced git push, shutdown) and community servers ask at every level.',
+      inputSchema: { type: 'object', properties: { level: S({ enum: ['ask', 'folders', 'full'] }), confirm: { type: 'boolean' } } },
+      handler: async (a) => (a?.level ? bridgeCall('wb.machine.set', { level: a.level, confirm: a.confirm }, { start: true }) : bridgeCall('wb.machine.get', {}, { start: true })) },
+    { name: 'claude_auth_status', description: 'The Claude account the Workbench chat runs on (Settings → بيانات الدخول → «🤖 حساب Claude»), read from `claude auth status`: state ok (signed in with the Claude subscription) | not-subscription (an API key or Console login: the chat stays off, NJ-QA uses the subscription only) | signed-out | waiting (a sign-in is waiting for the browser) | missing (claude is not installed, with how to install) | error. Also method, plan, and the email (shown as a***@domain here). Never a token.',
+      inputSchema: { type: 'object', properties: {} }, handler: async () => redactAuth(await bridgeCall('claude.auth.status', {}, { start: true, timeout: 30000 })) },
+    { name: 'claude_auth_login', description: 'Sign in to Claude with the subscription (the «Sign in» / «Switch account» button): starts `claude auth login --claudeai`, the browser opens for the OWNER to finish (you cannot complete it), and this returns at once with state waiting. Poll claude_auth_status until it says ok. Optional email pre-fills the login page.',
+      inputSchema: { type: 'object', properties: { email: S() } }, handler: async (a) => redactAuth(await bridgeCall('claude.auth.login', { email: a?.email }, { start: true, timeout: 30000 })) },
+    { name: 'claude_auth_logout', description: 'Sign out of Claude (the «Sign out» button after its confirm dialog): `claude auth logout`. Refused unless confirm is true; only call it when the owner asked for it by name.',
+      inputSchema: { type: 'object', required: ['confirm'], properties: { confirm: { type: 'boolean' } } }, handler: async (a) => redactAuth(await bridgeCall('claude.auth.logout', { confirm: a?.confirm === true }, { start: true, timeout: 40000 })) },
+    { name: 'workbench_chat_caps', description: 'What the chat composer offers: the models the SDK accepts (Claude models only), the slash commands and skills the SDK reports (the / menu), the permission modes, and whether images can be attached. Asked from the SDK without a prompt, so nothing is billed; refresh:true asks again.',
+      inputSchema: { type: 'object', properties: { cwd: S(), refresh: { type: 'boolean' } } }, handler: call('wb.chat.caps') },
+    { name: 'workbench_files_search', description: 'The @ picker: a fuzzy search over the files of the added folders (q = part of a name or path, limit up to 50). Returns {folder, rel, name}; pass them as files to workbench_chat_send.',
+      inputSchema: { type: 'object', properties: { q: S(), limit: { type: 'integer', minimum: 1, maximum: 50 } } }, handler: call('wb.fs.search') },
+    { name: 'workbench_chat_session', description: 'Manage a past chat of «Past chats»: action rename {session, title} (the title in the SDK transcript, else only in the list of NJ-QA) or delete {session} (the transcript file goes to the Recycle Bin when found; the chat leaves the list either way).',
+      inputSchema: { type: 'object', required: ['action', 'session'], properties: { action: S({ enum: ['rename', 'delete'] }), session: S(), title: S(), cwd: S() } },
+      handler: async (a) => bridgeCall('wb.chat.session.' + (a.action === 'delete' ? 'delete' : 'rename'), { session: a.session, title: a.title, cwd: a.cwd }, { start: true }) },
+    { name: 'workbench_file_ops', description: 'The Explorer own changes and search inside an added folder: action create {folder, rel, dir?} (new file, or folder with dir:true) · rename {folder, rel, to} · delete {folder, rel} (to the Recycle Bin, never permanent) · reveal {folder, rel} (Windows Explorer) · files {folder?} (every file path, for Quick Open) · search {query, folder?, match_case?, regex?} (find in files; skips node_modules and .git). A path outside the folder, or a sign-in file, is refused.',
+      inputSchema: { type: 'object', required: ['action'], properties: { action: S({ enum: ['create', 'rename', 'delete', 'reveal', 'files', 'search'] }), folder: S(), rel: S(), to: S(), dir: { type: 'boolean' }, query: S(), match_case: { type: 'boolean' }, regex: { type: 'boolean' } } },
+      handler: async (a) => bridgeCall('wb.fs.' + (a.action === 'search' ? 'grep' : a.action), { folder: a.folder, rel: a.rel || '', to: a.to, dir: a.dir, query: a.query, matchCase: a.match_case, regex: a.regex }, { start: true }) },
+  ];
+}

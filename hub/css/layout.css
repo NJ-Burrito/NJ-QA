@@ -1,0 +1,240 @@
+/* NJ-QA hub: shell and Settings layout. Window minimum 960 x 640; content column 1280; 24 px gutter; header 64 px sticky and opaque. */
+
+.app { display: grid; grid-template-rows: auto 1fr auto; min-block-size: 100vh; }
+
+/* ---- header ---- */
+.app-header { position: sticky; inset-block-start: 0; z-index: 20; block-size: 64px; display: flex; align-items: stretch; gap: var(--sp-4); padding-inline: var(--sp-5);
+  background: var(--surface); }   /* no line under the ribbon: css/shell.css parts it from the page by ground and shadow */
+.brand { display: flex; align-items: center; flex: none; border-radius: var(--r-md); }
+.brand img { block-size: 36px; inline-size: auto; }
+.tabs { flex: 1 1 auto; min-inline-size: 0; align-items: stretch; gap: var(--sp-1); }
+.tab { display: inline-flex; align-items: center; gap: var(--sp-2); align-self: center; font: 500 1rem/1 var(--font-ui); min-block-size: var(--hit); padding: 0 var(--sp-3);
+  background: none; border: 0; border-radius: var(--r-md); color: var(--muted); cursor: pointer; white-space: nowrap; transition: color var(--dur-fast) var(--ease-fade); }
+.tab[aria-selected="true"] { color: var(--accent-ink); }   /* the highlight is the glass lens (css/shell.css) */
+.tab .ico { opacity: .9; }
+.badge { display: inline-grid; place-items: center; min-inline-size: 22px; block-size: 22px; padding: 0 6px; border-radius: var(--r-pill); background: var(--accent); color: var(--on-accent); font: 500 1rem/1 var(--font-ui); }
+.header-tools { display: flex; align-items: center; gap: var(--sp-3); flex: none; margin-inline-start: auto; }
+.tabs .tab-indicator { z-index: 1; }
+
+/* ---- banners (unsaved decisions, permission, update) ---- */
+.banners { background: var(--surface); }
+.banner { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); padding: var(--sp-2) var(--sp-5); background: var(--accent-soft); color: var(--accent-ink);
+  font: 500 1rem/1.4 var(--font-ui); }
+.banner p { flex: 1 1 18rem; }
+.banner .btn { min-block-size: var(--hit, 44px); background: var(--raised); }
+
+/* ---- panels ---- */
+.main { background: var(--surface); min-inline-size: 0; overflow-x: clip; }
+.panels { min-block-size: 20rem; }
+.page { max-inline-size: 1280px; margin-inline: auto; padding: var(--sp-5); }
+.page__head { display: grid; gap: var(--sp-3); margin-block-end: var(--sp-5); }
+.verdict { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; min-block-size: 32px; }
+.verdict__txt { font: 700 var(--fs-head)/var(--lh-head) var(--font-ui); }
+.slot:empty { display: none; }
+
+.soon { text-align: center; padding: var(--sp-8) var(--sp-5); color: var(--muted); }
+
+/* ---- footer ---- */
+.app-footer { position: sticky; inset-block-end: 0; z-index: 20; display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-5); align-items: center; justify-content: space-between; padding: var(--sp-3) var(--sp-5);
+  background: var(--surface); color: var(--muted); font: 400 1rem/1.4 var(--font-ui); }
+
+/* ---- boot card (opened without the launcher) ---- */
+.bootcard { min-block-size: 100vh; display: grid; place-items: center; padding: var(--sp-5); background: var(--sunken); }
+.bootcard .card { max-inline-size: 34rem; text-align: center; display: grid; gap: var(--sp-4); justify-items: center; margin: 0; }
+.bootcard img { block-size: 56px; }
+
+/* ---- Settings ---- */
+.health { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.hrow { display: grid; grid-template-columns: 9.5rem 1fr auto; gap: var(--sp-4); align-items: center; padding: var(--sp-3) 0; border-block-start: 1px solid var(--border); min-block-size: 56px; }
+.hrow:first-child { border-block-start: 0; }
+.hrow .pill { justify-self: start; }
+.hrow__title { font: 700 1rem/1.3 var(--font-ui); }
+.hrow__detail { color: var(--muted); font: 400 1rem/1.5 var(--font-ui); overflow-wrap: anywhere; }
+.slot .card { margin-block-end: var(--sp-5); }
+
+.groups { display: grid; gap: var(--sp-3); margin-block-start: var(--sp-4); }
+.group { border: var(--outline-subtle, 1px solid var(--border)); border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--shadow-1, none); }
+.group > summary { display: flex; align-items: center; gap: var(--sp-3); min-block-size: 56px; padding: 0 var(--sp-4); }
+.group__name { font: 700 var(--fs-head)/var(--lh-head) var(--font-ui); }
+.group .chev { margin-inline-start: auto; display: inline-flex; color: var(--muted); }
+.group .chev svg { transition: transform var(--dur-base) var(--ease-critical); }
+.group[open] .chev svg { transform: rotate(90deg); }
+[dir="rtl"] .group .chev svg { transform: scaleX(-1); }
+[dir="rtl"] .group[open] .chev svg { transform: scaleX(-1) rotate(90deg); }
+.group__body { padding: var(--sp-2) var(--sp-4) var(--sp-4); display: grid; gap: var(--sp-4); border-block-start: 1px solid var(--border); }
+.fields { display: grid; gap: var(--sp-4); grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); padding-block-start: var(--sp-3); }
+.field { display: grid; gap: var(--sp-2); align-content: start; }
+.field__top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); }
+.field__top label, .field__label { font: 600 1rem/1.3 var(--font-ui); color: var(--text); }
+.field__top label { margin-inline-end: auto; }
+.field > .muted { font: 400 1rem/1.45 var(--font-ui); }
+.field__ctl { position: relative; display: flex; align-items: center; }
+.field__ctl .eye { position: absolute; inset-inline-end: 0; }
+.field__ctl:has(.eye) .input { padding-inline-end: var(--hit); }
+.field__err { color: var(--st-not-fixed-ink); font: 500 1rem/1.3 var(--font-ui); min-block-size: 1.3em; }
+.field__err:empty { min-block-size: 0; }
+
+.prefs { display: grid; gap: var(--sp-5); }
+.pref { display: flex; flex-wrap: wrap; gap: var(--sp-4); align-items: center; justify-content: space-between; padding-block-end: var(--sp-5); border-block-end: 1px solid var(--border); }
+.pref:last-child { border-block-end: 0; padding-block-end: 0; }
+/* browser picker (Settings > Preferences): radio cards. Selected = accent edge on the soft tint, a filled radio and a ✓;
+   the machine's default is a dashed muted tag, so it never reads as a selection. */
+.brlist { display: grid; gap: var(--sp-2); min-inline-size: 18rem; }
+.brow { display: flex; align-items: center; gap: var(--sp-3); min-block-size: 52px; padding: var(--sp-2) var(--sp-4); border: 1.5px solid var(--field-edge); border-radius: var(--r-md);
+  background: var(--field-bg); color: var(--text); font: 500 1rem/1.3 var(--font-ui); text-align: start; cursor: pointer; }
+.brow:hover:not(:disabled):not(.is-on) { background: color-mix(in srgb, var(--field-bg), var(--text) 7%); border-color: var(--text); }
+.brow.is-on { border: 2px solid var(--accent); padding-inline: calc(var(--sp-4) - .5px); background: var(--accent-soft); color: var(--accent-ink); font-weight: 700; }
+.brow.is-on::after { content: ""; display: inline-block; inline-size: 1em; block-size: 1em; background: currentColor; -webkit-mask: var(--gi-check) center / contain no-repeat; mask: var(--gi-check) center / contain no-repeat; color: var(--accent-ink); }
+.brow:disabled { cursor: not-allowed; opacity: .62; }
+.brow__dot { flex: none; inline-size: 20px; block-size: 20px; border-radius: 50%; border: 2px solid var(--field-edge); color: transparent; overflow: hidden; line-height: 16px; background: transparent; }
+.brow.is-on .brow__dot { border-color: var(--accent); background: radial-gradient(circle, var(--accent) 0 4.5px, transparent 5px); }
+.brow__name { flex: 1 1 auto; }
+.brow__why { font-size: inherit; font-weight: 400; }
+.brow__tag, .brow .chip { background: transparent; border: 1px dashed var(--field-edge); color: var(--muted); font-weight: 500; }
+.pref > div:not(.seg) { flex: 1 1 22rem; display: grid; gap: var(--sp-1); }
+.paths { display: grid; gap: var(--sp-3); }
+/* Folder-icon preview (js/components/folder-preview.js). Concentric corners, counted with the border: the panel is --r-xl 16 with a 1px border and
+   --sp-3 12 of padding (gap 13 is past half the radius, so the tiles hold at 16 / 2 = 8 = --r-md); a tile is 8 with 1px + --sp-2 8 (gap 9, so its picture
+   holds at 8 / 2 = 4 = --r-sm). */
+.fprev { margin: 0; display: grid; gap: var(--sp-3); padding: var(--sp-3); background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-xl); }
+.fprev__head { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); align-items: baseline; justify-content: space-between; }
+.fprev__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-2); }   /* 16 icons: four by four, never an orphan */
+/* the panel, not the window, decides the columns: four wide, two when the settings pane is narrow, one on a very narrow one */
+.fprev { container-type: inline-size; }
+@container (max-width: 56rem) { .fprev__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container (max-width: 20rem) { .fprev__grid { grid-template-columns: minmax(0, 1fr); } }
+.pref--icons { display: grid; gap: var(--sp-4); justify-content: stretch; align-items: start; }
+.pref--icons > .row { display: flex; flex-wrap: wrap; gap: var(--sp-3); }
+.fprev__tile { display: grid; justify-items: center; align-content: start; gap: var(--sp-1); padding: var(--sp-2); text-align: center; background: var(--raised); border: 1px solid var(--border); border-radius: var(--r-md);
+  transition: background-color var(--dur-fast) var(--ease-fade), border-color var(--dur-fast) var(--ease-fade); }
+.fprev__tile:hover { background: var(--raised-lift); border-color: var(--border-strong); }
+.fprev__pic { display: grid; place-items: center; inline-size: 3.5rem; block-size: 3.5rem; border-radius: var(--r-sm); background: var(--surface); }
+.fprev__pic img { inline-size: 3rem; block-size: 3rem; display: block; }
+.fprev__name { font-weight: 700; overflow-wrap: anywhere; }
+.fprev__lbl { font-size: 1rem; line-height: 1.3; }
+.fprev__note { margin: 0; }
+
+@media (max-width: 1100px) {
+  .app-header { gap: var(--sp-3); padding-inline: var(--sp-4); }
+  .tab { padding: 0 var(--sp-2); }
+  .hrow { grid-template-columns: 8.5rem 1fr auto; }
+}
+@media (max-width: 1040px) {
+  .seg__o { padding: 0 var(--sp-3); }
+}
+
+/* An inactive panel takes no space (QA-02): it leaves the flow and fades out over the active one, clipped to the panels box,
+   so every tab scrolls only as far as its own content and nothing sticks out sideways (QA-01). */
+.panels { position: relative; overflow-x: clip; }
+.panel:not(.is-active) { position: absolute; inset-block-start: 0; inset-inline: 0; max-block-size: 100%; overflow: clip; }
+/* a tab that has been out of sight for 4 s (js/app.js sets data-idle; the pointer on its tab button, or focus, clears it again before the click) takes no style or layout work at all: the browser skips its whole subtree
+   until the tab is shown again. Measured with CDP on the six tabs: style recalculation per tab switch fell by about half, revisited tabs lay out in a quarter of the time. */
+.panel[data-idle] { content-visibility: hidden; }
+
+/* Narrow windows (min 960): the header tools move to a second row instead of pushing the page sideways (QA-01). */
+@media (max-width: 1180px) {
+  .app-header { flex-wrap: wrap; block-size: auto; min-block-size: 64px; row-gap: 0; }
+  .header-tools { flex-basis: 100%; justify-content: flex-end; padding-block-end: var(--sp-2); }
+}
+/* the eye shows its pressed state: the plate stays on while the secret is visible (QA-12) */
+.eye[aria-pressed="true"]::before { opacity: 1; }
+.eye[aria-pressed="true"] { color: var(--accent-ink); }
+
+/* Header by content, not by a guessed width (2026-11-10: the profile name, three-way theme switch and bell made it 1372 px at 1280):
+   the tabs keep their natural width, and the tools drop to a second row only when they no longer fit. --hdr follows the real height
+   (js/app.js), so sticky parts sit below it either way. */
+.app-header { flex-wrap: wrap; block-size: auto; min-block-size: 64px; row-gap: 0; }
+.tabs { min-inline-size: max-content; }
+.header-tools { flex-wrap: wrap; justify-content: flex-end; min-block-size: 64px; }
+
+/* Settings: a category list beside the content, one card shown at a time (Nader 2026-11-13). The hub layout is RTL in both languages,
+   so the list is the first grid column = the right side in Arabic and in English. Below 900 px it becomes a wrapping row above the content. */
+.set-layout { display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: var(--sp-5); align-items: start; }
+.set-nav { display: grid; gap: var(--sp-1); position: sticky; inset-block-start: calc(var(--hdr, 64px) + var(--sp-5));
+  max-block-size: calc(100vh - var(--hdr, 64px) - var(--ftr, 48px) - 2 * var(--sp-5)); overflow-y: auto; overscroll-behavior: contain; align-content: start; padding: var(--sp-2); background: var(--raised-lift, var(--raised)); border: var(--outline-subtle, 1px solid var(--border)); border-radius: var(--r-xl); box-shadow: var(--shadow-1, none); }
+.set-tab { display: flex; align-items: center; gap: var(--sp-3); min-block-size: var(--hit); padding: 0 var(--sp-3); text-align: start; font: 500 1rem/1.25 var(--font-ui); color: var(--muted);
+  background: none; border: 0; border-radius: var(--r-md); cursor: pointer; transition: color var(--dur-fast) var(--ease-fade); }
+.set-tab:hover:not([aria-selected="true"]) { color: var(--text); background: var(--hover-bg); }
+.set-tab[aria-selected="true"] { color: var(--accent-ink); font-weight: 700; }
+.set-tab:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+/* twelve categories read as three groups of four by space alone (L15 Hick, L43 proximity, 2026-12-10): you and this machine | the crew and the
+   work | the tool. 9 px between groups against 3 px inside (it was 4 px everywhere), so the list is 1 px taller in all: a 1366 x 768 window
+   still shows the whole list and does not scroll (layout-fit). Same order, same tablist, no heading rows. */
+.set-nav { gap: 3px; }
+.set-tab[data-cat="budget"], .set-tab[data-cat="update"] { margin-block-start: 6px; }
+.set-tab__ico { flex: none; inline-size: 1.5rem; text-align: center; }
+.set-pane[hidden] { display: none; }
+.set-pane > .card { margin-block-end: 0; }
+@media (max-width: 900px) {
+  .set-layout { grid-template-columns: minmax(0, 1fr); }
+  .set-nav { position: static; display: flex; flex-wrap: wrap; max-block-size: none; overflow: visible; }
+}
+.set-body { min-inline-size: 0; }
+/* 1366 x 768 (layout-fit): header 65 + footer 39 leave 664 px; the category list is 12 rows of 44 and must show whole with no page scroll, so the Settings page spends 28 px less on its own
+   frame (page padding 24 -> 16 above and below, title gap 16 -> 12, list padding 8 -> 4 above and below). Rows keep their 44 px hit height. */
+.settings.page { padding-block: var(--sp-4); }
+.settings .page__head { margin-block-end: var(--sp-3); }
+.settings .set-nav { padding-block: var(--sp-1); }
+
+/* Header and footer stay on screen (Nader 2026-11-15): both are sticky, only the content between them scrolls. --hdr / --ftr hold their real
+   heights (js/app.js); the side panels (Settings list, Review list) stick between them and, when taller than that gap, scroll on their own.
+   A jump to an anchor lands clear of both bars. */
+:root { --hdr: 64px; --ftr: 48px; }
+html { scroll-padding-block: calc(var(--hdr) + var(--sp-3)) calc(var(--ftr) + var(--sp-3)); }
+.app-footer { gap: var(--sp-1) var(--sp-5); }
+
+/* Segmented control (language, theme, period, scope): one pill glides to the chosen option (--dur-slow, --ease-seg), and the label colour, the tick
+   and the hairlines ride the same curve so nothing snaps. Same in RTL and LTR (the thumb offset follows --dir); under reduced motion
+   brand/interactions.css keeps its short opacity fade and these rules do not apply. */
+@media (prefers-reduced-motion: no-preference) {
+  .seg.has-thumb .seg__thumb { transition: transform var(--dur-slow) var(--ease-seg), opacity 160ms var(--ease-fade); will-change: transform; }
+  html.theme-fade .seg.has-thumb .seg__thumb { transition: transform var(--dur-slow) var(--ease-seg), background-color var(--dur-slow) var(--ease-fade), box-shadow var(--dur-slow) var(--ease-fade) !important; }
+  .seg.has-thumb .seg__o { transition: color 200ms var(--ease-seg), background-color 160ms var(--ease-fade), transform var(--dur-base) var(--ease-critical); }
+  .seg.has-thumb .seg__o::before, .seg.has-thumb .seg__o + .seg__o::after { transition: opacity 200ms var(--ease-seg); }
+}
+
+/* Faster tab and section transitions (2026-11-15): the same slide-and-fade feel in about 150 ms instead of 260-400 ms. The brand tokens stay
+   as they are (toasts, gauges and the lightbox keep theirs); only the tab indicator, the panel swap and the card / fold reveals are tightened. */
+@media (prefers-reduced-motion: no-preference) {
+  .tab-indicator { transition: transform 180ms cubic-bezier(.2, .8, .2, 1); }
+  .tabs .tab { transition: color 120ms var(--ease-fade), background-color 120ms var(--ease-fade); }
+  .set-tab { transition: color 120ms var(--ease-fade), background-color 120ms var(--ease-fade); }
+  .panel:not(.is-active) { transition: opacity 90ms var(--ease-in), transform 120ms var(--ease-in), visibility 0s var(--ease-fade) 90ms; }
+  .panel.is-active { transition: opacity 140ms cubic-bezier(.2, .8, .2, 1), transform 180ms cubic-bezier(.2, .8, .2, 1); }
+  .card-enter { animation-duration: 180ms; animation-timing-function: cubic-bezier(.2, .8, .2, 1); animation-delay: calc(min(var(--i, 0), 7) * 20ms); }
+}
+
+/* ================= OCD pass (crew C, 2026-11-15): one scale, one radius per kind, depth from the brand tokens =================
+   Radii: panel and .card r-xl (16) / item card r-lg (12) / row, input, button r-md (8) / chip pill. The padding of a panel plus its row radius equals
+   its own radius (the Settings list: 8 + 8 = 16). Gaps: blocks sp-5 (24), sections sp-7 (48), inside a card sp-4 (16), lists of items sp-3, dense rows sp-2.
+   Edges: a state edge is 4 px, a selected row is that edge plus a halo. Rows inside a scroll box use --halo-tight (an 8 px glow that fits the box padding);
+   free-standing selected chips and status cards use the full --halo-*. Numbers: tabular, on the end side (the hub reads RTL in both languages, so left).
+   Focus: --ring-focus on every control in these files. */
+:root { --halo-tight: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 0 8px 0 color-mix(in srgb, var(--accent) var(--halo-pct, 26%), transparent); }
+.app-footer { box-shadow: var(--shadow-1); }
+.brow.is-on { box-shadow: var(--halo-tight); }
+.badge, .hrow__detail, .app-footer { font-variant-numeric: tabular-nums lining-nums; }
+.tab:focus-visible, .set-tab:focus-visible, .brow:focus-visible { outline: 2px solid transparent; outline-offset: 0; box-shadow: var(--ring-focus, 0 0 0 2px var(--raised), 0 0 0 4px var(--focus)); }
+.brow.is-on:focus-visible { box-shadow: var(--halo-tight), var(--ring-focus, 0 0 0 2px var(--raised), 0 0 0 4px var(--focus)); }
+.set-nav { --ring-gap: var(--raised-lift, var(--raised)); }
+
+/* ---- UX layout pass 2026-11-18. Layout only (sizes, spacing, order); no colour value is set or changed here. ----
+   One header row at 1366 x 768: the tools used to drop to a second row there (128 px of a 768 px window). The two switches of the header
+   take the width of their own words (not three equal columns), and the tick leaves them: the filled, bold pill already says which one is on.
+   The tick stays under forced colours, where the pill has no fill. Below ~1280 the tools still wrap, as before. */
+.header-tools .seg { grid-auto-columns: auto; }
+.header-tools .seg__o { padding-inline: var(--sp-3); }
+@media not (forced-colors: active) { .header-tools .seg__o::before { content: none; } }
+/* the name shows whole where the header has room (owner 2026-12-01, and again 2026-12-10: «Nader Alzgh…» was still cut at 1440-1679 while 54-214 px of the header stood empty). No width is guessed any more: js/app.js fitName() measures the header and caps the name only by what the header would overflow; then it is cut and its tooltip holds it all. Under 1440 the avatar stands alone (the Profile tab names it). */
+.header-tools .me__name { min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 1600px) {
+  .app-header { column-gap: var(--sp-3); padding-inline: var(--sp-4); }
+  .tab { padding-inline: var(--sp-2); }
+  .header-tools { gap: var(--sp-2); }
+}
+@media (max-width: 1439px) { .header-tools .me__name { display: none; } }
+/* the footer is a status line, not a toolbar: 8 px of padding instead of 12 gives the content back a row */
+.app-footer { padding-block: var(--sp-2); }
+/* page head (Settings, Profile): the title and its one-line verdict share a row when they fit, instead of two stacked rows */
+.page__head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-5); margin-block-end: var(--sp-4); }
+.page__head > h1 { margin: 0; }

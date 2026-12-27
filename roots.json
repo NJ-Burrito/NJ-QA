@@ -1,0 +1,11 @@
+{
+  "v": 1,
+  "channel": "release",
+  "id": "njqa",
+  "data": "NJ-QA-data",
+  "local": "NJ-QA",
+  "proto": "njqa",
+  "agentPrefix": "nj-qa",
+  "skill": "nj-qa",
+  "shortcut": "NJ-QA"
+}

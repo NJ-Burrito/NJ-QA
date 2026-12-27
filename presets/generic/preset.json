@@ -1,0 +1,65 @@
+{
+  "v": 1,
+  "id": "generic",
+  "type": "other",
+  "types": [
+    "mobile",
+    "library",
+    "media",
+    "idea",
+    "other"
+  ],
+  "label": {
+    "ar": "عام (استكشافي + مراجعتك)",
+    "en": "Generic (exploratory + your review)"
+  },
+  "emoji": "🧭",
+  "item": "finding",
+  "verdicts": [
+    "pass",
+    "fail",
+    "blocked",
+    "cannot-test",
+    "not-run"
+  ],
+  "pass_verdicts": [
+    "pass"
+  ],
+  "fail_verdicts": [
+    "fail"
+  ],
+  "crew": {
+    "leader": "opus",
+    "tester": "sonnet",
+    "scavenger": "haiku",
+    "monitor": "haiku"
+  },
+  "extractors": [
+    "code",
+    "doc",
+    "media",
+    "build",
+    "text",
+    "tickets",
+    "site"
+  ],
+  "credential_groups": [],
+  "guards": [
+    "budget"
+  ],
+  "hierarchy_levels": [
+    "project",
+    "work"
+  ],
+  "browser": "headless",
+  "bible_chapter": [
+    4,
+    8,
+    10,
+    11
+  ],
+  "budget_k": 1500,
+  "stop_k": 2000,
+  "file_as": "report",
+  "status": "exploratory"
+}

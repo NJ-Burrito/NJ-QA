@@ -1,0 +1,49 @@
+{
+  "v": 1,
+  "id": "skill-plugin",
+  "type": "skill",
+  "label": {
+    "ar": "مهارة / إضافة Claude",
+    "en": "Claude skill / plugin"
+  },
+  "emoji": "🧩",
+  "item": "check",
+  "verdicts": [
+    "pass",
+    "fail",
+    "blocked",
+    "cannot-test",
+    "not-run"
+  ],
+  "pass_verdicts": [
+    "pass"
+  ],
+  "fail_verdicts": [
+    "fail"
+  ],
+  "crew": {
+    "leader": "opus",
+    "tester": "sonnet",
+    "scavenger": "haiku",
+    "monitor": "haiku"
+  },
+  "extractors": [
+    "code",
+    "doc",
+    "text"
+  ],
+  "credential_groups": [],
+  "guards": [
+    "budget"
+  ],
+  "hierarchy_levels": [
+    "project",
+    "work"
+  ],
+  "browser": "none",
+  "bible_chapter": 7,
+  "budget_k": 1500,
+  "stop_k": 2000,
+  "file_as": "markdown-issue",
+  "status": "full"
+}

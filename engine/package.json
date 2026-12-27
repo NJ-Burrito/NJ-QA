@@ -1,0 +1,50 @@
+{
+  "name": "nj-qa-engine",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The browser the NJ-QA crew tests with.",
+  "scripts": {
+    "test": "playwright test",
+    "list": "playwright test --list",
+    "typecheck": "tsc --noEmit",
+    "heal:report": "tsx tools/heal-report.ts",
+    "heal:selftest": "tsx selftest/heal-check.ts",
+    "stage": "tsx tools/run-menu.ts",
+    "menu": "tsx tools/run-menu.ts",
+    "selftest": "playwright test -c selftest/playwright.selftest.config.ts",
+    "discover": "tsx tools/discover.ts",
+    "generate": "tsx tools/generate.ts",
+    "report": "node -e \"console.log(require('path').resolve('reports/index.html'))\"",
+    "strip-credentials": "tsx tools/strip-credentials.ts",
+    "jira:sync": "tsx tools/jira/sync.ts",
+    "jira:test": "tsx tools/jira/fixture-test.ts",
+    "ui": "tsx tools/run-ui.ts",
+    "sweep-chrome": "tsx tools/sweep-chrome.ts",
+    "jira:track": "tsx tools/jira-tracker/track.ts",
+    "jira:add": "tsx tools/jira-tracker/add.ts",
+    "findings": "tsx tools/findings/scan-cli.ts",
+    "selftest:findings": "tsx selftest/findings.selftest.ts",
+    "selftest:record": "tsx selftest/record-check.ts",
+    "selftest:crew-role": "tsx selftest/crew-role-check.ts",
+    "selftest:bug-preview": "tsx selftest/bug-preview-check.ts",
+    "selftest:ops-payment": "tsx selftest/ops-payment-check.ts",
+    "selftest:env-pin": "tsx selftest/env-pin-check.ts",
+    "selftest:cmd-guard": "tsx selftest/cmd-guard-check.ts",
+    "selftest:security": "tsx selftest/security-gate-check.ts && tsx selftest/security-passive-check.ts",
+    "recheck": "tsx tools/recheck/recheck.ts",
+    "review:build": "tsx tools/review/build-review.ts",
+    "review:read": "tsx tools/review/read-decisions.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.62.0",
+    "@types/node": "22.20.5",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@anthropic-ai/claude-agent-sdk": "0.3.322"
+  }
+}

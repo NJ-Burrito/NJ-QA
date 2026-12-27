@@ -1,0 +1,44 @@
+/* Settings › The crew (js/components/crew-section.js). Tokens only, logical properties only; switches, buttons, cards and prefs
+   are the shared classes (base.css, layout.css, components.css), so a redesign of fields and selected states reaches this card too. */
+.crew .pref--crew { display: block; }
+.crew-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-3); grid-template-columns: repeat(auto-fill, minmax(min(100%, 27rem), 1fr)); }
+.crew-m { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--sp-4); align-items: start; align-content: space-between; padding: var(--sp-4);
+  border: var(--outline-subtle, 1px solid var(--border)); border-radius: var(--r-lg); border-inline-start: 4px solid var(--ag, var(--border)); background: var(--surface); box-shadow: var(--shadow-1, none); }
+/* its own layer: the drawing is heavy, and a scroll then only moves the finished picture (60 frames a second, measured 2026-12-03) */
+.crew-m__face { will-change: transform; display: grid; place-items: center; inline-size: 216px; block-size: 216px; border-radius: 50%;
+  background: color-mix(in srgb, var(--ag, var(--accent)) 12%, transparent); }
+.crew-m__txt { min-inline-size: 0; display: grid; gap: var(--sp-1); }
+.crew-m__txt p { margin: 0; }
+.crew-m__who { display: flex; align-items: baseline; gap: var(--sp-2); flex-wrap: wrap; }
+.crew-m__role { font: 500 1rem/1.3 var(--font-ui); }
+.crew-m__line { font: 400 1rem/1.5 var(--font-read); }
+.crew-m__snd { font: 400 1rem/1.4 var(--font-ui); }
+.crew-m__top { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--sp-2); }
+.crew-m__top .crew-m__who { flex-direction: column; align-items: flex-start; gap: 0; min-inline-size: 0; }
+.crew-moods { grid-column: 1 / -1; justify-self: stretch; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-2); }
+.crew-play { justify-content: center; min-block-size: var(--hit, 44px); padding-inline: var(--sp-2); gap: var(--sp-1); cursor: pointer; }
+.crew-play:hover { border-color: var(--ag, var(--accent)); }
+.crew-play.is-on { border-color: var(--ag, var(--accent)); background: color-mix(in srgb, var(--ag, var(--accent)) 22%, var(--surface)); }
+@media (max-width: 34rem) { .crew-m { grid-template-columns: minmax(0, 1fr); justify-items: center; } }
+@media (prefers-contrast: more) { .crew-m { border-color: var(--border-strong); } }
+
+/* ---- the annoyed easter egg popup (js/components/crew-section.js): bottom corner, above the toast stack; text 16px+, tokens only ---- */
+.crew-pops { position: fixed; inset-inline-start: var(--sp-5); inset-block-end: var(--sp-5); display: grid; gap: var(--sp-2); z-index: 60; max-inline-size: min(26rem, calc(100vw - 2 * var(--sp-5))); }
+.crew-pop { display: grid; grid-template-columns: auto 1fr auto; gap: var(--sp-3); align-items: center; padding: var(--sp-3) var(--sp-4); background: var(--raised); color: var(--text);
+  border: 1px solid var(--border); border-inline-start: 4px solid var(--ag, var(--border-strong)); border-radius: var(--r-lg); box-shadow: var(--shadow-3, var(--shadow-2)); animation: crew-pop-in .24s var(--ease-gentle, ease-out) both; }
+.crew-pop__txt { display: grid; gap: var(--sp-1); min-inline-size: 0; }
+.crew-pop__txt p { margin: 0; font: 500 1rem/1.45 var(--font-ui); }
+.crew-pop__face { display: grid; place-items: center; inline-size: 52px; block-size: 52px; border-radius: 50%; background: color-mix(in srgb, var(--ag, var(--accent)) 12%, transparent); }
+.crew-pop__x { min-inline-size: var(--hit, 44px); min-block-size: var(--hit, 44px); }
+@keyframes crew-pop-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .crew-pop { animation: none; } }
+/* a persona's face is pressable: show it with the cursor, nothing else changes */
+svg[class^="nj-"] { cursor: pointer; }
+
+/* the persona's picture is a button: reset the native look, keep the focus ring, no text selection on it or around it */
+button.face { appearance: none; background: none; border: 0; padding: 0; margin: 0; color: inherit; font: inherit; line-height: 0; border-radius: 50%; cursor: pointer; }
+button.face:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.face, .agent__face, .agent__name, .agent__role, .cname, .cfig, .achip, .crew-m__face, .crew-pop__face { -webkit-user-select: none; user-select: none; }
+
+/* ================= OCD pass (crew C, 2026-11-15) ================= */
+.crew-m__face { box-shadow: var(--shadow-1, none); }

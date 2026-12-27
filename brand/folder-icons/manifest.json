@@ -1,0 +1,178 @@
+{
+  "family": "NJ-QA Inspector crew folder icons",
+  "sizes": [
+    16,
+    20,
+    24,
+    28,
+    30,
+    32,
+    36,
+    40,
+    42,
+    48,
+    56,
+    60,
+    64,
+    72,
+    80,
+    84,
+    96,
+    112,
+    120,
+    128,
+    144,
+    160,
+    168,
+    192,
+    224,
+    256
+  ],
+  "folders": {
+    "nj-qa": {
+      "icon": "folder-nj-qa.ico",
+      "svg": "folder-nj-qa.svg",
+      "tint": "#D9A443",
+      "badge": "lens-warden",
+      "en": "NJ-QA tool folder",
+      "ar": "مجلد أداة NJ-QA"
+    },
+    "hub": {
+      "icon": "folder-hub.ico",
+      "svg": "folder-hub.svg",
+      "tint": "#2FA0C8",
+      "badge": "control-room-monitor",
+      "en": "Hub: the GUI",
+      "ar": "المركز: الواجهة"
+    },
+    "mcp": {
+      "icon": "folder-mcp.ico",
+      "svg": "folder-mcp.svg",
+      "tint": "#5C8FE0",
+      "badge": "junction-box",
+      "en": "MCP server (stdio)",
+      "ar": "خادم MCP"
+    },
+    "agents": {
+      "icon": "folder-agents.ico",
+      "svg": "folder-agents.svg",
+      "tint": "#DE6B79",
+      "badge": "hard-hat-rail",
+      "en": "Agent role files: the crew",
+      "ar": "ملفات أدوار الوكلاء"
+    },
+    "skills": {
+      "icon": "folder-skills.ico",
+      "svg": "folder-skills.svg",
+      "tint": "#A57BD0",
+      "badge": "handbook",
+      "en": "Skills",
+      "ar": "المهارات"
+    },
+    "engine": {
+      "icon": "folder-engine.ico",
+      "svg": "folder-engine.svg",
+      "tint": "#E58A2E",
+      "badge": "engine-block",
+      "en": "Automation Tests engine",
+      "ar": "محرك الاختبارات الآلية"
+    },
+    "reference": {
+      "icon": "folder-reference.ico",
+      "svg": "folder-reference.svg",
+      "tint": "#7FA83A",
+      "badge": "card-file-box",
+      "en": "Reference: Flowable store, bible, lessons",
+      "ar": "المراجع"
+    },
+    "userdata": {
+      "icon": "folder-userdata.ico",
+      "svg": "folder-userdata.svg",
+      "tint": "#2BA89C",
+      "badge": "padlocked-drum",
+      "en": "Your data folder (NJ-QA-data): the shortcut's icon",
+      "ar": "بياناتي"
+    },
+    "defaults": {
+      "icon": "folder-defaults.ico",
+      "svg": "folder-defaults.svg",
+      "tint": "#7C8FA6",
+      "badge": "mixing-console",
+      "en": "Defaults: shipped settings and credential defaults",
+      "ar": "الإعدادات الافتراضية"
+    },
+    "brand": {
+      "icon": "folder-brand.ico",
+      "svg": "folder-brand.svg",
+      "tint": "#C4679F",
+      "badge": "paint-palette",
+      "en": "Brand: logo, palette, icons",
+      "ar": "الهوية"
+    },
+    "docs": {
+      "icon": "folder-docs.ico",
+      "svg": "folder-docs.svg",
+      "tint": "#6F7FD6",
+      "badge": "clipboard",
+      "en": "Docs: brief, architecture, guides",
+      "ar": "الوثائق"
+    },
+    "tools": {
+      "icon": "folder-tools.ico",
+      "svg": "folder-tools.svg",
+      "tint": "#B59A3E",
+      "badge": "toolbox",
+      "en": "Tools: setup and build scripts",
+      "ar": "الأدوات"
+    },
+    "dist": {
+      "icon": "folder-dist.ico",
+      "svg": "folder-dist.svg",
+      "tint": "#8C939B",
+      "badge": "shipping-crate",
+      "en": "Dist: packed builds",
+      "ar": "الحزم الجاهزة"
+    },
+    "launcher": {
+      "icon": "folder-launcher.ico",
+      "svg": "folder-launcher.svg",
+      "tint": "#E0705A",
+      "badge": "rocket-pad",
+      "en": "Launcher: NJ-QA.exe source",
+      "ar": "المشغّل"
+    },
+    ".dev": {
+      "icon": "folder-dev.ico",
+      "svg": "folder-dev.svg",
+      "tint": "#857F73",
+      "badge": "workbench",
+      "en": "Developer scratch",
+      "ar": "مساحة المطوّر"
+    },
+    "tests": {
+      "icon": "folder-tests.ico",
+      "svg": "folder-tests.svg",
+      "tint": "#47A86E",
+      "badge": "lab-flask",
+      "en": "Tests: suites, fixtures, test data",
+      "ar": "الاختبارات"
+    }
+  },
+  "root": "nj-qa",
+  "sub": {
+    "test": "tests",
+    "tests": "tests",
+    "fixtures": "tests",
+    "test-data": "tests",
+    "testdata": "tests",
+    "e2e": "tests",
+    "docs": "docs",
+    "doc": "docs",
+    "references": "docs",
+    "handoffs": "docs",
+    "scripts": "tools",
+    "tools": "tools"
+  },
+  "other": "nj-qa",
+  "note": "Keys are top-level folder names of the NJ-QA folder; 'nj-qa' is the tool folder itself; 'userdata' is not a folder here: it is the icon of the «بياناتي - NJ-QA-data» shortcut. 'dist' has no folder yet; its icon is ready for when it exists. Every shipped sub-folder wears its top-level folder's icon, or the icon its name maps to in 'sub' (e.g. hub/test -> tests)."
+}

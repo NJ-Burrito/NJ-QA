@@ -1,0 +1,88 @@
+/* Review tab layout (ui-spec 6.2): service list at the inline start (320 px), the service page beside it. */
+.rv { display: grid; grid-template-columns: clamp(300px, 24vw, 400px) minmax(0, 1fr); gap: var(--sp-5); align-items: start; }
+/* the side panel stays between the header and the footer; taller than that, it scrolls by itself (own scrollbar), apart from the page */
+.rv__aside { position: sticky; inset-block-start: calc(var(--hdr, 64px) + var(--sp-5) - var(--sp-2)); max-block-size: calc(100vh - var(--hdr, 64px) - var(--ftr, 48px) - 2 * var(--sp-5) + 2 * var(--sp-2)); overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain;
+  padding: var(--sp-2); margin: calc(-1 * var(--sp-2)); }   /* the 8 px pad gives the selected row's halo room inside the scroll box; the margin gives it back, so nothing moves */
+@media (max-width: 1100px) { .rv { grid-template-columns: minmax(0, 1fr); } .rv__aside { position: static; max-block-size: none; overflow: visible; padding: 0; margin: 0; } }
+.rv-list { display: grid; gap: var(--sp-5); }
+.rv-list__h { margin: 0 0 var(--sp-2); font: 500 var(--fs-label)/1.3 var(--font-ui); color: var(--muted); }
+.rv-list ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-2); }
+.rv-list__i { display: grid; gap: var(--sp-2); padding: var(--sp-3) var(--sp-4); border-radius: var(--r-lg); border: var(--outline-subtle, 1px solid var(--border)); background: var(--raised-lift, var(--raised)); box-shadow: var(--shadow-1, none);
+  color: var(--text); text-decoration: none; justify-items: start; transition: background-color var(--dur-fast) var(--ease-fade); }
+.rv-list__i:hover { background: var(--accent-soft); }
+.rv-list__i.is-on { border-color: var(--accent); box-shadow: inset 4px 0 0 var(--accent), var(--halo-tight); }
+[dir="rtl"] .rv-list__i.is-on { box-shadow: inset -4px 0 0 var(--accent), var(--halo-tight); }
+.rv-list__name { font: 400 var(--fs-body)/1.45 var(--font-read); }
+.rv-list__meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--sp-2); font: 500 var(--fs-label)/1.2 var(--font-ui); }
+.rv-list__i .pill { block-size: 28px; }
+
+.rv__page { display: grid; gap: var(--sp-7); min-inline-size: 0; }
+.rv-head { display: grid; gap: var(--sp-4); }
+.rv-head__top { display: flex; gap: var(--sp-4); align-items: flex-start; justify-content: space-between; }
+.rv-head__name { margin: 0; font: 400 var(--fs-display)/var(--lh-display) var(--font-display); letter-spacing: var(--tr-display); }
+.rv-head__codes { margin: var(--sp-2) 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--sp-3); font-family: var(--font-ui); }
+.rv-sec { display: grid; gap: var(--sp-4); }
+.rv-sec__h { margin: 0; font: 400 var(--fs-title)/var(--lh-title) var(--font-display); letter-spacing: var(--tr-title); }
+.rv-sec__sub { margin: 0; font-family: var(--font-ui); }
+.rv-sub__h { margin: var(--sp-6) 0 var(--sp-3); font: 700 var(--fs-head)/var(--lh-head) var(--font-ui); letter-spacing: var(--tr-head); }
+.rv-sec[data-group="decide"] > div > .rv-sub__h:first-child { margin-block-start: 0; }
+.rv-blocked { border: 2px solid var(--st-not-fixed); background: var(--st-not-fixed-soft); display: grid; gap: var(--sp-3); box-shadow: var(--shadow-1, none), var(--halo-bad, none); }
+.rv-blocked__list { padding-inline-start: var(--sp-5); display: grid; gap: var(--sp-2); }
+.mtable__foot { margin: 0; padding: var(--sp-3) var(--sp-4); font-family: var(--font-ui); }
+
+/* service metrics (2026-11-12): one row of equal tiles, number first, word under it; wraps on narrow screens */
+.rv-metrics__list { list-style: none; margin: var(--sp-3) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: var(--sp-4); }
+.rv-metric { display: grid; grid-template-columns: auto 1fr; align-items: baseline; column-gap: var(--sp-2); padding: var(--sp-3); border: var(--outline-subtle, 1px solid var(--border)); border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--shadow-1, none); min-inline-size: 0; }
+.rv-metric__n { font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.rv-metric__w { grid-column: 1 / -1; color: var(--muted); overflow-wrap: anywhere; }
+
+/* ================= OCD pass (crew C, 2026-11-15) ================= */
+
+.rv-list__meta, .rv-head__codes { font-variant-numeric: tabular-nums lining-nums; }
+.rv-list__i:focus-visible { outline: 2px solid transparent; outline-offset: 0; box-shadow: var(--shadow-1, none), var(--ring-focus, 0 0 0 2px var(--raised), 0 0 0 4px var(--focus)); }
+.rv-list__i.is-on:focus-visible { box-shadow: inset 4px 0 0 var(--accent), var(--halo-tight), var(--ring-focus, 0 0 0 2px var(--raised), 0 0 0 4px var(--focus)); }
+[dir="rtl"] .rv-list__i.is-on:focus-visible { box-shadow: inset -4px 0 0 var(--accent), var(--halo-tight), var(--ring-focus, 0 0 0 2px var(--raised), 0 0 0 4px var(--focus)); }
+
+/* parts that have landed: the automation script, partial notes and scavenging (hub/js/tabs/review.js) */
+.rv-auto__list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-2); }
+.rv-auto__folds { display: grid; gap: var(--sp-2); margin-block-start: var(--sp-3); }
+.rv-partial { margin: 0; }
+/* automation runs (P10): per route, newest first */
+.rv-runs__route { display: grid; gap: var(--sp-3); }
+.rv-runs__route + .rv-runs__route { margin-block-start: var(--sp-4); }
+.rv-runs__list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-3); }
+.rv-run { display: grid; gap: var(--sp-2); padding: var(--sp-3); border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface-lift); border-inline-start: 4px solid var(--border-strong); }
+.rv-run[data-st="passed"] { border-inline-start-color: var(--st-fixed); }
+.rv-run[data-st="blocked"] { border-inline-start-color: var(--st-blocked); }
+.rv-run[data-st="stopped"] { border-inline-start-color: var(--st-waiting); }
+.rv-run p { margin: 0; }
+.rv-run__top, .rv-run__links { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+.rv-run__fail { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: flex-start; }
+.rv-run__failtxt { flex: 1 1 18rem; min-inline-size: 0; display: grid; gap: var(--sp-1); overflow-wrap: anywhere; }
+.rv-run__thumb { display: block; inline-size: 12rem; max-inline-size: 100%; border: 1px solid var(--border-strong); border-radius: var(--r-sm); overflow: hidden; background: var(--surface); }
+.rv-run__thumb img { display: block; inline-size: 100%; block-size: auto; }
+
+/* UX layout pass 2026-11-18 (layout only). The head: the service name keeps the row, the three actions stay together on one line beside it and
+   drop under it as a row when the column is narrow (they used to be squeezed into a ragged stack). */
+.rv-head__top { flex-wrap: wrap; }
+.rv-head__top > :first-child { flex: 1 1 22rem; min-inline-size: 0; }
+.rv-head__top > .rv-head__export { flex: none; flex-wrap: nowrap; margin-inline-start: auto; }
+@media (max-width: 720px) { .rv-head__top > .rv-head__export { flex-wrap: wrap; } }
+
+/* ================= still processing (Nader 2026-11-24): status first, then the notes as they land ================= */
+.rv-prog { display: grid; gap: var(--sp-3); border: 2px solid var(--accent); background: var(--accent-soft); box-shadow: var(--shadow-1, none); }
+.rv-prog--blocked { border-color: var(--st-not-fixed); background: var(--st-not-fixed-soft); }
+.rv-prog__h { margin: 0; font: 400 var(--fs-title)/var(--lh-title) var(--font-display); letter-spacing: var(--tr-title); }
+.rv-prog__sub, .rv-prog__why { margin: 0; font-family: var(--font-ui); }
+.rv-prog__list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-2); font-family: var(--font-ui); }
+.rv-prog__probs { display: grid; gap: var(--sp-2); }
+.rv-draft__route { display: grid; gap: var(--sp-3); }
+.rv-draft__st { font-family: var(--font-ui); }
+.rv-draft[data-draft="pending"] { opacity: .78; }
+.dbar--off { opacity: .55; }
+.dbar--off .dbar__b { cursor: not-allowed; }
+.tsvc__draft { font-family: var(--font-ui); }
+.rv-retest { display: grid; gap: var(--sp-2); padding: var(--sp-3) var(--sp-4); border: 1px dashed var(--accent); border-radius: var(--r-md); background: var(--accent-soft); }
+.rv-retest__old { margin: 0; font-family: var(--font-ui); }
+.rv-retest .dbar { padding-block-start: var(--sp-2); }
+.ncard[data-retest] { border-color: var(--accent); }

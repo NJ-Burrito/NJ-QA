@@ -1,0 +1,69 @@
+/* Hub motion layer: brings every hub surface onto the one scale in brand/motion.css (durations, distances, press scales), so
+   nothing keeps a private timing. Loaded last, after interactions.css. Rules here (brand/motion.md):
+   transform and opacity only; hover changes colour, a press may squash (bigger thing, smaller squash); the way out is about half
+   the way in; every transition retargets from the live value; RTL and LTR use the same rules (only vertical and scale motion here,
+   the horizontal ones live in motion.css behind --dir). Reduced motion: the tokens collapse (press scale 1, distances 0) and the
+   few transforms that remain are switched off at the bottom. */
+
+/* ===== 1. Every interactive thing fades its colours; no element snaps. Zero specificity (:where), so a component's own
+   transition list always wins. Dense lists (workbench trees, menus, pickers) get colour only: they are used constantly. ===== */
+:where(button, a[href], summary, [role="tab"], [role="menuitem"], [role="option"], [role="switch"], label.btn, .link,
+  .wb-tree__row, .wb-sessions__item, .wb-menu__i, .wb-prob__i, .picker__row, .picker__crumb, .brow, .wb-panel__tab, .wb-ed__tabwrap,
+  .wb-act__b, .wb-sbar__b, .wb-files__tool, .wb-search__m, .wb-search__fh, .md-copy, .thumb__btn, .tgrip, .tnode__tog, .work__open) {
+  transition: color var(--dur-hover) var(--ease-fade), background-color var(--dur-hover) var(--ease-fade), border-color var(--dur-hover) var(--ease-fade), opacity var(--dur-hover) var(--ease-fade);
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* ===== 2. Press: answers on pointer-down, releases on the gentle spring. Chips and tabs squash most (.96, .97), wide rows
+     and cards least (.99). The lists below repeat each component's own colour transitions because a transition list cannot be
+     extended; the transform entry is the only new one. ===== */
+  :is(.nchip, .fchip, .tabs .tab, .set-tab, .wb-panel__tab) {
+    transition: color var(--dur-hover) var(--ease-fade), background-color var(--dur-hover) var(--ease-fade), border-color var(--dur-hover) var(--ease-fade),
+      box-shadow var(--dur-hover) var(--ease-fade), transform var(--dur-base) var(--ease-gentle); }
+  :is(.rv-list__i, .tsvc__link, .gchip__btn, .fold__sum, .frow__sum) {
+    transition: color var(--dur-hover) var(--ease-fade), background-color var(--dur-hover) var(--ease-fade), border-color var(--dur-hover) var(--ease-fade),
+      box-shadow var(--dur-hover) var(--ease-fade), transform var(--dur-base) var(--ease-gentle); }
+  :is(.nchip, .fchip, .tabs .tab, .set-tab, .wb-panel__tab):active:not(:disabled):not([aria-disabled="true"]) {
+    transform: scale(var(--press-chip)); transition: transform var(--dur-press) var(--ease-critical), color var(--dur-hover) var(--ease-fade), background-color var(--dur-hover) var(--ease-fade); }
+  :is(.rv-list__i, .tsvc__link, .gchip__btn, .fold__sum, .frow__sum):active:not(:disabled):not([aria-disabled="true"]) {
+    transform: scale(var(--press-row)); transition: transform var(--dur-press) var(--ease-critical), color var(--dur-hover) var(--ease-fade), background-color var(--dur-hover) var(--ease-fade); }
+  /* the profile link in the header keeps its own look; only its timing joins the scale (it had .16s ease) */
+  .me { transition: background-color var(--dur-hover) var(--ease-fade), border-color var(--dur-hover) var(--ease-fade); }
+
+  /* ===== 3. Dialogs (evidence viewer, folder picker, tree, key help): arrive in 240 ms (fade, 98 % to 100 %, the backdrop fades
+     with it), leave in 120 ms. The old one-way keyframe is switched off; allow-discrete keeps the dialog on screen while it leaves. ===== */
+  dialog {
+    opacity: 0; transform: scale(.98);
+    transition: opacity var(--dur-exit) var(--ease-in), transform var(--dur-exit) var(--ease-in),
+      overlay var(--dur-exit) allow-discrete, display var(--dur-exit) allow-discrete; }
+  dialog[open] {
+    opacity: 1; transform: none; animation: none;
+    transition: opacity var(--dur-fast) var(--ease-critical), transform var(--dur-slow) var(--ease-critical),
+      overlay var(--dur-exit) allow-discrete, display var(--dur-exit) allow-discrete; }
+  @starting-style { dialog[open] { opacity: 0; transform: scale(.98); } }
+  dialog:not([open]), dialog:not([open])::backdrop { pointer-events: none; }   /* while it fades out it must not catch a click meant for the page */
+  dialog::backdrop { opacity: 0; transition: opacity var(--dur-exit) var(--ease-fade), overlay var(--dur-exit) allow-discrete, display var(--dur-exit) allow-discrete; }
+  dialog[open]::backdrop { opacity: 1; transition: opacity var(--dur-slow) var(--ease-fade), overlay var(--dur-exit) allow-discrete, display var(--dur-exit) allow-discrete; }
+  @starting-style { dialog[open]::backdrop { opacity: 0; } }
+
+  /* ===== 4. Drawer (notification centre): in on the slow step, out on the exit step with the leave curve ===== */
+  .ncenter:not(.is-open) { transition: transform var(--dur-exit) var(--ease-in), opacity var(--dur-exit) var(--ease-fade); }
+
+  /* ===== 5. Toasts and pop-ins: one rise (8 px), no bounce on a message; the crew pop used a springy .24 s ===== */
+  .crew-pop { animation-duration: var(--dur-slow); animation-timing-function: var(--ease-critical); }
+
+  /* ===== 6. Reveals of in-flow content (fold body, decision box): 4 px and opacity, the small-reveal step ===== */
+  .fold[open] > .fold__body, .dbar__box { animation-duration: var(--dur-fast); animation-timing-function: var(--ease-critical); }
+}
+
+/* ===== Reduced motion: colour and opacity only. The chevrons and the dialog stop moving; pressing a chip, tab or row is a
+   colour change (the press tokens are 1 here). ===== */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .fold__chev, .frow__chev, .tnode__chev, .group .chev svg { transition: none; }
+  dialog:not([open]) { opacity: 0; }
+  dialog { transform: none; transition: opacity var(--dur-fast) var(--ease-fade), overlay var(--dur-fast) allow-discrete, display var(--dur-fast) allow-discrete; }
+  dialog[open] { transform: none; opacity: 1; animation: none; }
+  @starting-style { dialog[open] { opacity: 0; transform: none; } }
+}

@@ -1,0 +1,2096 @@
+{
+ "order": [
+  "director",
+  "leader",
+  "tester",
+  "scavenger",
+  "harvester",
+  "automator",
+  "monitor",
+  "judge",
+  "scribe",
+  "data",
+  "regression",
+  "security",
+  "maintainer",
+  "silver"
+ ],
+ "events": [
+  "click",
+  "working",
+  "done",
+  "wall",
+  "error",
+  "failed",
+  "refused",
+  "needs",
+  "annoyed"
+ ],
+ "meta": {
+  "director": {
+   "ar": "فريد",
+   "en": "Farid",
+   "role_ar": "المدير",
+   "role_en": "Director",
+   "light": "#B52F3F"
+  },
+  "leader": {
+   "ar": "بونانزا",
+   "en": "Bonanza",
+   "role_ar": "قائدة الخدمة",
+   "role_en": "Leader",
+   "light": "#2E5E1F"
+  },
+  "tester": {
+   "ar": "طارق",
+   "en": "Tariq",
+   "role_ar": "المُختبِر",
+   "role_en": "Tester",
+   "light": "#A04F00"
+  },
+  "scavenger": {
+   "ar": "سناء",
+   "en": "Sana",
+   "role_ar": "المنقّبة",
+   "role_en": "Scavenger",
+   "light": "#1F63C2"
+  },
+  "harvester": {
+   "ar": "حمزة",
+   "en": "Hamza",
+   "role_ar": "الحاصد",
+   "role_en": "Harvester",
+   "light": "#7A3FA8"
+  },
+  "automator": {
+   "ar": "صانع",
+   "en": "Sani",
+   "role_ar": "صانع الأتمتة",
+   "role_en": "Automator",
+   "light": "#8A3A12"
+  },
+  "monitor": {
+   "ar": "نادر",
+   "en": "Nader",
+   "role_ar": "مراقب الدفعة",
+   "role_en": "Batch Monitor",
+   "light": "#00655C"
+  },
+  "judge": {
+   "ar": "عادل",
+   "en": "Adil",
+   "role_ar": "قاضي الأدلة",
+   "role_en": "Evidence Judge",
+   "light": "#7A6D1A"
+  },
+  "scribe": {
+   "ar": "كاتب",
+   "en": "Katib",
+   "role_ar": "الكاتب",
+   "role_en": "Scribe",
+   "light": "#1A009E"
+  },
+  "data": {
+   "ar": "أمين",
+   "en": "Amin",
+   "role_ar": "أمين البيانات",
+   "role_en": "Test-data Keeper",
+   "light": "#940045"
+  },
+  "regression": {
+   "ar": "حافظ",
+   "en": "Hafiz",
+   "role_ar": "حافظ الإعادة",
+   "role_en": "Regression Keeper",
+   "light": "#530F57"
+  },
+  "security": {
+   "ar": "عون",
+   "en": "Awn",
+   "role_ar": "حارس الأمان",
+   "role_en": "Security Sentinel",
+   "light": "#430674"
+  },
+  "maintainer": {
+   "ar": "وافي",
+   "en": "Wafi",
+   "role_ar": "متابع البلاغات",
+   "role_en": "Ticket Maintainer",
+   "light": "#570F16"
+  },
+  "silver": {
+   "ar": "فادي",
+   "en": "Faddi",
+   "role_ar": "وكيل آخر",
+   "role_en": "Other agent",
+   "light": "#5E646C"
+  }
+ },
+ "text": {
+  "director": {
+   "idEn": "Calm authority: few sounds, and each one final.",
+   "idAr": "سلطة هادئة: أصوات قليلة وكل صوت حاسم.",
+   "palEn": "cork pop (standing in for a pin push), felt-tip marker squeak, desk and door knocks on wood",
+   "palAr": "فقاعة فلّين (بديل غرزة الدبّوس)، صرير قلم تحديد، طرقات على خشب المكتب والباب",
+   "voEn": "low «hm.»",
+   "voAr": "همهمة منخفضة «همم.»",
+   "moEn": "low cello note",
+   "moAr": "نغمة تشيلو منخفضة",
+   "evt": [
+    "cork pop + soft wood tap",
+    "marker strokes and pin pops, unhurried",
+    "two deep knocks + low cello + «hm.»",
+    "heavy slam, a dazed double «hm… hm.», one slow drop",
+    "stuttering wood taps + marker slip",
+    "wood falls, cello steps down, a low sigh",
+    "pin pulled out (reversed pop) + one firm knock + «hm.»",
+    "three knocks on a door + rising cello",
+    "long-short-short-long knuckle raps + marker scribbles"
+   ]
+  },
+  "leader": {
+   "idEn": "Brisk organiser of routes: paper, clicks, a whistle.",
+   "idAr": "منظِّمة المسارات السريعة: ورق ونقرات وصفّارة.",
+   "palEn": "map-sized paper unfolding and folding, compass-like metal clicks, a referee whistle",
+   "palAr": "ورق بحجم الخريطة يُفرَد ويُطوى، نقرات معدنية كالبوصلة، صفّارة حَكَم",
+   "voEn": "bright «okay!»",
+   "voAr": "كلمة مشرقة «أوكي!»",
+   "moEn": "bright two-note horn",
+   "moAr": "نفخة بوق ساطعة من نغمتين",
+   "evt": [
+    "compass click + paper flick",
+    "map unfolds, compass clicks, a fold",
+    "whistle + paper flick + two-note horn + «okay!»",
+    "crumpled map, drooping whistle, a cut-off «o-k—», two drops",
+    "foul-whistle blast + paper slide + click stutter",
+    "map slumps, horn steps down",
+    "paper snap + click + «uh-uh»",
+    "two whistle blasts + horn call",
+    "two triplets of compass clicks + a paper flick"
+   ]
+  },
+  "tester": {
+   "idEn": "Meticulous prover: tiny precise ticks and glass.",
+   "idAr": "مُثبِت دقيق: نقرات صغيرة محسوبة وزجاج.",
+   "palEn": "pen clicks on a checklist, a magnifier-style glass clink, beaker-like glass taps",
+   "palAr": "نقرات قلم على قائمة فحص، رنّة زجاج كالعدسة، طقطقة زجاج كالكأس المخبري",
+   "voEn": "curious «hmm?»",
+   "voAr": "همهمة فضولية «همم؟»",
+   "moEn": "pizzicato strings",
+   "moAr": "أوتار منقورة (بيتزيكاتو)",
+   "evt": [
+    "pen click + glass ring",
+    "checklist ticks with glass tinks",
+    "glass clink + two ticks + rising pizzicato + «hm!»",
+    "heavy glass thud, glass ring, astonished «hm?!», a rising drop",
+    "glass breaking + shards + «eh?!»",
+    "beaker rolls and falls, pizzicato steps down",
+    "pen click + glass tick",
+    "pen ticks + glass ping + pizzicato question + «hmm-a?»",
+    "pen clicks that accelerate while the pitch climbs"
+   ]
+  },
+  "scavenger": {
+   "idEn": "Sneaky explorer: a flashlight, cloth and tiptoes.",
+   "idAr": "مستكشفة متسلّلة: مصباح وقماش وخطوات على أطراف الأصابع.",
+   "palEn": "flashlight-style switch taps, cloth rustle, soft carpet footsteps",
+   "palAr": "نقرات مفتاح كالمصباح، حفيف قماش، خطوات ناعمة على سجّاد",
+   "voEn": "light playful «aha!»",
+   "voAr": "كلمة خفيفة مرحة «آها!»",
+   "moEn": "kalimba",
+   "moAr": "كالمبا",
+   "evt": [
+    "flashlight click + cloth",
+    "tiptoe steps with cloth rustle",
+    "click, cloth flick, rising kalimba, «aha!»",
+    "cloth smack, a stumble, a squeaky «oo-oo», three tiny drops",
+    "flashlight flicker stutter + «oh!»",
+    "cloth drops, steps drag, kalimba steps down, a sad «oo-oh»",
+    "cloth swish + switch off + «nuh»",
+    "quick steps + kalimba question + whispered «psst»",
+    "restless irregular cloth rubs and switch flicks + a whispered sigh"
+   ]
+  },
+  "harvester": {
+   "idEn": "Hearty gatherer: cards, chips, seeds and a creaky basket.",
+   "idAr": "جامع كريم: أوراق لعب ورقائق وبذور وسلّة تئنّ.",
+   "palEn": "card shuffle, deal and fan, casino chips, wooden creaks, seeds rattling in a container",
+   "palAr": "خلط الورق وتوزيعه وبَسطه، رقائق، صرير خشب، بذور تتقلقل في وعاء",
+   "voEn": "warm cheerful «ha-ho!»",
+   "voAr": "ضحكة دافئة «ها-هو!»",
+   "moEn": "marimba",
+   "moAr": "ماريمبا",
+   "evt": [
+    "chip + card tick",
+    "riffle shuffle, then three deals and a chip",
+    "card fan + chips stack + marimba + «ha-ho!»",
+    "wooden creak, chips collide, a deflating «ho-ho…», two drops",
+    "seeds spill + chips + «whoa»",
+    "creak slumps, cards shoved, a chip lands, marimba steps down, «aww»",
+    "cards shoved away + chip + «no-pe»",
+    "shaking seeds + marimba question + «oi?»",
+    "a burst of five card flicks, a seed rattle, two more flicks"
+   ]
+  },
+  "automator": {
+   "idEn": "Tinkerer: ratchets, gears, hiss and a servo.",
+   "idAr": "مُصلِح: مجسّات مسنّنة وتروس وهسهسة ومحرّك صغير.",
+   "palEn": "ratchet-tool clicks, wrench and gearbox noise, mechanical clunks, an air hiss, a servo buzz",
+   "palAr": "نقرات أداة مسنّنة، صوت مفتاح ربط وعلبة تروس، قرقعة آلية، هسهسة هواء، طنين محرّك",
+   "voEn": "effort grunt only",
+   "voAr": "تأوّه جهد فقط",
+   "moEn": "music box",
+   "moAr": "علبة موسيقى",
+   "evt": [
+    "ratchet clicks + clunk",
+    "even ratchet clicks over a servo whirr",
+    "air hiss + clank + music box + a grunt «hnh!»",
+    "clank, rattle, hiss leak, servo winding down, a strained grunt, one drop",
+    "gearbox grind + squeaky clicks + «hnk»",
+    "servo winds down, hiss deflates, clunk, music box steps down",
+    "clunk + squeak + «nh»",
+    "servo beep + wrench tap + music-box ping",
+    "eight perfectly even ratchet clicks + hiss puffs + two grunts"
+   ]
+  },
+  "monitor": {
+   "idEn": "Quiet all-day watcher: a hum and a few key taps.",
+   "idAr": "مراقب هادئ طوال اليوم: طنين ونقرات مفاتيح قليلة.",
+   "palEn": "an electric hum (standing in for a CRT), single key taps, soft monitor-button switch clicks",
+   "palAr": "طنين كهربائي (بديل شاشة قديمة)، نقرات مفاتيح مفردة، نقرات ناعمة لأزرار الشاشة",
+   "voEn": "sleepy «mm»",
+   "voAr": "همهمة نعسانة «مم»",
+   "moEn": "soft electric piano",
+   "moAr": "بيانو كهربائي ناعم",
+   "evt": [
+    "monitor button + key tap over a hum",
+    "sparse key taps over a hum",
+    "hum swell, enter key, switch, e-piano pair, «mm-hm»",
+    "button stuck, hum spike, a long sleepy «mmm…», one drop",
+    "hum crackle + key stutter + switch",
+    "hum powers down, switch off, e-piano steps down",
+    "switch + two heavy key taps + «mm-mm»",
+    "three key taps + e-piano question + «mm?»",
+    "a fast irregular typing burst and a hard Enter over the hum + «mmh»"
+   ]
+  },
+  "judge": {
+   "idEn": "Solemn and fair: wood, scale pans, a heavy bell.",
+   "idAr": "وقور عادل: خشب وكفّتا ميزان وجرس ثقيل.",
+   "palEn": "gavel strikes on wood, metal plates as scale pans, a soft stamp thud, a heavy bell",
+   "palAr": "ضربات مطرقة على الخشب، صحون معدنية ككفّتي الميزان، دمغة ناعمة، جرس ثقيل",
+   "voEn": "deep «hmm.»",
+   "voAr": "همهمة عميقة «همم.»",
+   "moEn": "organ and the heavy bell",
+   "moAr": "أرغن مع الجرس الثقيل",
+   "evt": [
+    "plank tap + plate ring",
+    "scale pans clinking as it weighs",
+    "gavel + bell + stamp thud + organ + «hm-hmm.»",
+    "plate clang + muffled bell + a soft thud, one slow drop",
+    "plate clatter + gavel",
+    "plates bounce and settle, bell and organ step down",
+    "two stamp thuds + gavel",
+    "three plate pings + a heavy bell",
+    "plate pings in a 3+2 pattern + stamp thud + small bell + «hm. hm.»"
+   ]
+  },
+  "scribe": {
+   "idEn": "Gentle writer: pencil on paper, pages, an ink tin.",
+   "idAr": "كاتب لطيف: قلم على ورق وصفحات وعلبة حبر.",
+   "palEn": "pen and pencil on paper, page turns, a tin tap for the ink pot, crumpled paper",
+   "palAr": "قلم وقلم رصاص على ورق، تقليب صفحات، نقرة علبة معدنية للحبّارة، ورق مكرمش",
+   "voEn": "soft murmur",
+   "voAr": "دندنة ناعمة",
+   "moEn": "harp",
+   "moAr": "قيثارة (هارب)",
+   "evt": [
+    "pencil tick + ink-tin tap + page",
+    "irregular pen strokes + a murmur",
+    "last stroke + page turn + harp pair + murmur",
+    "paper crushed + book thud + whispered «oh…», two rising drops",
+    "ink tin knocked + pencil snap",
+    "pages slump + harp steps down + a whispered sigh",
+    "page pushed away + crumple",
+    "page flutter + harp question",
+    "one long scribble, then three sharp jabs + a murmured grumble"
+   ]
+  },
+  "data": {
+   "idEn": "Orderly keeper: keys, locks and a filing drawer.",
+   "idAr": "أمين منظَّم: مفاتيح وأقفال ودرج ملفات.",
+   "palEn": "key-ring jingle, lock clicks, a drawer sliding and shutting, a lock pick",
+   "palAr": "جلجلة حلقة مفاتيح، نقرات أقفال، درج ينزلق ويُغلق، أداة فتح قفل",
+   "voEn": "precise short syllables «ti-ta»",
+   "voAr": "مقاطع قصيرة دقيقة «تي-تا»",
+   "moEn": "celesta",
+   "moAr": "سيليستا",
+   "evt": [
+    "lock tick + key jingle",
+    "drawer slides, key ring, lock ticks, drawer shuts",
+    "safe lock + drawer shut + celesta + «ti-ta!»",
+    "drawer slam, keys jangle, slurred «ti… ta…», one tiny plink",
+    "lock-pick rattle + keys drop",
+    "keys fall, drawer slides open, celesta steps down",
+    "bolt + lock + «nn-nn»",
+    "key ring shake + celesta triplet + «ta-ta?»",
+    "steady 1-2-3 key shakes with drawer thumps + «ti-ti-ti»"
+   ]
+  },
+  "regression": {
+   "idEn": "The «again?» re-runner: tape, rewinds and clunks.",
+   "idAr": "صاحب «مرة ثانية؟»: شريط وإعادة لفّ وقرقعة.",
+   "palEn": "reel-to-reel and tape rewinds, a cassette player, tape-deck clunks",
+   "palAr": "إعادة لفّ شريط بكرتين وشريط عادي، مشغّل كاسيت، قرقعة جهاز تسجيل",
+   "voEn": "«again?»",
+   "voAr": "«مرة ثانية؟»",
+   "moEn": "reversed piano",
+   "moAr": "بيانو معكوس",
+   "evt": [
+    "tape-deck button clunk",
+    "fast rewind whirr + clunks",
+    "eject clunk + play click + reversed piano + «ah-ah»",
+    "rewind slams into a stop, clunk, «a-gain…», a two-tone drip",
+    "tape screech + eject",
+    "reel winds down, clunk, reversed piano steps down",
+    "eject clunk + reversed rewind + «again?»",
+    "rewind + cassette click + rising reversed piano + «again?»",
+    "the same rewind fragment stuttering four times + clunk + clipped «a-a»"
+   ]
+  },
+  "security": {
+   "idEn": "Steady guard: shield, bolt and chain.",
+   "idAr": "حارس ثابت: درع ومزلاج وسلسلة.",
+   "palEn": "soft shield blocks, a metal latch, a chain, metal knocks",
+   "palAr": "ضربات درع مكتومة، مزلاج معدني، سلسلة، طرقات معدن",
+   "voEn": "firm «hm!»",
+   "voAr": "همهمة حازمة «هم!»",
+   "moEn": "low tom and snare",
+   "moAr": "طبل منخفض وسنير",
+   "evt": [
+    "latch + metal tick",
+    "chain and metal ticks over a steady tom beat",
+    "shield block + click + tom + «hm!»",
+    "shield clang, chain jerk, tom, a stunned short «hm…», one drop",
+    "heavy metal clang + pot clatter",
+    "chain falls, metal drops, toms step down",
+    "hard shield block + latch + tom + «hm!»",
+    "chain + double click + double snare",
+    "three slow heavy metal taps + a long chain rattle + a growl"
+   ]
+  },
+  "maintainer": {
+   "idEn": "Loyal and steady: staples, tickets and a desk bell.",
+   "idAr": "وفيّ ثابت: دبّاسة وتذاكر وجرس مكتب.",
+   "palEn": "a stapler, a ticket tearing, a paper stack, desk and service bells",
+   "palAr": "دبّاسة، تمزيق تذكرة، رزمة ورق، جرس مكتب وجرس خدمة",
+   "voEn": "friendly «hm-hm!»",
+   "voAr": "همهمة ودودة «هم-هم!»",
+   "moEn": "woodblock",
+   "moAr": "وودبلوك",
+   "evt": [
+    "staple + bell ding",
+    "ticket tear + staples + stack tap",
+    "staple + desk bell + woodblock + «hm-hm!»",
+    "stapler jam, stack falls, «oh dear», two drops",
+    "ticket torn wrong + dull bell + thud",
+    "stack slumps, thuds, woodblock steps down",
+    "tear + thuds",
+    "two bell dings + woodblock + «hey!»",
+    "two stapler double-taps + bell taps + a paper flick + «tsk tsk»"
+   ]
+  },
+  "silver": {
+   "idEn": "Neutral any-agent: a clip click and a leather strap.",
+   "idAr": "وكيل عام محايد: نقرة مشبك وحزام جلدي.",
+   "palEn": "badge-clip style clicks, leather strap handling",
+   "palAr": "نقرات كمشبك بطاقة، ملامسة حزام جلدي",
+   "voEn": "none",
+   "voAr": "بلا صوت",
+   "moEn": "neutral soft bell",
+   "moAr": "جرس ناعم محايد",
+   "evt": [
+    "badge-clip click + release + strap",
+    "lanyard slide with clicks",
+    "two clicks + soft bell, a fifth up",
+    "leather thud + click + flat bell + a drip",
+    "click stutter + strap + dissonant bell pair",
+    "strap slumps + bell steps down",
+    "click + strap + dull bell",
+    "two clicks + two bell pings",
+    "eight clicks, quickening and rising in pitch"
+   ]
+  }
+ },
+ "evEn": {
+  "click": "click",
+  "working": "working",
+  "done": "done",
+  "wall": "wall / blocker",
+  "error": "error",
+  "failed": "failed",
+  "refused": "refused",
+  "needs": "needs / OTP",
+  "annoyed": "annoyed (7th press)"
+ },
+ "evAr": {
+  "click": "نقرة",
+  "working": "يعمل",
+  "done": "تمّ",
+  "wall": "الجدار",
+  "error": "خطأ",
+  "failed": "فشل",
+  "refused": "رفض",
+  "needs": "يحتاج",
+  "annoyed": "غاضب ٧"
+ },
+ "credits": [
+  {
+   "ch": "director",
+   "chAr": "فريد",
+   "source": "Kenney impact-sounds",
+   "title": "impactWood_heavy_000",
+   "file": "impactWood_heavy_000.ogg",
+   "url": "https://kenney.nl/assets/impact-sounds",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "director",
+   "chAr": "فريد",
+   "source": "Kenney impact-sounds",
+   "title": "impactWood_heavy_001",
+   "file": "impactWood_heavy_001.ogg",
+   "url": "https://kenney.nl/assets/impact-sounds",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "director",
+   "chAr": "فريد",
+   "source": "Kenney impact-sounds",
+   "title": "impactWood_heavy_002",
+   "file": "impactWood_heavy_002.ogg",
+   "url": "https://kenney.nl/assets/impact-sounds",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "director",
+   "chAr": "فريد",
+   "source": "Kenney impact-sounds",
+   "title": "impactWood_heavy_003",
+   "file": "impactWood_heavy_003.ogg",
+   "url": "https://kenney.nl/assets/impact-sounds",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "director",
+   "chAr": "فريد",
+   "source": "Kenney impact-sounds",
+   "title": "impactWood_heavy_004",
+   "file": "impactWood_heavy_004.ogg",
+   "url": "https://kenney.nl/assets/impact-sounds",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "director",
+   "chAr": "فريد",
+   "source": "Kenney impact-sounds",
+   "title": "impactWood_light_000",
+   "file": "impactWood_light_000.ogg",
+   "url": "https://kenney.nl/assets/impact-sounds",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "director",
+   "chAr": "فريد",
+   "source": "Kenney impact-sounds",
+   "title": "impactWood_light_001",
+   "file": "impactWood_light_001.ogg",
+   "url": "https://kenney.nl/assets/impact-sounds",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "director",
+   "chAr": "فريد",
+   "source": "Kenney impact-sounds",
+   "title": "impactWood_light_002",
+   "file": "impactWood_light_002.ogg",
+   "url": "https://kenney.nl/assets/impact-sounds",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "director",
+   "chAr": "فريد",
+   "source": "Kenney impact-sounds",
+   "title": "impactWood_light_003",
+   "file": "impactWood_light_003.ogg",
+   "url": "https://kenney.nl/assets/impact-sounds",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "director",
+   "chAr": "فريد",
+   "source": "Kenney impact-sounds",
+   "title": "impactWood_light_004",
+   "file": "impactWood_light_004.ogg",
+   "url": "https://kenney.nl/assets/impact-sounds",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "director",
+   "chAr": "فريد",
+   "source": "Kenney impact-sounds",
+   "title": "impactWood_medium_000",
+   "file": "impactWood_medium_000.ogg",
+   "url": "https://kenney.nl/assets/impact-sounds",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "director",
+   "chAr": "فريد",
+   "source": "Kenney impact-sounds",
+   "title": "impactWood_medium_002",
+   "file": "impactWood_medium_002.ogg",
+   "url": "https://kenney.nl/assets/impact-sounds",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "director",
+   "chAr": "فريد",
+   "source": "Kenney impact-sounds",
+   "title": "impactWood_medium_003",
+   "file": "impactWood_medium_003.ogg",
+   "url": "https://kenney.nl/assets/impact-sounds",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "director",
+   "chAr": "فريد",
+   "source": "Kenney impact-sounds",
+   "title": "impactWood_medium_004",
+   "file": "impactWood_medium_004.ogg",
+   "url": "https://kenney.nl/assets/impact-sounds",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "director",
+   "chAr": "فريد",
+   "source": "Mixkit",
+   "title": "Knocking on a thick wooden door (#197)",
+   "file": "assets.mixkit.co/active_storage/sfx/197/197.wav",
+   "url": "https://mixkit.co/free-sound-effects/doors/",
+   "licence": "Mixkit Sound Effects Free License"
+  },
+  {
+   "ch": "director",
+   "chAr": "فريد",
+   "source": "Mixkit",
+   "title": "Pen marker line (#2998)",
+   "file": "assets.mixkit.co/active_storage/sfx/2998/2998.wav",
+   "url": "https://mixkit.co/free-sound-effects/office/",
+   "licence": "Mixkit Sound Effects Free License"
+  },
+  {
+   "ch": "director",
+   "chAr": "فريد",
+   "source": "OpenGameArt: fantasy-accessory-sfx-library",
+   "title": "bottle-glass-cork-01",
+   "file": "bottle-glass-cork-01.wav",
+   "url": "https://opengameart.org/content/fantasy-accessory-sfx-library",
+   "licence": "CC0 (as shown on the pack page)"
+  },
+  {
+   "ch": "leader",
+   "chAr": "بونانزا",
+   "source": "Mixkit",
+   "title": "Turning the newspaper big page (#1097)",
+   "file": "assets.mixkit.co/active_storage/sfx/1097/1097.wav",
+   "url": "https://mixkit.co/free-sound-effects/page/",
+   "licence": "Mixkit Sound Effects Free License"
+  },
+  {
+   "ch": "leader",
+   "chAr": "بونانزا",
+   "source": "Mixkit",
+   "title": "Big paper page turn (#1105)",
+   "file": "assets.mixkit.co/active_storage/sfx/1105/1105.wav",
+   "url": "https://mixkit.co/free-sound-effects/page/",
+   "licence": "Mixkit Sound Effects Free License"
+  },
+  {
+   "ch": "leader",
+   "chAr": "بونانزا",
+   "source": "Mixkit",
+   "title": "Metal click (#1122)",
+   "file": "assets.mixkit.co/active_storage/sfx/1122/1122.wav",
+   "url": "https://mixkit.co/free-sound-effects/click/",
+   "licence": "Mixkit Sound Effects Free License"
+  },
+  {
+   "ch": "leader",
+   "chAr": "بونانزا",
+   "source": "Mixkit",
+   "title": "Paper slide (#1530)",
+   "file": "assets.mixkit.co/active_storage/sfx/1530/1530.wav",
+   "url": "https://mixkit.co/free-sound-effects/paper/",
+   "licence": "Mixkit Sound Effects Free License"
+  },
+  {
+   "ch": "leader",
+   "chAr": "بونانزا",
+   "source": "Mixkit",
+   "title": "Police whistle (#614)",
+   "file": "assets.mixkit.co/active_storage/sfx/614/614.wav",
+   "url": "https://mixkit.co/free-sound-effects/whistle/",
+   "licence": "Mixkit Sound Effects Free License"
+  },
+  {
+   "ch": "leader",
+   "chAr": "بونانزا",
+   "source": "Mixkit",
+   "title": "Police short whistle (#615)",
+   "file": "assets.mixkit.co/active_storage/sfx/615/615.wav",
+   "url": "https://mixkit.co/free-sound-effects/whistle/",
+   "licence": "Mixkit Sound Effects Free License"
+  },
+  {
+   "ch": "tester",
+   "chAr": "طارق",
+   "source": "Kenney impact-sounds",
+   "title": "impactGlass_heavy_000",
+   "file": "impactGlass_heavy_000.ogg",
+   "url": "https://kenney.nl/assets/impact-sounds",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "tester",
+   "chAr": "طارق",
+   "source": "Kenney impact-sounds",
+   "title": "impactGlass_heavy_002",
+   "file": "impactGlass_heavy_002.ogg",
+   "url": "https://kenney.nl/assets/impact-sounds",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "tester",
+   "chAr": "طارق",
+   "source": "Kenney impact-sounds",
+   "title": "impactGlass_light_000",
+   "file": "impactGlass_light_000.ogg",
+   "url": "https://kenney.nl/assets/impact-sounds",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "tester",
+   "chAr": "طارق",
+   "source": "Kenney impact-sounds",
+   "title": "impactGlass_light_001",
+   "file": "impactGlass_light_001.ogg",
+   "url": "https://kenney.nl/assets/impact-sounds",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "tester",
+   "chAr": "طارق",
+   "source": "Kenney impact-sounds",
+   "title": "impactGlass_light_002",
+   "file": "impactGlass_light_002.ogg",
+   "url": "https://kenney.nl/assets/impact-sounds",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "tester",
+   "chAr": "طارق",
+   "source": "Kenney impact-sounds",
+   "title": "impactGlass_light_004",
+   "file": "impactGlass_light_004.ogg",
+   "url": "https://kenney.nl/assets/impact-sounds",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "tester",
+   "chAr": "طارق",
+   "source": "Kenney impact-sounds",
+   "title": "impactGlass_medium_000",
+   "file": "impactGlass_medium_000.ogg",
+   "url": "https://kenney.nl/assets/impact-sounds",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "tester",
+   "chAr": "طارق",
+   "source": "Kenney impact-sounds",
+   "title": "impactGlass_medium_001",
+   "file": "impactGlass_medium_001.ogg",
+   "url": "https://kenney.nl/assets/impact-sounds",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "tester",
+   "chAr": "طارق",
+   "source": "Kenney impact-sounds",
+   "title": "impactGlass_medium_002",
+   "file": "impactGlass_medium_002.ogg",
+   "url": "https://kenney.nl/assets/impact-sounds",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "tester",
+   "chAr": "طارق",
+   "source": "Kenney impact-sounds",
+   "title": "impactGlass_medium_003",
+   "file": "impactGlass_medium_003.ogg",
+   "url": "https://kenney.nl/assets/impact-sounds",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "tester",
+   "chAr": "طارق",
+   "source": "Mixkit",
+   "title": "Pen click and release (#1115)",
+   "file": "assets.mixkit.co/active_storage/sfx/1115/1115.wav",
+   "url": "https://mixkit.co/free-sound-effects/click/",
+   "licence": "Mixkit Sound Effects Free License"
+  },
+  {
+   "ch": "tester",
+   "chAr": "طارق",
+   "source": "Mixkit",
+   "title": "A couple of glasses clink (#154)",
+   "file": "assets.mixkit.co/active_storage/sfx/154/154.wav",
+   "url": "https://mixkit.co/free-sound-effects/glass/",
+   "licence": "Mixkit Sound Effects Free License"
+  },
+  {
+   "ch": "tester",
+   "chAr": "طارق",
+   "source": "Mixkit",
+   "title": "Pen clicking twice (#2371)",
+   "file": "assets.mixkit.co/active_storage/sfx/2371/2371.wav",
+   "url": "https://mixkit.co/free-sound-effects/office/",
+   "licence": "Mixkit Sound Effects Free License"
+  },
+  {
+   "ch": "tester",
+   "chAr": "طارق",
+   "source": "Mixkit",
+   "title": "Glass break with hammer thud (#759)",
+   "file": "assets.mixkit.co/active_storage/sfx/759/759.wav",
+   "url": "https://mixkit.co/free-sound-effects/glass/",
+   "licence": "Mixkit Sound Effects Free License"
+  },
+  {
+   "ch": "scavenger",
+   "chAr": "سناء",
+   "source": "Kenney impact-sounds",
+   "title": "footstep_carpet_000",
+   "file": "footstep_carpet_000.ogg",
+   "url": "https://kenney.nl/assets/impact-sounds",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "scavenger",
+   "chAr": "سناء",
+   "source": "Kenney impact-sounds",
+   "title": "footstep_carpet_001",
+   "file": "footstep_carpet_001.ogg",
+   "url": "https://kenney.nl/assets/impact-sounds",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "scavenger",
+   "chAr": "سناء",
+   "source": "Kenney impact-sounds",
+   "title": "footstep_carpet_002",
+   "file": "footstep_carpet_002.ogg",
+   "url": "https://kenney.nl/assets/impact-sounds",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "scavenger",
+   "chAr": "سناء",
+   "source": "Kenney impact-sounds",
+   "title": "footstep_carpet_003",
+   "file": "footstep_carpet_003.ogg",
+   "url": "https://kenney.nl/assets/impact-sounds",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "scavenger",
+   "chAr": "سناء",
+   "source": "Kenney impact-sounds",
+   "title": "footstep_carpet_004",
+   "file": "footstep_carpet_004.ogg",
+   "url": "https://kenney.nl/assets/impact-sounds",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "scavenger",
+   "chAr": "سناء",
+   "source": "Kenney rpg-audio",
+   "title": "cloth1",
+   "file": "cloth1.ogg",
+   "url": "https://kenney.nl/assets/rpg-audio",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "scavenger",
+   "chAr": "سناء",
+   "source": "Kenney rpg-audio",
+   "title": "cloth2",
+   "file": "cloth2.ogg",
+   "url": "https://kenney.nl/assets/rpg-audio",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "scavenger",
+   "chAr": "سناء",
+   "source": "Kenney rpg-audio",
+   "title": "cloth3",
+   "file": "cloth3.ogg",
+   "url": "https://kenney.nl/assets/rpg-audio",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "scavenger",
+   "chAr": "سناء",
+   "source": "Kenney rpg-audio",
+   "title": "cloth4",
+   "file": "cloth4.ogg",
+   "url": "https://kenney.nl/assets/rpg-audio",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "scavenger",
+   "chAr": "سناء",
+   "source": "Kenney rpg-audio",
+   "title": "clothBelt",
+   "file": "clothBelt.ogg",
+   "url": "https://kenney.nl/assets/rpg-audio",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "scavenger",
+   "chAr": "سناء",
+   "source": "Mixkit",
+   "title": "On or off light switch tap (#2585)",
+   "file": "assets.mixkit.co/active_storage/sfx/2585/2585.wav",
+   "url": "https://mixkit.co/free-sound-effects/click/",
+   "licence": "Mixkit Sound Effects Free License"
+  },
+  {
+   "ch": "harvester",
+   "chAr": "حمزة",
+   "source": "Kenney casino-audio",
+   "title": "card-fan-1",
+   "file": "card-fan-1.ogg",
+   "url": "https://kenney.nl/assets/casino-audio",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "harvester",
+   "chAr": "حمزة",
+   "source": "Kenney casino-audio",
+   "title": "card-place-1",
+   "file": "card-place-1.ogg",
+   "url": "https://kenney.nl/assets/casino-audio",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "harvester",
+   "chAr": "حمزة",
+   "source": "Kenney casino-audio",
+   "title": "card-place-2",
+   "file": "card-place-2.ogg",
+   "url": "https://kenney.nl/assets/casino-audio",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "harvester",
+   "chAr": "حمزة",
+   "source": "Kenney casino-audio",
+   "title": "card-place-4",
+   "file": "card-place-4.ogg",
+   "url": "https://kenney.nl/assets/casino-audio",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "harvester",
+   "chAr": "حمزة",
+   "source": "Kenney casino-audio",
+   "title": "card-shove-2",
+   "file": "card-shove-2.ogg",
+   "url": "https://kenney.nl/assets/casino-audio",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "harvester",
+   "chAr": "حمزة",
+   "source": "Kenney casino-audio",
+   "title": "card-shove-3",
+   "file": "card-shove-3.ogg",
+   "url": "https://kenney.nl/assets/casino-audio",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "harvester",
+   "chAr": "حمزة",
+   "source": "Kenney casino-audio",
+   "title": "card-shuffle",
+   "file": "card-shuffle.ogg",
+   "url": "https://kenney.nl/assets/casino-audio",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "harvester",
+   "chAr": "حمزة",
+   "source": "Kenney casino-audio",
+   "title": "cards-pack-take-out-1",
+   "file": "cards-pack-take-out-1.ogg",
+   "url": "https://kenney.nl/assets/casino-audio",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "harvester",
+   "chAr": "حمزة",
+   "source": "Kenney casino-audio",
+   "title": "cards-pack-take-out-2",
+   "file": "cards-pack-take-out-2.ogg",
+   "url": "https://kenney.nl/assets/casino-audio",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "harvester",
+   "chAr": "حمزة",
+   "source": "Kenney casino-audio",
+   "title": "chip-lay-2",
+   "file": "chip-lay-2.ogg",
+   "url": "https://kenney.nl/assets/casino-audio",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "harvester",
+   "chAr": "حمزة",
+   "source": "Kenney casino-audio",
+   "title": "chips-collide-2",
+   "file": "chips-collide-2.ogg",
+   "url": "https://kenney.nl/assets/casino-audio",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "harvester",
+   "chAr": "حمزة",
+   "source": "Kenney casino-audio",
+   "title": "chips-collide-4",
+   "file": "chips-collide-4.ogg",
+   "url": "https://kenney.nl/assets/casino-audio",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "harvester",
+   "chAr": "حمزة",
+   "source": "Kenney casino-audio",
+   "title": "chips-handle-3",
+   "file": "chips-handle-3.ogg",
+   "url": "https://kenney.nl/assets/casino-audio",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "harvester",
+   "chAr": "حمزة",
+   "source": "Kenney casino-audio",
+   "title": "chips-handle-5",
+   "file": "chips-handle-5.ogg",
+   "url": "https://kenney.nl/assets/casino-audio",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "harvester",
+   "chAr": "حمزة",
+   "source": "Kenney casino-audio",
+   "title": "chips-handle-6",
+   "file": "chips-handle-6.ogg",
+   "url": "https://kenney.nl/assets/casino-audio",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "harvester",
+   "chAr": "حمزة",
+   "source": "Kenney casino-audio",
+   "title": "chips-stack-2",
+   "file": "chips-stack-2.ogg",
+   "url": "https://kenney.nl/assets/casino-audio",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "harvester",
+   "chAr": "حمزة",
+   "source": "Kenney rpg-audio",
+   "title": "creak1",
+   "file": "creak1.ogg",
+   "url": "https://kenney.nl/assets/rpg-audio",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "harvester",
+   "chAr": "حمزة",
+   "source": "Kenney rpg-audio",
+   "title": "creak2",
+   "file": "creak2.ogg",
+   "url": "https://kenney.nl/assets/rpg-audio",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "harvester",
+   "chAr": "حمزة",
+   "source": "OpenGameArt: fantasy-accessory-sfx-library",
+   "title": "container-nuts-02",
+   "file": "container-nuts-02.wav",
+   "url": "https://opengameart.org/content/fantasy-accessory-sfx-library",
+   "licence": "CC0 (as shown on the pack page)"
+  },
+  {
+   "ch": "harvester",
+   "chAr": "حمزة",
+   "source": "OpenGameArt: fantasy-accessory-sfx-library",
+   "title": "container-nuts-03",
+   "file": "container-nuts-03.wav",
+   "url": "https://opengameart.org/content/fantasy-accessory-sfx-library",
+   "licence": "CC0 (as shown on the pack page)"
+  },
+  {
+   "ch": "automator",
+   "chAr": "صانع",
+   "source": "Mixkit",
+   "title": "Mechanical tool click (#1131)",
+   "file": "assets.mixkit.co/active_storage/sfx/1131/1131.wav",
+   "url": "https://mixkit.co/free-sound-effects/click/",
+   "licence": "Mixkit Sound Effects Free License"
+  },
+  {
+   "ch": "automator",
+   "chAr": "صانع",
+   "source": "Mixkit",
+   "title": "Gearbox working (#2046)",
+   "file": "assets.mixkit.co/active_storage/sfx/2046/2046.wav",
+   "url": "https://mixkit.co/free-sound-effects/hit/",
+   "licence": "Mixkit Sound Effects Free License"
+  },
+  {
+   "ch": "automator",
+   "chAr": "صانع",
+   "source": "Mixkit",
+   "title": "Robotic servo buzz alert (#3142)",
+   "file": "assets.mixkit.co/active_storage/sfx/3142/3142.wav",
+   "url": "https://mixkit.co/free-sound-effects/misc/",
+   "licence": "Mixkit Sound Effects Free License"
+  },
+  {
+   "ch": "automator",
+   "chAr": "صانع",
+   "source": "Mixkit",
+   "title": "Wrench metal noises (#853)",
+   "file": "assets.mixkit.co/active_storage/sfx/853/853.wav",
+   "url": "https://mixkit.co/free-sound-effects/metal/",
+   "licence": "Mixkit Sound Effects Free License"
+  },
+  {
+   "ch": "automator",
+   "chAr": "صانع",
+   "source": "OpenGameArt: 100-cc0-sfx-2",
+   "title": "sfx100v2_air_01",
+   "file": "sfx100v2_air_01.ogg",
+   "url": "https://opengameart.org/content/100-cc0-sfx-2",
+   "licence": "CC0 (as shown on the pack page)"
+  },
+  {
+   "ch": "automator",
+   "chAr": "صانع",
+   "source": "OpenGameArt: 100-cc0-sfx-2",
+   "title": "sfx100v2_air_02",
+   "file": "sfx100v2_air_02.ogg",
+   "url": "https://opengameart.org/content/100-cc0-sfx-2",
+   "licence": "CC0 (as shown on the pack page)"
+  },
+  {
+   "ch": "automator",
+   "chAr": "صانع",
+   "source": "OpenGameArt: 100-cc0-sfx-2",
+   "title": "sfx100v2_air_03",
+   "file": "sfx100v2_air_03.ogg",
+   "url": "https://opengameart.org/content/100-cc0-sfx-2",
+   "licence": "CC0 (as shown on the pack page)"
+  },
+  {
+   "ch": "automator",
+   "chAr": "صانع",
+   "source": "OpenGameArt: mechanical-sounds",
+   "title": "clank1",
+   "file": "clank1.wav",
+   "url": "https://opengameart.org/content/mechanical-sounds",
+   "licence": "CC0 (as shown on the pack page)"
+  },
+  {
+   "ch": "automator",
+   "chAr": "صانع",
+   "source": "OpenGameArt: mechanical-sounds",
+   "title": "lightclunk1",
+   "file": "lightclunk1.wav",
+   "url": "https://opengameart.org/content/mechanical-sounds",
+   "licence": "CC0 (as shown on the pack page)"
+  },
+  {
+   "ch": "automator",
+   "chAr": "صانع",
+   "source": "OpenGameArt: mechanical-sounds",
+   "title": "lightclunk2",
+   "file": "lightclunk2.wav",
+   "url": "https://opengameart.org/content/mechanical-sounds",
+   "licence": "CC0 (as shown on the pack page)"
+  },
+  {
+   "ch": "automator",
+   "chAr": "صانع",
+   "source": "OpenGameArt: mechanical-sounds",
+   "title": "mechanical1",
+   "file": "mechanical1.wav",
+   "url": "https://opengameart.org/content/mechanical-sounds",
+   "licence": "CC0 (as shown on the pack page)"
+  },
+  {
+   "ch": "automator",
+   "chAr": "صانع",
+   "source": "OpenGameArt: mechanical-sounds",
+   "title": "mechanical2",
+   "file": "mechanical2.wav",
+   "url": "https://opengameart.org/content/mechanical-sounds",
+   "licence": "CC0 (as shown on the pack page)"
+  },
+  {
+   "ch": "automator",
+   "chAr": "صانع",
+   "source": "OpenGameArt: mechanical-sounds",
+   "title": "rattle1",
+   "file": "rattle1.wav",
+   "url": "https://opengameart.org/content/mechanical-sounds",
+   "licence": "CC0 (as shown on the pack page)"
+  },
+  {
+   "ch": "automator",
+   "chAr": "صانع",
+   "source": "OpenGameArt: mechanical-sounds",
+   "title": "squeakyclick1",
+   "file": "squeakyclick1.wav",
+   "url": "https://opengameart.org/content/mechanical-sounds",
+   "licence": "CC0 (as shown on the pack page)"
+  },
+  {
+   "ch": "automator",
+   "chAr": "صانع",
+   "source": "OpenGameArt: mechanical-sounds",
+   "title": "squeakyclick2",
+   "file": "squeakyclick2.wav",
+   "url": "https://opengameart.org/content/mechanical-sounds",
+   "licence": "CC0 (as shown on the pack page)"
+  },
+  {
+   "ch": "monitor",
+   "chAr": "نادر",
+   "source": "Kenney ui-audio",
+   "title": "switch12",
+   "file": "switch12.ogg",
+   "url": "https://kenney.nl/assets/ui-audio",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "monitor",
+   "chAr": "نادر",
+   "source": "Kenney ui-audio",
+   "title": "switch13",
+   "file": "switch13.ogg",
+   "url": "https://kenney.nl/assets/ui-audio",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "monitor",
+   "chAr": "نادر",
+   "source": "Kenney ui-audio",
+   "title": "switch14",
+   "file": "switch14.ogg",
+   "url": "https://kenney.nl/assets/ui-audio",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "monitor",
+   "chAr": "نادر",
+   "source": "Kenney ui-audio",
+   "title": "switch20",
+   "file": "switch20.ogg",
+   "url": "https://kenney.nl/assets/ui-audio",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "monitor",
+   "chAr": "نادر",
+   "source": "Kenney ui-audio",
+   "title": "switch25",
+   "file": "switch25.ogg",
+   "url": "https://kenney.nl/assets/ui-audio",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "monitor",
+   "chAr": "نادر",
+   "source": "Kenney ui-audio",
+   "title": "switch38",
+   "file": "switch38.ogg",
+   "url": "https://kenney.nl/assets/ui-audio",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "monitor",
+   "chAr": "نادر",
+   "source": "Mixkit",
+   "title": "Intense electricity humming (#2131)",
+   "file": "assets.mixkit.co/active_storage/sfx/2131/2131.wav",
+   "url": "https://mixkit.co/free-sound-effects/hum/",
+   "licence": "Mixkit Sound Effects Free License"
+  },
+  {
+   "ch": "monitor",
+   "chAr": "نادر",
+   "source": "Mixkit",
+   "title": "Single key type (#2533)",
+   "file": "assets.mixkit.co/active_storage/sfx/2533/2533.wav",
+   "url": "https://mixkit.co/free-sound-effects/keyboard/",
+   "licence": "Mixkit Sound Effects Free License"
+  },
+  {
+   "ch": "judge",
+   "chAr": "عادل",
+   "source": "Kenney impact-sounds",
+   "title": "impactBell_heavy_000",
+   "file": "impactBell_heavy_000.ogg",
+   "url": "https://kenney.nl/assets/impact-sounds",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "judge",
+   "chAr": "عادل",
+   "source": "Kenney impact-sounds",
+   "title": "impactBell_heavy_001",
+   "file": "impactBell_heavy_001.ogg",
+   "url": "https://kenney.nl/assets/impact-sounds",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "judge",
+   "chAr": "عادل",
+   "source": "Kenney impact-sounds",
+   "title": "impactBell_heavy_002",
+   "file": "impactBell_heavy_002.ogg",
+   "url": "https://kenney.nl/assets/impact-sounds",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "judge",
+   "chAr": "عادل",
+   "source": "Kenney impact-sounds",
+   "title": "impactBell_heavy_003",
+   "file": "impactBell_heavy_003.ogg",
+   "url": "https://kenney.nl/assets/impact-sounds",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "judge",
+   "chAr": "عادل",
+   "source": "Kenney impact-sounds",
+   "title": "impactBell_heavy_004",
+   "file": "impactBell_heavy_004.ogg",
+   "url": "https://kenney.nl/assets/impact-sounds",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "judge",
+   "chAr": "عادل",
+   "source": "Kenney impact-sounds",
+   "title": "impactPlank_medium_000",
+   "file": "impactPlank_medium_000.ogg",
+   "url": "https://kenney.nl/assets/impact-sounds",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "judge",
+   "chAr": "عادل",
+   "source": "Kenney impact-sounds",
+   "title": "impactPlate_heavy_002",
+   "file": "impactPlate_heavy_002.ogg",
+   "url": "https://kenney.nl/assets/impact-sounds",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "judge",
+   "chAr": "عادل",
+   "source": "Kenney impact-sounds",
+   "title": "impactPlate_light_000",
+   "file": "impactPlate_light_000.ogg",
+   "url": "https://kenney.nl/assets/impact-sounds",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "judge",
+   "chAr": "عادل",
+   "source": "Kenney impact-sounds",
+   "title": "impactPlate_light_001",
+   "file": "impactPlate_light_001.ogg",
+   "url": "https://kenney.nl/assets/impact-sounds",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "judge",
+   "chAr": "عادل",
+   "source": "Kenney impact-sounds",
+   "title": "impactPlate_light_002",
+   "file": "impactPlate_light_002.ogg",
+   "url": "https://kenney.nl/assets/impact-sounds",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "judge",
+   "chAr": "عادل",
+   "source": "Kenney impact-sounds",
+   "title": "impactPlate_light_003",
+   "file": "impactPlate_light_003.ogg",
+   "url": "https://kenney.nl/assets/impact-sounds",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "judge",
+   "chAr": "عادل",
+   "source": "Kenney impact-sounds",
+   "title": "impactPlate_light_004",
+   "file": "impactPlate_light_004.ogg",
+   "url": "https://kenney.nl/assets/impact-sounds",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "judge",
+   "chAr": "عادل",
+   "source": "Kenney impact-sounds",
+   "title": "impactPlate_medium_000",
+   "file": "impactPlate_medium_000.ogg",
+   "url": "https://kenney.nl/assets/impact-sounds",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "judge",
+   "chAr": "عادل",
+   "source": "Kenney impact-sounds",
+   "title": "impactPlate_medium_001",
+   "file": "impactPlate_medium_001.ogg",
+   "url": "https://kenney.nl/assets/impact-sounds",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "judge",
+   "chAr": "عادل",
+   "source": "Kenney impact-sounds",
+   "title": "impactPlate_medium_002",
+   "file": "impactPlate_medium_002.ogg",
+   "url": "https://kenney.nl/assets/impact-sounds",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "judge",
+   "chAr": "عادل",
+   "source": "Kenney impact-sounds",
+   "title": "impactPlate_medium_003",
+   "file": "impactPlate_medium_003.ogg",
+   "url": "https://kenney.nl/assets/impact-sounds",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "judge",
+   "chAr": "عادل",
+   "source": "Kenney impact-sounds",
+   "title": "impactPlate_medium_004",
+   "file": "impactPlate_medium_004.ogg",
+   "url": "https://kenney.nl/assets/impact-sounds",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "judge",
+   "chAr": "عادل",
+   "source": "Kenney impact-sounds",
+   "title": "impactSoft_heavy_001",
+   "file": "impactSoft_heavy_001.ogg",
+   "url": "https://kenney.nl/assets/impact-sounds",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "judge",
+   "chAr": "عادل",
+   "source": "Kenney impact-sounds",
+   "title": "impactSoft_medium_000",
+   "file": "impactSoft_medium_000.ogg",
+   "url": "https://kenney.nl/assets/impact-sounds",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "judge",
+   "chAr": "عادل",
+   "source": "Kenney impact-sounds",
+   "title": "impactSoft_medium_001",
+   "file": "impactSoft_medium_001.ogg",
+   "url": "https://kenney.nl/assets/impact-sounds",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "judge",
+   "chAr": "عادل",
+   "source": "Kenney impact-sounds",
+   "title": "impactSoft_medium_002",
+   "file": "impactSoft_medium_002.ogg",
+   "url": "https://kenney.nl/assets/impact-sounds",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "judge",
+   "chAr": "عادل",
+   "source": "Kenney impact-sounds",
+   "title": "impactSoft_medium_003",
+   "file": "impactSoft_medium_003.ogg",
+   "url": "https://kenney.nl/assets/impact-sounds",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "judge",
+   "chAr": "عادل",
+   "source": "Mixkit",
+   "title": "Wood hard hit (#2182)",
+   "file": "assets.mixkit.co/active_storage/sfx/2182/2182.wav",
+   "url": "https://mixkit.co/free-sound-effects/hit/",
+   "licence": "Mixkit Sound Effects Free License"
+  },
+  {
+   "ch": "scribe",
+   "chAr": "كاتب",
+   "source": "Kenney impact-sounds",
+   "title": "impactTin_medium_000",
+   "file": "impactTin_medium_000.ogg",
+   "url": "https://kenney.nl/assets/impact-sounds",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "scribe",
+   "chAr": "كاتب",
+   "source": "Kenney impact-sounds",
+   "title": "impactTin_medium_001",
+   "file": "impactTin_medium_001.ogg",
+   "url": "https://kenney.nl/assets/impact-sounds",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "scribe",
+   "chAr": "كاتب",
+   "source": "Kenney impact-sounds",
+   "title": "impactTin_medium_002",
+   "file": "impactTin_medium_002.ogg",
+   "url": "https://kenney.nl/assets/impact-sounds",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "scribe",
+   "chAr": "كاتب",
+   "source": "Kenney rpg-audio",
+   "title": "bookClose",
+   "file": "bookClose.ogg",
+   "url": "https://kenney.nl/assets/rpg-audio",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "scribe",
+   "chAr": "كاتب",
+   "source": "Kenney rpg-audio",
+   "title": "bookFlip1",
+   "file": "bookFlip1.ogg",
+   "url": "https://kenney.nl/assets/rpg-audio",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "scribe",
+   "chAr": "كاتب",
+   "source": "Kenney rpg-audio",
+   "title": "bookFlip2",
+   "file": "bookFlip2.ogg",
+   "url": "https://kenney.nl/assets/rpg-audio",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "scribe",
+   "chAr": "كاتب",
+   "source": "Kenney rpg-audio",
+   "title": "bookFlip3",
+   "file": "bookFlip3.ogg",
+   "url": "https://kenney.nl/assets/rpg-audio",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "scribe",
+   "chAr": "كاتب",
+   "source": "Kenney rpg-audio",
+   "title": "bookOpen",
+   "file": "bookOpen.ogg",
+   "url": "https://kenney.nl/assets/rpg-audio",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "scribe",
+   "chAr": "كاتب",
+   "source": "Kenney rpg-audio",
+   "title": "bookPlace1",
+   "file": "bookPlace1.ogg",
+   "url": "https://kenney.nl/assets/rpg-audio",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "scribe",
+   "chAr": "كاتب",
+   "source": "Kenney rpg-audio",
+   "title": "bookPlace2",
+   "file": "bookPlace2.ogg",
+   "url": "https://kenney.nl/assets/rpg-audio",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "scribe",
+   "chAr": "كاتب",
+   "source": "Kenney rpg-audio",
+   "title": "bookPlace3",
+   "file": "bookPlace3.ogg",
+   "url": "https://kenney.nl/assets/rpg-audio",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "scribe",
+   "chAr": "كاتب",
+   "source": "Mixkit",
+   "title": "Signing on a paper (#2368)",
+   "file": "assets.mixkit.co/active_storage/sfx/2368/2368.wav",
+   "url": "https://mixkit.co/free-sound-effects/paper/",
+   "licence": "Mixkit Sound Effects Free License"
+  },
+  {
+   "ch": "scribe",
+   "chAr": "كاتب",
+   "source": "Mixkit",
+   "title": "Writing scribble on paper (#2369)",
+   "file": "assets.mixkit.co/active_storage/sfx/2369/2369.wav",
+   "url": "https://mixkit.co/free-sound-effects/paper/",
+   "licence": "Mixkit Sound Effects Free License"
+  },
+  {
+   "ch": "scribe",
+   "chAr": "كاتب",
+   "source": "Mixkit",
+   "title": "Short pencil writing (#2376)",
+   "file": "assets.mixkit.co/active_storage/sfx/2376/2376.wav",
+   "url": "https://mixkit.co/free-sound-effects/office/",
+   "licence": "Mixkit Sound Effects Free License"
+  },
+  {
+   "ch": "scribe",
+   "chAr": "كاتب",
+   "source": "Mixkit",
+   "title": "Paper crumpled up (#2387)",
+   "file": "assets.mixkit.co/active_storage/sfx/2387/2387.wav",
+   "url": "https://mixkit.co/free-sound-effects/office/",
+   "licence": "Mixkit Sound Effects Free License"
+  },
+  {
+   "ch": "scribe",
+   "chAr": "كاتب",
+   "source": "Mixkit",
+   "title": "Writing pencil (#3194)",
+   "file": "assets.mixkit.co/active_storage/sfx/3194/3194.wav",
+   "url": "https://mixkit.co/free-sound-effects/paper/",
+   "licence": "Mixkit Sound Effects Free License"
+  },
+  {
+   "ch": "data",
+   "chAr": "أمين",
+   "source": "Mixkit",
+   "title": "Keys moving (#1558)",
+   "file": "assets.mixkit.co/active_storage/sfx/1558/1558.wav",
+   "url": "https://mixkit.co/free-sound-effects/key/",
+   "licence": "Mixkit Sound Effects Free License"
+  },
+  {
+   "ch": "data",
+   "chAr": "أمين",
+   "source": "Mixkit",
+   "title": "Keys moving and clicking (#2838)",
+   "file": "assets.mixkit.co/active_storage/sfx/2838/2838.wav",
+   "url": "https://mixkit.co/free-sound-effects/key/",
+   "licence": "Mixkit Sound Effects Free License"
+  },
+  {
+   "ch": "data",
+   "chAr": "أمين",
+   "source": "Mixkit",
+   "title": "Safe lock (#2853)",
+   "file": "assets.mixkit.co/active_storage/sfx/2853/2853.wav",
+   "url": "https://mixkit.co/free-sound-effects/lock/",
+   "licence": "Mixkit Sound Effects Free License"
+  },
+  {
+   "ch": "data",
+   "chAr": "أمين",
+   "source": "Mixkit",
+   "title": "Quick lock sound (#2854)",
+   "file": "assets.mixkit.co/active_storage/sfx/2854/2854.wav",
+   "url": "https://mixkit.co/free-sound-effects/lock/",
+   "licence": "Mixkit Sound Effects Free License"
+  },
+  {
+   "ch": "data",
+   "chAr": "أمين",
+   "source": "OpenGameArt: various-sound-effects",
+   "title": "drawer_close",
+   "file": "drawer_close.wav",
+   "url": "https://opengameart.org/content/various-sound-effects",
+   "licence": "CC0 (as shown on the pack page)"
+  },
+  {
+   "ch": "data",
+   "chAr": "أمين",
+   "source": "OpenGameArt: various-sound-effects",
+   "title": "drawer_open",
+   "file": "drawer_open.wav",
+   "url": "https://opengameart.org/content/various-sound-effects",
+   "licence": "CC0 (as shown on the pack page)"
+  },
+  {
+   "ch": "data",
+   "chAr": "أمين",
+   "source": "OpenGameArt: various-sound-effects",
+   "title": "lock",
+   "file": "lock.wav",
+   "url": "https://opengameart.org/content/various-sound-effects",
+   "licence": "CC0 (as shown on the pack page)"
+  },
+  {
+   "ch": "data",
+   "chAr": "أمين",
+   "source": "OpenGameArt: various-sound-effects",
+   "title": "lock_pick",
+   "file": "lock_pick.wav",
+   "url": "https://opengameart.org/content/various-sound-effects",
+   "licence": "CC0 (as shown on the pack page)"
+  },
+  {
+   "ch": "data",
+   "chAr": "أمين",
+   "source": "OpenGameArt: various-sound-effects",
+   "title": "pickup_keys",
+   "file": "pickup_keys.wav",
+   "url": "https://opengameart.org/content/various-sound-effects",
+   "licence": "CC0 (as shown on the pack page)"
+  },
+  {
+   "ch": "regression",
+   "chAr": "حافظ",
+   "source": "Mixkit",
+   "title": "Tape rewind transition (#1091)",
+   "file": "assets.mixkit.co/active_storage/sfx/1091/1091.wav",
+   "url": "https://mixkit.co/free-sound-effects/rewind/",
+   "licence": "Mixkit Sound Effects Free License"
+  },
+  {
+   "ch": "regression",
+   "chAr": "حافظ",
+   "source": "Mixkit",
+   "title": "Fast tape rewind cinematic transition (#1092)",
+   "file": "assets.mixkit.co/active_storage/sfx/1092/1092.wav",
+   "url": "https://mixkit.co/free-sound-effects/rewind/",
+   "licence": "Mixkit Sound Effects Free License"
+  },
+  {
+   "ch": "regression",
+   "chAr": "حافظ",
+   "source": "Mixkit",
+   "title": "Reel to reel rewind (#1095)",
+   "file": "assets.mixkit.co/active_storage/sfx/1095/1095.wav",
+   "url": "https://mixkit.co/free-sound-effects/rewind/",
+   "licence": "Mixkit Sound Effects Free License"
+  },
+  {
+   "ch": "regression",
+   "chAr": "حافظ",
+   "source": "Mixkit",
+   "title": "Cassette player (#2556)",
+   "file": "assets.mixkit.co/active_storage/sfx/2556/2556.wav",
+   "url": "https://mixkit.co/free-sound-effects/appliances/",
+   "licence": "Mixkit Sound Effects Free License"
+  },
+  {
+   "ch": "regression",
+   "chAr": "حافظ",
+   "source": "OpenGameArt: tape-recorder-opening-and-closing-sound-effects",
+   "title": "tape_recorder_closing",
+   "file": "tape_recorder_closing.wav",
+   "url": "https://opengameart.org/content/tape-recorder-opening-and-closing-sound-effects",
+   "licence": "CC0 (as shown on the pack page)"
+  },
+  {
+   "ch": "regression",
+   "chAr": "حافظ",
+   "source": "OpenGameArt: tape-recorder-opening-and-closing-sound-effects",
+   "title": "tape_recorder_opening",
+   "file": "tape_recorder_opening.wav",
+   "url": "https://opengameart.org/content/tape-recorder-opening-and-closing-sound-effects",
+   "licence": "CC0 (as shown on the pack page)"
+  },
+  {
+   "ch": "security",
+   "chAr": "عون",
+   "source": "Kenney impact-sounds",
+   "title": "impactMetal_heavy_001",
+   "file": "impactMetal_heavy_001.ogg",
+   "url": "https://kenney.nl/assets/impact-sounds",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "security",
+   "chAr": "عون",
+   "source": "Kenney impact-sounds",
+   "title": "impactMetal_heavy_002",
+   "file": "impactMetal_heavy_002.ogg",
+   "url": "https://kenney.nl/assets/impact-sounds",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "security",
+   "chAr": "عون",
+   "source": "Kenney impact-sounds",
+   "title": "impactMetal_heavy_003",
+   "file": "impactMetal_heavy_003.ogg",
+   "url": "https://kenney.nl/assets/impact-sounds",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "security",
+   "chAr": "عون",
+   "source": "Kenney impact-sounds",
+   "title": "impactMetal_light_000",
+   "file": "impactMetal_light_000.ogg",
+   "url": "https://kenney.nl/assets/impact-sounds",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "security",
+   "chAr": "عون",
+   "source": "Kenney impact-sounds",
+   "title": "impactMetal_light_001",
+   "file": "impactMetal_light_001.ogg",
+   "url": "https://kenney.nl/assets/impact-sounds",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "security",
+   "chAr": "عون",
+   "source": "Kenney impact-sounds",
+   "title": "impactMetal_medium_000",
+   "file": "impactMetal_medium_000.ogg",
+   "url": "https://kenney.nl/assets/impact-sounds",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "security",
+   "chAr": "عون",
+   "source": "Kenney impact-sounds",
+   "title": "impactMetal_medium_001",
+   "file": "impactMetal_medium_001.ogg",
+   "url": "https://kenney.nl/assets/impact-sounds",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "security",
+   "chAr": "عون",
+   "source": "Kenney rpg-audio",
+   "title": "metalClick",
+   "file": "metalClick.ogg",
+   "url": "https://kenney.nl/assets/rpg-audio",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "security",
+   "chAr": "عون",
+   "source": "Kenney rpg-audio",
+   "title": "metalLatch",
+   "file": "metalLatch.ogg",
+   "url": "https://kenney.nl/assets/rpg-audio",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "security",
+   "chAr": "عون",
+   "source": "Kenney rpg-audio",
+   "title": "metalPot2",
+   "file": "metalPot2.ogg",
+   "url": "https://kenney.nl/assets/rpg-audio",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "security",
+   "chAr": "عون",
+   "source": "OpenGameArt: 10-impactshield-blocks",
+   "title": "impact.2",
+   "file": "impact.2.ogg",
+   "url": "https://opengameart.org/content/10-impactshield-blocks",
+   "licence": "CC0 (as shown on the pack page)"
+  },
+  {
+   "ch": "security",
+   "chAr": "عون",
+   "source": "OpenGameArt: 10-impactshield-blocks",
+   "title": "impact.5",
+   "file": "impact.5.ogg",
+   "url": "https://opengameart.org/content/10-impactshield-blocks",
+   "licence": "CC0 (as shown on the pack page)"
+  },
+  {
+   "ch": "security",
+   "chAr": "عون",
+   "source": "OpenGameArt: 10-impactshield-blocks",
+   "title": "impact.8",
+   "file": "impact.8.ogg",
+   "url": "https://opengameart.org/content/10-impactshield-blocks",
+   "licence": "CC0 (as shown on the pack page)"
+  },
+  {
+   "ch": "security",
+   "chAr": "عون",
+   "source": "OpenGameArt: 80-cc0-rpg-sfx",
+   "title": "chain_01",
+   "file": "chain_01.ogg",
+   "url": "https://opengameart.org/content/80-cc0-rpg-sfx",
+   "licence": "CC0 (as shown on the pack page)"
+  },
+  {
+   "ch": "security",
+   "chAr": "عون",
+   "source": "OpenGameArt: 80-cc0-rpg-sfx",
+   "title": "chain_02",
+   "file": "chain_02.ogg",
+   "url": "https://opengameart.org/content/80-cc0-rpg-sfx",
+   "licence": "CC0 (as shown on the pack page)"
+  },
+  {
+   "ch": "security",
+   "chAr": "عون",
+   "source": "OpenGameArt: 80-cc0-rpg-sfx",
+   "title": "chain_03",
+   "file": "chain_03.ogg",
+   "url": "https://opengameart.org/content/80-cc0-rpg-sfx",
+   "licence": "CC0 (as shown on the pack page)"
+  },
+  {
+   "ch": "maintainer",
+   "chAr": "وافي",
+   "source": "Kenney impact-sounds",
+   "title": "impactGeneric_light_000",
+   "file": "impactGeneric_light_000.ogg",
+   "url": "https://kenney.nl/assets/impact-sounds",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "maintainer",
+   "chAr": "وافي",
+   "source": "Kenney impact-sounds",
+   "title": "impactGeneric_light_001",
+   "file": "impactGeneric_light_001.ogg",
+   "url": "https://kenney.nl/assets/impact-sounds",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "maintainer",
+   "chAr": "وافي",
+   "source": "Kenney impact-sounds",
+   "title": "impactGeneric_light_002",
+   "file": "impactGeneric_light_002.ogg",
+   "url": "https://kenney.nl/assets/impact-sounds",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "maintainer",
+   "chAr": "وافي",
+   "source": "Kenney impact-sounds",
+   "title": "impactGeneric_light_003",
+   "file": "impactGeneric_light_003.ogg",
+   "url": "https://kenney.nl/assets/impact-sounds",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "maintainer",
+   "chAr": "وافي",
+   "source": "Kenney impact-sounds",
+   "title": "impactGeneric_light_004",
+   "file": "impactGeneric_light_004.ogg",
+   "url": "https://kenney.nl/assets/impact-sounds",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "maintainer",
+   "chAr": "وافي",
+   "source": "Mixkit",
+   "title": "Paper quick movement (#2380)",
+   "file": "assets.mixkit.co/active_storage/sfx/2380/2380.wav",
+   "url": "https://mixkit.co/free-sound-effects/office/",
+   "licence": "Mixkit Sound Effects Free License"
+  },
+  {
+   "ch": "maintainer",
+   "chAr": "وافي",
+   "source": "Mixkit",
+   "title": "Stapling paper (#2995)",
+   "file": "assets.mixkit.co/active_storage/sfx/2995/2995.wav",
+   "url": "https://mixkit.co/free-sound-effects/click/",
+   "licence": "Mixkit Sound Effects Free License"
+  },
+  {
+   "ch": "maintainer",
+   "chAr": "وافي",
+   "source": "Mixkit",
+   "title": "Attention bell ding (#586)",
+   "file": "assets.mixkit.co/active_storage/sfx/586/586.wav",
+   "url": "https://mixkit.co/free-sound-effects/bell/",
+   "licence": "Mixkit Sound Effects Free License"
+  },
+  {
+   "ch": "maintainer",
+   "chAr": "وافي",
+   "source": "Mixkit",
+   "title": "Service bell double ding (#588)",
+   "file": "assets.mixkit.co/active_storage/sfx/588/588.wav",
+   "url": "https://mixkit.co/free-sound-effects/bell/",
+   "licence": "Mixkit Sound Effects Free License"
+  },
+  {
+   "ch": "maintainer",
+   "chAr": "وافي",
+   "source": "Mixkit",
+   "title": "Service bell (#931)",
+   "file": "assets.mixkit.co/active_storage/sfx/931/931.wav",
+   "url": "https://mixkit.co/free-sound-effects/bell/",
+   "licence": "Mixkit Sound Effects Free License"
+  },
+  {
+   "ch": "maintainer",
+   "chAr": "وافي",
+   "source": "OpenGameArt: various-paper-sound-effects",
+   "title": "paper_ripped_-_1",
+   "file": "paper_ripped_-_1.mp3",
+   "url": "https://opengameart.org/content/various-paper-sound-effects",
+   "licence": "CC0 (as shown on the pack page)"
+  },
+  {
+   "ch": "silver",
+   "chAr": "فادي",
+   "source": "Kenney rpg-audio",
+   "title": "beltHandle1",
+   "file": "beltHandle1.ogg",
+   "url": "https://kenney.nl/assets/rpg-audio",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "silver",
+   "chAr": "فادي",
+   "source": "Kenney rpg-audio",
+   "title": "beltHandle2",
+   "file": "beltHandle2.ogg",
+   "url": "https://kenney.nl/assets/rpg-audio",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "silver",
+   "chAr": "فادي",
+   "source": "Kenney rpg-audio",
+   "title": "handleSmallLeather",
+   "file": "handleSmallLeather.ogg",
+   "url": "https://kenney.nl/assets/rpg-audio",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "silver",
+   "chAr": "فادي",
+   "source": "Kenney rpg-audio",
+   "title": "handleSmallLeather2",
+   "file": "handleSmallLeather2.ogg",
+   "url": "https://kenney.nl/assets/rpg-audio",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "silver",
+   "chAr": "فادي",
+   "source": "Kenney ui-audio",
+   "title": "click1",
+   "file": "click1.ogg",
+   "url": "https://kenney.nl/assets/ui-audio",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "silver",
+   "chAr": "فادي",
+   "source": "Kenney ui-audio",
+   "title": "click2",
+   "file": "click2.ogg",
+   "url": "https://kenney.nl/assets/ui-audio",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "silver",
+   "chAr": "فادي",
+   "source": "Kenney ui-audio",
+   "title": "click3",
+   "file": "click3.ogg",
+   "url": "https://kenney.nl/assets/ui-audio",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "silver",
+   "chAr": "فادي",
+   "source": "Kenney ui-audio",
+   "title": "click4",
+   "file": "click4.ogg",
+   "url": "https://kenney.nl/assets/ui-audio",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "silver",
+   "chAr": "فادي",
+   "source": "Kenney ui-audio",
+   "title": "click5",
+   "file": "click5.ogg",
+   "url": "https://kenney.nl/assets/ui-audio",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "silver",
+   "chAr": "فادي",
+   "source": "Kenney ui-audio",
+   "title": "mouseclick1",
+   "file": "mouseclick1.ogg",
+   "url": "https://kenney.nl/assets/ui-audio",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  },
+  {
+   "ch": "silver",
+   "chAr": "فادي",
+   "source": "Kenney ui-audio",
+   "title": "mouserelease1",
+   "file": "mouserelease1.ogg",
+   "url": "https://kenney.nl/assets/ui-audio",
+   "licence": "CC0 1.0 (License.txt in the pack)"
+  }
+ ]
+}

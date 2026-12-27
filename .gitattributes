@@ -1,0 +1,11 @@
+# F-3 (hub attack): fixtures and generated expectations are compared byte for byte (endsWith('});\n')), so they are LF on every checkout,
+# whatever core.autocrlf says. Binary evidence files are left alone.
+docs/contract/fixtures/**/*.js   text eol=lf
+docs/contract/fixtures/**/*.json text eol=lf
+docs/contract/fixtures/**/*.md   text eol=lf
+mcp/test/fixtures/**             text eol=lf
+mcp/test/fixtures/**/*.webp      binary
+docs/contract/fixtures/**/*.webp binary
+docs/contract/fixtures/**/*.png  binary
+hub/dev/fixtures.mjs             text eol=lf
+defaults/credentials/*.js       text eol=lf

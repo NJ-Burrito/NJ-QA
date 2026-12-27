@@ -1,0 +1,102 @@
+/* NJ-QA opening intro: the Lens Warden eye and its name on a night-glass ground, once per hub load (brand/intro.js decides,
+   hub/index.html carries the markup between the intro markers, brand/tools/build_logo_anim.mjs writes it from src/lens-warden-mark.svg
+   and the header's own lockup geometry).
+
+   Timeline, 2000 ms, nothing loops (the clock starts at the first painted frame after the hub is up, see intro.js; before that the window shows only the page ground):
+     0     the night-glass ground cuts in over the page ground; halo and eye fade and scale in (520 ms),
+           the eye is large and centred
+     180   the eight aperture blades open from closed, 22 ms apart, 520 ms each; the lit pupil comes up as they uncover it (330)
+     560   a gold glint sweeps the bezel (340 ms)
+     620   the eye eases to its place in the lockup (560 ms) and shrinks to size, making room for the name
+     700   «NJ-QA» unfolds: each letter folds up from its baseline in 3D, 55 ms apart, 360 ms each (the hyphen is the gold one)
+     1000  «مركز الجودة» opens from its middle like the aperture (420 ms), in champagne
+     1100  the whole lockup settles (a 2 % breath, 420 ms)
+     1500  hand-over: the lockup flies onto the header lockup (--fx --fy --fs, measured by intro.js) and fades over the still-whole ground;
+           the ground clears only after the landing (1860 ms, 140 ms); the header's own logo starts drawing in at that moment (the rules below only push its delays by --nqi-h)
+     2000  the splash removes itself (animationend of nqi-life)
+   Skip (click, any key, Esc): a 140 ms fade, then gone; the header logo starts at once.
+   Reduced motion: the still lockup, open, fades in and out (opacity only, 760 ms). Hidden window: never shown, or removed at once.
+   Transform and opacity only (plus the by-line's clip); the glint is a translated band clipped to the bezel (no dash or filter animation). */
+
+/* Before the splash (brand/intro.js, 2026-12-02): while the hub's scripts load the window shows nothing but the page ground (html's own background, the
+   theme's --sunken); the splash starts only once the hub is up, so it signals that the tool is running. The page keeps its layout, only its paint
+   is held; the header logo's load animation is held too, so it starts when the splash does (the delay rules below then push it behind the hand-over). */
+html.nq-hold { background: radial-gradient(ellipse 80% 70% at 50% 44%, #18233F 0%, #0E1428 46%, #05070F 100%) fixed #05070F; overflow: hidden; }   /* the intro's own ground, from the first frame (also inline in hub/index.html) */
+html.nq-hold body { visibility: hidden; opacity: 0; }   /* opacity too: a card that sets its own visibility would otherwise paint through the hold */
+html.nq-hold .nq-logo.is-intro * { animation: none; }   /* motion-ok: it removes motion; the splash start restores it */
+
+.nq-intro { display: none; }
+html.nq-intro-on .nq-intro { display: block; position: fixed; inset: 0; z-index: 2147483000; overflow: hidden; cursor: default;
+  animation: nqi-life 2000ms linear both; }   /* motion-ok: a clock only, nothing visible changes; its end removes the splash */
+@keyframes nqi-life { from, to { opacity: 1; } }
+
+/* the night glass: calmer than the first cut (2026-12-01, the dark theme lost its saturation too): deep navy, a lens-teal breath at the centre */
+.ni-ground { position: absolute; inset: 0; background: radial-gradient(ellipse 80% 70% at 50% 44%, #18233F 0%, #0E1428 46%, #05070F 100%);
+  animation: nqi-ground 140ms var(--ease-fade, ease-out) 1860ms both; }   /* Nader 2026-12-02: the intro plays whole on its ground, then clears; the hub never shows through mid-flight */   /* motion-ok: the intro splash, a one-time brand moment (Nader 2026-12-02), not UI feedback */
+@keyframes nqi-ground { to { opacity: 0; } }
+
+.ni-halo { position: absolute; inset-inline: 0; inset-block-start: 50%; margin: auto; inline-size: min(70vmin, 560px); aspect-ratio: 1; translate: 0 -50%;
+  background: radial-gradient(circle, rgb(31 102 118 / .42) 0%, rgb(31 102 118 / .14) 42%, transparent 70%); opacity: 0;
+  animation: nqi-halo 2000ms linear both; will-change: transform, opacity; }   /* motion-ok: the intro splash, a one-time brand moment (Nader 2026-12-02), not UI feedback */
+@keyframes nqi-halo { 0% { opacity: 0; transform: scale(.6); } 25% { opacity: 1; transform: none; } 60% { opacity: 1; } 90%, 100% { opacity: 0; transform: scale(1.1); } }
+
+.ni-fly { position: absolute; inset: 0; display: grid; place-items: center; will-change: transform, opacity;
+  animation: nqi-fly 480ms cubic-bezier(.5, 0, .15, 1) 1500ms both; }   /* motion-ok: the intro splash, a one-time brand moment (Nader 2026-12-02), not UI feedback */
+@keyframes nqi-fly { 0% { transform: none; opacity: 1; } 55% { opacity: 1; } 100% { transform: translate(var(--fx, 0px), var(--fy, 0px)) scale(var(--fs, .2)); opacity: 0; } }
+
+/* the lockup box: the header's lockup proportions (--ar), --lw wide; every child is placed on it in percentages */
+.ni-lock { --lw: clamp(300px, min(74vw, 118vmin), 940px); position: relative; inline-size: var(--lw); aspect-ratio: var(--ar, 277 / 80);
+  will-change: transform; animation: nqi-settle 420ms ease-in-out 1100ms both; }   /* motion-ok: the intro splash, a one-time brand moment (Nader 2026-12-02), not UI feedback */
+@keyframes nqi-settle { 0%, 100% { transform: none; } 45% { transform: scale(1.02); } }
+
+.ni-eyebox { position: absolute; }
+.ni-slide { inline-size: 100%; will-change: transform; animation: nqi-slide 560ms cubic-bezier(.65, 0, .25, 1) 620ms both; }   /* motion-ok: the intro splash, a one-time brand moment (Nader 2026-12-02), not UI feedback */
+@keyframes nqi-slide { from { transform: translateX(calc(var(--ex, .3) * var(--lw) * -1)) scale(1.5); } to { transform: none; } }
+.ni-eye { inline-size: 100%; will-change: transform, opacity; animation: nqi-eye 520ms var(--ease-critical, cubic-bezier(.22, 1, .5, 1)) both; }   /* motion-ok: the intro splash, a one-time brand moment (Nader 2026-12-02), not UI feedback */
+@keyframes nqi-eye { from { opacity: 0; transform: scale(.86); } to { opacity: 1; transform: none; } }
+.ni-svg { display: block; inline-size: 100%; block-size: auto; overflow: visible; }
+
+/* the iris: closed = every blade turned about its rim pivot (inline transform-origin) until its long edge crosses the centre */
+.ni-b { animation: nqi-blade 520ms var(--ease-critical, cubic-bezier(.22, 1, .5, 1)) calc(180ms + var(--i, 0) * 22ms) both; }   /* motion-ok: the intro splash, a one-time brand moment (Nader 2026-12-02), not UI feedback */
+@keyframes nqi-blade { from { transform: rotate(38deg); } to { transform: none; } }
+.ni-pupil { transform-origin: 32px 32px; animation: nqi-pupil 300ms var(--ease-fade, ease-out) 330ms both; }   /* motion-ok: the intro splash, a one-time brand moment (Nader 2026-12-02), not UI feedback */
+@keyframes nqi-pupil { from { opacity: 0; transform: scale(.5); } to { opacity: 1; transform: none; } }
+.ni-glint { animation: nqi-glint 340ms ease-in-out 560ms both; }   /* motion-ok: the intro splash, a one-time brand moment (Nader 2026-12-02), not UI feedback */
+@keyframes nqi-glint { from { transform: translateX(0); } to { transform: translateX(92px); } }
+
+/* the name: pearl letters, a champagne hyphen and by-line (the logo's own palette, fixed on this ground in both themes) */
+.ni-word { position: absolute; inset: 0; perspective: 900px; }
+.ni-l, .ni-by { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; overflow: visible; }
+.ni-l path { fill: #F1ECE2; }
+.ni-l.ni-hy path { fill: #E2B965; }
+.ni-by path { fill: #E2B965; }
+.ni-l { will-change: transform, opacity; animation: nqi-fold 360ms var(--ease-critical, cubic-bezier(.22, 1, .5, 1)) calc(700ms + var(--i, 0) * 55ms) both; }   /* motion-ok: the intro splash, a one-time brand moment (Nader 2026-12-02), not UI feedback */
+@keyframes nqi-fold { from { opacity: 0; transform: rotateX(-92deg); } 40% { opacity: 1; } to { opacity: 1; transform: none; } }
+.ni-by { animation: nqi-open 420ms var(--ease-critical, cubic-bezier(.22, 1, .5, 1)) 1000ms both; }   /* motion-ok: a clip reveal, no travel */
+@keyframes nqi-open { from { opacity: 0; clip-path: inset(0 50% 0 50%); } 30% { opacity: 1; } to { opacity: 1; clip-path: inset(-20% -2% -20% -2%); } }
+
+/* hand-over: while the splash waits (html.nq-intro-delay) the header's line logo draws in --nqi-h later, in the same order, same lengths
+   (these repeat the .nq-logo.is-intro rules of interactions.css with the delay added; a skip removes the class and it catches up) */
+html.nq-intro-delay { --nqi-h: 1500ms; }
+html.nq-intro-delay .nq-logo.is-intro .nq-ring { animation: nql-draw 500ms ease-in-out var(--nqi-h) both; }   /* motion-ok: the load animation, once */
+html.nq-intro-delay .nq-logo.is-intro .nq-base { animation: nql-fade 300ms var(--ease-critical) calc(var(--nqi-h) + 120ms) both; }
+html.nq-intro-delay .nq-logo.is-intro .nq-d1 { animation: nql-station 240ms var(--ease-critical) calc(var(--nqi-h) + 225ms) both; }
+html.nq-intro-delay .nq-logo.is-intro .nq-d2 { animation: nql-station 240ms var(--ease-critical) calc(var(--nqi-h) + 355ms) both; }
+html.nq-intro-delay .nq-logo.is-intro .nq-d3 { animation: nql-station 240ms var(--ease-critical) calc(var(--nqi-h) + 480ms) both; }
+html.nq-intro-delay .nq-logo.is-intro .nq-check { animation: nql-draw 300ms var(--ease-critical) calc(var(--nqi-h) + 540ms) both; }
+html.nq-intro-delay .nq-logo.is-intro .nq-l { animation: nql-write 260ms var(--ease-critical) calc(var(--nqi-h) + 720ms + var(--i, 0) * 45ms) both; }
+html.nq-intro-delay .nq-logo.is-intro .nq-by { animation: nql-fade 300ms var(--ease-critical) calc(var(--nqi-h) + 880ms) both; }
+
+/* skipped: a quick fade, then the script removes it */
+html.nq-intro-on .nq-intro.is-skip { animation: nqi-skip 140ms var(--ease-fade, ease-out) both; }
+@keyframes nqi-skip { to { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html.nq-intro-on .nq-intro { animation: nqi-still 760ms linear both; }   /* motion-ok: the intro splash, a one-time brand moment (Nader 2026-12-02), not UI feedback */
+  html.nq-intro-on .nq-intro.is-skip { animation: nqi-skip 140ms linear both; }   /* motion-ok: the intro splash, a one-time brand moment (Nader 2026-12-02), not UI feedback */
+  .nq-intro :is(.ni-ground, .ni-halo, .ni-fly, .ni-lock, .ni-slide, .ni-eye, .ni-b, .ni-pupil, .ni-glint, .ni-l, .ni-by) { animation: none; }
+  .ni-halo { opacity: .8; }
+  .ni-glint { display: none; }
+  html.nq-intro-delay { --nqi-h: 0ms; }
+}
+@keyframes nqi-still { 0% { opacity: 0; } 18%, 76% { opacity: 1; } 100% { opacity: 0; } }

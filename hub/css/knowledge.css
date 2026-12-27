@@ -1,0 +1,42 @@
+/* Settings › «:book: الدروس» › «:brain: المعرفة» (js/components/knowledge.js). Tokens only; logical properties; reuses the lessons chips and filter chips. */
+.kn { display: grid; gap: var(--sp-4); min-inline-size: 0; margin-block-start: var(--sp-3); }
+.kn[hidden] { display: none; }
+.kn__tabs { margin-block-start: var(--sp-3); }
+.kn__sub { margin: 0; }
+.kn__bar { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: end; min-inline-size: 0; }
+.kn__bar .field { flex: 0 1 18rem; min-inline-size: 0; }
+.kn__bar .input { inline-size: 100%; min-inline-size: 0; }
+.kn__row { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; min-inline-size: 0; }
+.kn__body { display: grid; gap: var(--sp-5); min-inline-size: 0; }
+.kn__note { margin: 0; padding: var(--sp-4); border: 1px dashed var(--border-strong); border-radius: var(--r-lg); color: var(--muted); }
+.kn-topic { display: grid; gap: var(--sp-3); min-inline-size: 0; }
+.kn-topic__h { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); align-items: baseline; margin: 0; overflow-wrap: anywhere; }
+.kn-topic__n { color: var(--muted); font: 400 1rem/1.3 var(--font-ui); font-variant-numeric: tabular-nums lining-nums; }
+.kn-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-3); min-inline-size: 0; }
+.kn-card { display: grid; gap: var(--sp-3); min-inline-size: 0; padding: var(--sp-4); border: var(--outline-subtle, 1px solid var(--border)); border-radius: var(--r-lg); background: var(--surface); box-shadow: var(--shadow-1, none); }
+.kn-card--draft { border-color: var(--st-waiting); box-shadow: inset 4px 0 0 var(--st-waiting), var(--shadow-1, none); }
+.kn-card--active { box-shadow: inset 4px 0 0 var(--st-fixed), var(--shadow-1, none); }
+.kn-card--retired { box-shadow: inset 4px 0 0 var(--border-strong), var(--shadow-1, none); }
+:dir(rtl) .kn-card--draft { box-shadow: inset -4px 0 0 var(--st-waiting), var(--shadow-1, none); }
+:dir(rtl) .kn-card--active { box-shadow: inset -4px 0 0 var(--st-fixed), var(--shadow-1, none); }
+:dir(rtl) .kn-card--retired { box-shadow: inset -4px 0 0 var(--border-strong), var(--shadow-1, none); }
+.kn-card__head { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; }
+.kn-card__state { font: 600 1rem/1.3 var(--font-ui); }
+.kn-card__stmt { margin: 0; font: 600 var(--fs-head)/1.6 var(--font-read); overflow-wrap: anywhere; }
+.kn-card__stmt bdi { display: block; text-align: start; }
+.kn-card--retired .kn-card__stmt { color: var(--muted); }
+.kn-card__twin, .kn-card__need { margin: 0; overflow-wrap: anywhere; }
+.kn-chip--stale { border-color: var(--st-blocked); background: var(--st-blocked-soft); color: var(--st-blocked-ink); }
+.kn-chip--stale .les-chip__k { color: inherit; }
+.kn-srcs { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-2); }
+.kn-src { display: grid; gap: var(--sp-1); padding: var(--sp-3); border: 1px solid var(--border); border-radius: var(--r-md); background: var(--raised); min-inline-size: 0; }
+.kn-src__rule { margin: 0; overflow-wrap: anywhere; }
+.kn-src__meta { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-3); align-items: center; color: var(--muted); font-variant-numeric: tabular-nums lining-nums; }
+.kn-acts { gap: var(--sp-2); }
+.kn-edit { display: grid; gap: var(--sp-3); min-inline-size: 0; }
+.kn-edit textarea { inline-size: 100%; resize: vertical; font: inherit; }
+.fchip.kn-f, .btn.kn-act, .btn.kn-src-b, .btn.kn-distill, .kn-proj, .kn-tab { min-block-size: var(--hit); }
+
+.les-pane { display: grid; gap: var(--sp-3); min-inline-size: 0; }
+.les-pane[hidden] { display: none; }
+.kn__bar[hidden] { display: none; }

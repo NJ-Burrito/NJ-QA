@@ -1,0 +1,52 @@
+{
+  "v": 1,
+  "id": "document",
+  "type": "document",
+  "label": {
+    "ar": "وثيقة (SRS / دليل)",
+    "en": "Document (SRS / manual)"
+  },
+  "emoji": "📄",
+  "item": "check",
+  "verdicts": [
+    "pass",
+    "fail",
+    "blocked",
+    "cannot-test",
+    "not-run"
+  ],
+  "pass_verdicts": [
+    "pass"
+  ],
+  "fail_verdicts": [
+    "fail"
+  ],
+  "crew": {
+    "leader": "opus",
+    "tester": "sonnet",
+    "scavenger": "haiku",
+    "monitor": "haiku"
+  },
+  "extractors": [
+    "doc",
+    "site",
+    "flowable",
+    "text"
+  ],
+  "credential_groups": [
+    "site"
+  ],
+  "guards": [
+    "budget"
+  ],
+  "hierarchy_levels": [
+    "project",
+    "work"
+  ],
+  "browser": "headless",
+  "bible_chapter": 9,
+  "budget_k": 1500,
+  "stop_k": 2000,
+  "file_as": "markdown-issue",
+  "status": "full"
+}

@@ -1,0 +1,53 @@
+/* Settings › بيانات الدخول › «:agent: حساب Claude» (js/components/claude-account.js). Tokens only, logical properties, nothing under 1rem. */
+.ca-card { display: grid; gap: var(--sp-3); min-inline-size: 0; padding: var(--sp-4); margin-block-end: var(--sp-4); background: var(--surface); border: var(--outline-subtle, 1px solid var(--border)); border-radius: var(--r-lg); box-shadow: inset 4px 0 0 var(--pc, var(--border-strong)), var(--shadow-1, none); }
+:dir(rtl) .ca-card { box-shadow: inset -4px 0 0 var(--pc, var(--border-strong)), var(--shadow-1, none); }
+.ca-card[data-state="ok"] { --pc: var(--st-fixed); }
+.ca-card[data-state="not-subscription"], .ca-card[data-state="error"] { --pc: var(--st-blocked); }
+.ca-card[data-state="signed-out"], .ca-card[data-state="missing"] { --pc: var(--st-not-fixed); }
+.ca-card[data-state="waiting"] { --pc: var(--st-running); }
+.ca-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2) var(--sp-3); }
+.ca-head h3 { margin: 0; font: 700 var(--fs-head)/var(--lh-head) var(--font-ui); letter-spacing: var(--tr-head); }
+.ca-chip { display: inline-flex; align-items: center; gap: var(--sp-1); max-inline-size: 100%; color: var(--text); }   /* the border and the emoji carry the colour; the words stay at full contrast (>= 7:1) */
+.ca-body { display: grid; gap: var(--sp-3); min-inline-size: 0; }
+.ca-dl { display: grid; gap: var(--sp-2); margin: 0; }
+.ca-row { display: flex; flex-wrap: wrap; gap: 0 var(--sp-3); align-items: baseline; }
+.ca-row dt { flex: 0 0 9rem; }
+.ca-row dt { color: var(--text); font: 500 1rem/1.5 var(--font-ui); }
+.ca-row dd { flex: 0 1 auto; text-align: start; margin: 0; font: 500 1rem/1.5 var(--font-ui); overflow-wrap: anywhere; min-inline-size: 0; }
+.ca-detail { margin: 0; font: 400 1rem/1.6 var(--font-read); overflow-wrap: anywhere; }
+.ca-detail--warn { padding: var(--sp-3) var(--sp-4); border-radius: var(--r-md); background: var(--st-blocked-soft); border: 1px solid var(--st-blocked); color: var(--text); }
+.ca-card[data-state="signed-out"] .ca-detail--warn, .ca-card[data-state="missing"] .ca-detail--warn { background: var(--st-not-fixed-soft); border-color: var(--st-not-fixed); color: var(--text); }
+.ca-card[data-state="waiting"] .ca-detail--warn { background: var(--st-running-soft); border-color: var(--st-running); color: var(--text); }
+.ca-card[data-state="nobridge"] .ca-detail--warn, .ca-card[data-state="checking"] .ca-detail--warn { background: var(--sunken); border-color: var(--border); color: var(--text); }
+.ca-note, .ca-err { margin: 0; color: var(--text); font-size: 1rem; overflow-wrap: anywhere; }
+.ca-acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.ca-bar { display: inline-flex; align-items: center; min-block-size: 32px; padding: 0 var(--sp-3); border-radius: var(--r-pill); border: 1px solid var(--border-strong); background: var(--sunken); color: var(--text); font: 500 1rem/1.2 var(--font-ui); text-decoration: none; white-space: nowrap; }
+.ca-bar[data-state="ok"] { background: var(--st-fixed-soft); border-color: var(--st-fixed); color: var(--text); }
+.ca-bar[data-state="not-subscription"], .ca-bar[data-state="error"] { background: var(--st-blocked-soft); border-color: var(--st-blocked); color: var(--text); }
+.ca-bar[data-state="signed-out"], .ca-bar[data-state="missing"] { background: var(--st-not-fixed-soft); border-color: var(--st-not-fixed); color: var(--text); }
+.ca-bar:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ================= OCD pass (crew C, 2026-11-15) ================= */
+
+.ca-card[data-state="ok"] { box-shadow: inset 4px 0 0 var(--pc), var(--shadow-1, none), var(--halo-ok, none); }
+.ca-card[data-state="signed-out"], .ca-card[data-state="missing"] { box-shadow: inset 4px 0 0 var(--pc), var(--shadow-1, none), var(--halo-bad, none); }
+.ca-card[data-state="not-subscription"], .ca-card[data-state="error"] { box-shadow: inset 4px 0 0 var(--pc), var(--shadow-1, none), var(--halo-warn, none); }
+:dir(rtl) .ca-card[data-state="ok"] { box-shadow: inset -4px 0 0 var(--pc), var(--shadow-1, none), var(--halo-ok, none); }
+:dir(rtl) .ca-card[data-state="signed-out"], :dir(rtl) .ca-card[data-state="missing"] { box-shadow: inset -4px 0 0 var(--pc), var(--shadow-1, none), var(--halo-bad, none); }
+:dir(rtl) .ca-card[data-state="not-subscription"], :dir(rtl) .ca-card[data-state="error"] { box-shadow: inset -4px 0 0 var(--pc), var(--shadow-1, none), var(--halo-warn, none); }
+.ca-bar { box-shadow: var(--shadow-1, none); }
+
+/* ================= plain-words rework (2026-11-18): the sign-in as one guided step ================= */
+.ca-steps { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); margin: 0; padding: 0; list-style: none; }
+.ca-step { display: inline-flex; align-items: center; gap: var(--sp-2); min-inline-size: 0; color: var(--text); font: 500 1rem/1.4 var(--font-ui); }
+.ca-step__n { flex: none; display: inline-grid; place-items: center; inline-size: 28px; block-size: 28px; border-radius: 50%; border: 1px solid var(--border-strong); background: var(--sunken); font: 700 1rem/1 var(--font-ui); }
+.ca-step[data-on="now"] { font-weight: 700; }
+.ca-step[data-on="now"] .ca-step__n { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
+.ca-step[data-on="done"] .ca-step__n { border-color: var(--st-fixed); background: var(--st-fixed-soft); color: var(--text); }
+.ca-adv { display: grid; gap: var(--sp-2); justify-items: start; }
+.ca-adv__sum { display: inline-flex; align-items: center; gap: var(--sp-1); min-block-size: 36px; padding: 0 var(--sp-2); border-radius: var(--r-md); color: var(--text); font: 500 1rem/1.2 var(--font-ui); cursor: pointer; list-style: none; }
+.ca-adv__sum::-webkit-details-marker { display: none; }
+.ca-adv__sum::after { content: '◂'; }
+:dir(ltr) .ca-adv__sum::after { content: '▸'; }
+.ca-adv[open] > .ca-adv__sum::after { content: '▾'; }
+.ca-adv__sum:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }

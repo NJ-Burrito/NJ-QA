@@ -1,0 +1,32 @@
+/* Profile tab and the header avatar. Tokens from brand/tokens.css only. */
+.avatar { display: inline-grid; place-items: center; flex: none; border-radius: 50%; overflow: hidden; background: var(--raised); border: 1px solid var(--border); }
+.avatar img { inline-size: 100%; block-size: 100%; object-fit: cover; display: block; }
+.avatar--initials { background: var(--accent); color: var(--on-accent); border-color: var(--accent); font-family: var(--font-ui); font-weight: 700; line-height: 1; letter-spacing: 0; }
+
+.me { display: inline-flex; align-items: center; gap: var(--sp-2); min-block-size: var(--hit); border-radius: var(--r-pill);   /* padding and hover plate: css/shell.css (6 px round the 32 px face, concentric) */
+  color: var(--text); text-decoration: none; white-space: nowrap; transition: background-color .16s ease; }
+.me:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.me__name { font-family: var(--font-ui); font-size: var(--fs-body); }
+
+.profile .fields { grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+.field__label { font-weight: 600; }
+.pf-welcome { display: flex; gap: var(--sp-4); align-items: flex-start; background: var(--accent-soft); border-color: var(--border); }
+.pf-welcome__wave { font-size: 2rem; line-height: 1; }
+.pf-welcome h2 { margin: 0 0 var(--sp-2); }
+.pf-preview { display: flex; gap: var(--sp-5); align-items: center; flex-wrap: wrap; }
+.pf-preview__name { font-family: var(--font-display); font-size: var(--fs-head); margin: 0 0 var(--sp-2); }
+.pf-preview__side { display: grid; gap: var(--sp-2); flex: 1 1 16rem; }
+.pf-preview .row, .pf-actions { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; }
+.pf-actions { margin-block-end: var(--sp-5); }
+label.btn { cursor: pointer; }
+label.btn:focus-within { outline: 2px solid var(--focus); outline-offset: 2px; }
+.rv-head__hi { margin: var(--sp-1) 0 0; }
+
+@media (max-width: 1100px) { .me__name { display: none; } }
+@media (prefers-reduced-motion: reduce) { .me { transition: none; } }
+
+/* ================= OCD pass (crew C, 2026-11-15) ================= */
+
+.avatar { box-shadow: var(--shadow-1, none); }
+.me:focus-visible { outline: 2px solid transparent; outline-offset: 0; box-shadow: var(--ring-focus, 0 0 0 2px var(--raised), 0 0 0 4px var(--focus)); }
+.pf-welcome { border: var(--outline-subtle, 1px solid var(--border)); }

@@ -1,0 +1,62 @@
+{
+  "v": 1,
+  "id": "demo-portal",
+  "type": "web",
+  "label": {
+    "ar": "ملاحظات وتذاكر",
+    "en": "Notes and tickets"
+  },
+  "emoji": "🏛️",
+  "item": "note",
+  "verdicts": [
+    "fixed",
+    "not-fixed",
+    "too-new",
+    "not-delivered",
+    "blocked",
+    "dropped",
+    "no-system-change",
+    "cannot-test"
+  ],
+  "pass_verdicts": [
+    "fixed",
+    "no-system-change"
+  ],
+  "fail_verdicts": [
+    "not-fixed"
+  ],
+  "crew": {
+    "leader": "opus",
+    "harvester": "haiku",
+    "tester": "sonnet",
+    "scavenger": "haiku",
+    "monitor": "haiku"
+  },
+  "extractors": [
+    "tickets",
+    "site",
+    "doc",
+    "text"
+  ],
+  "credential_groups": [
+    "site",
+    "api",
+    "jira"
+  ],
+  "guards": [
+    "budget",
+    "tamper-scan"
+  ],
+  "hierarchy_levels": [
+    "project",
+    "directorate",
+    "service",
+    "ticket"
+  ],
+  "browser": "headless",
+  "bible_chapter": 2,
+  "budget_k": 2500,
+  "stop_k": 3000,
+  "file_as": "jira-bug",
+  "status": "full"
+}

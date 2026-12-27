@@ -1,0 +1,21 @@
+{
+ "_what": "The one crew-role list. mcp/lib/verdicts.mjs, guards.py and qa_crew.py read it.",
+ "crew": [
+  "leader",
+  "tester",
+  "scavenger",
+  "harvester",
+  "monitor",
+  "other",
+  "judge",
+  "scribe",
+  "regression",
+  "data",
+  "security",
+  "automator",
+  "maintainer"
+ ],
+ "secret_readers": [
+  "maintainer"
+ ]
+}

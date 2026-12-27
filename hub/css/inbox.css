@@ -1,0 +1,44 @@
+/* «بريد Jira»: its page (#/live/mail) and its section on Live (.jmail). Tokens and logical properties only. */
+.jmail { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); inline-size: 100%; min-block-size: var(--hit); text-align: start; cursor: pointer; color: var(--text); font: 500 var(--fs-body)/1.4 var(--font-ui); }
+.jmail:hover { border-color: var(--accent); }
+.jmail:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.jmail__t { font-weight: 700; }
+.jmail__new { color: var(--accent-ink); font-weight: 700; }
+.jmail__go { margin-inline-start: auto; transform: scaleX(-1); }   /* the layout is RTL in both languages: onward points to the inline end */
+
+/* the two mail cards of Settings › Credentials: the Jira inbox and the daily report (2026-12-11: the daily report's card had no rule,
+   so its fields and Save button sat on the card's border) */
+.inboxset, .dmailset { display: grid; gap: var(--sp-3); padding: var(--sp-4); }
+:is(.inboxset, .dmailset) :is(h3, p) { margin: 0; }
+.dmailset > .fields { grid-template-columns: minmax(0, 1fr); }   /* «CC for every project» spans the card: an address is not cut at half its width */
+/* one project's card: the band takes its colours from the project's theme (set by the script), the rest is here */
+.dmail__project { margin-block: var(--sp-3); border: var(--outline-subtle); border-radius: var(--r-md); }
+.dmail__band { padding: var(--sp-2) var(--sp-3); border-radius: var(--r-md) var(--r-md) 0 0; color: #fff; font-weight: 700; }   /* white on the dark band colours of mail.json */
+.dmail__key { opacity: .75; font-weight: 400; }
+.dmail__body { padding: var(--sp-2) var(--sp-3); }
+
+.ibx { display: grid; gap: var(--sp-3); }
+.ibx p { margin: 0; }
+.ibx__bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); }
+.ibx__title { margin: 0; font: 400 var(--fs-title)/var(--lh-title) var(--font-display); }
+.ibx__bar .btn--accent { margin-inline-start: auto; }
+.ibx .fbar { margin: 0; }
+.ibx__find { display: grid; grid-template-columns: minmax(0, 1fr) 14rem; gap: var(--sp-3); }
+.ibx__cols { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--sp-3); block-size: max(24rem, calc(100vh - 25rem)); }
+.ibx__pane { overflow: auto; min-block-size: 0; }
+.ibx__row { display: grid; gap: var(--sp-1); inline-size: 100%; padding: var(--sp-3); text-align: start; background: transparent; color: var(--text); border: 0; border-block-end: var(--outline-subtle); border-radius: var(--r-md); cursor: pointer; font: 400 var(--fs-body)/1.4 var(--font-ui);
+  content-visibility: auto; contain-intrinsic-size: auto 7rem; }
+.ibx__row:hover { background: var(--hover-bg); }
+.ibx__row[aria-current="true"] { background: var(--accent-soft); }
+.ibx__row:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.ibx__top { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+.ibx__at { margin-inline-start: auto; font-variant-numeric: tabular-nums; }
+.ibx__new { color: var(--accent-ink); font-weight: 700; }
+.ibx__t { overflow-wrap: anywhere; }
+.ibx__row.is-new .ibx__t { font-weight: 700; }
+.ibx__mail { display: grid; gap: var(--sp-3); justify-items: start; }
+.ibx__mail > * { max-inline-size: 100%; overflow-wrap: anywhere; }
+.ibx__mail > .ibx__top { inline-size: 100%; }
+.ibx__h { margin: 0; font: 700 var(--fs-head)/1.4 var(--font-ui); }
+.ibx__text { display: grid; gap: var(--sp-2); inline-size: 100%; }
+@media (max-width: 800px) { .ibx__cols { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); } }

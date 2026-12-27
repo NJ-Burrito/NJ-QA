@@ -1,0 +1,63 @@
+{
+  "v": 1,
+  "id": "generic-web",
+  "type": "web",
+  "types": [
+    "web",
+    "saas"
+  ],
+  "label": {
+    "ar": "موقع / SaaS",
+    "en": "Website / SaaS"
+  },
+  "emoji": "🌐",
+  "item": "case",
+  "verdicts": [
+    "pass",
+    "fail",
+    "blocked",
+    "cannot-test",
+    "not-run"
+  ],
+  "pass_verdicts": [
+    "pass"
+  ],
+  "fail_verdicts": [
+    "fail"
+  ],
+  "crew": {
+    "leader": "opus",
+    "harvester": "haiku",
+    "tester": "sonnet",
+    "scavenger": "haiku",
+    "monitor": "haiku"
+  },
+  "extractors": [
+    "site",
+    "code",
+    "doc",
+    "tickets",
+    "text"
+  ],
+  "credential_groups": [
+    "site",
+    "api"
+  ],
+  "guards": [
+    "budget",
+    "tamper-scan"
+  ],
+  "hierarchy_levels": [
+    "project",
+    "work"
+  ],
+  "browser": "headless",
+  "bible_chapter": [
+    2,
+    3
+  ],
+  "budget_k": 2000,
+  "stop_k": 2500,
+  "file_as": "markdown-issue",
+  "status": "full"
+}

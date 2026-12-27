@@ -1,0 +1,8 @@
+{
+  "file": "brand/sounds/logo-press.ogg",
+  "chosen": "Nader 2026-12-03: a press on the header logo must sound different from the intro; one soft harp note (D4), -25 LUFS, 0.95 s",
+  "source": "VSCO-2 Community Edition: Strings/Harp/KSHarp_D4_mf.wav (Versilian Studios / sgossner)",
+  "url": "https://github.com/sgossner/VSCO-2-CE/blob/master/Strings/Harp/KSHarp_D4_mf.wav",
+  "licence": "CC0 1.0 (repo LICENSE)",
+  "build": "Desktop/NJ-QA-logo-sfx-sources/press/build_press.py (harp.wav -> ogg vorbis q6)"
+}

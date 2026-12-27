@@ -1,0 +1,63 @@
+/* Settings › Credentials › sets of any type: the editor and the preview sheet (hub/js/tabs/settings-sets.js).
+   Tokens from brand/tokens.css, cards and fields from base.css / layout.css; the only glass lens here is the single-choice seg (mode, sort) that css/shell.css already draws.
+   NJ-Font only: values use the UI face (no monospace family is shipped); direction follows the text (dir=auto) except addresses, numbers and secrets (ltr). */
+.cs-bar .seg { grid-auto-columns: auto; }
+.cs-bar .seg__o, .cs-pv-bar .seg__o { white-space: nowrap; padding-inline: var(--sp-4); min-inline-size: 10.5rem; }   /* a label never breaks into a word per line */
+.cs-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3); margin-block: var(--sp-3) var(--sp-2); }
+.cs-addbar { gap: var(--sp-2); }
+.cs-grow { flex: 1 1 auto; }
+.cs-free, .cs-free .groups { margin-block-start: var(--sp-3); }
+.cs-empty { display: grid; gap: var(--sp-2); padding: var(--sp-5); margin-block-start: var(--sp-3); }
+.cs-ico { display: inline-flex; color: var(--accent-ink, var(--text)); }
+.cs-set > summary { flex-wrap: wrap; }
+.cs-set > summary .muted { font: 400 1rem/1.3 var(--font-ui); }
+.cs-head { display: grid; gap: var(--sp-4); grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); align-items: start; }
+.cs-type { margin: 0; min-block-size: var(--field-h); display: flex; align-items: center; font: 600 1rem/1.3 var(--font-ui); }
+.cs-entry { display: grid; gap: var(--sp-3); }
+.cs-rows { display: grid; gap: var(--sp-3); }
+.cs-row { display: grid; gap: var(--sp-3); grid-template-columns: minmax(10rem, 1fr) minmax(8rem, 11rem) minmax(14rem, 2fr) auto; align-items: start; padding-block: var(--sp-2); border-block-end: 1px dashed var(--border); }
+.cs-row > .btn { align-self: end; }
+.cs-val { display: grid; gap: var(--sp-1); min-inline-size: 0; }
+.cs-val--file { grid-auto-flow: row; justify-items: start; gap: var(--sp-2); }
+.cs-fileinfo { overflow-wrap: anywhere; }
+.cs-thumb { max-inline-size: 12rem; max-block-size: 9rem; border-radius: var(--r-md); border: var(--outline-subtle, 1px solid var(--border)); background: var(--surface); object-fit: contain; }
+.cs-notes { min-block-size: 4.5rem; padding-block: var(--sp-2); resize: vertical; line-height: 1.5; }
+.cs-addrow { flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+.cs-addrow .input { inline-size: auto; flex: 1 1 12rem; }
+.cs-removed { flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); }
+
+/* preview */
+.cs-pv { display: grid; gap: var(--sp-3); margin-block-start: var(--sp-3); }
+.cs-pv[hidden] { display: none; }
+.cs-pv h3 { margin: 0; font: 700 var(--fs-title)/1.25 var(--font-display); }
+.cs-pv-bar { display: grid; gap: var(--sp-3) var(--sp-4); grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); align-items: end; padding: var(--sp-3) var(--sp-4); border: var(--outline-subtle, 1px solid var(--border)); border-radius: var(--r-lg); background: var(--surface); }
+.cs-pv-bar .cs-pv-sort { grid-column: 1 / -1; }
+.cs-pv-bar .seg { max-inline-size: 100%; }
+.field label.switch { display: inline-flex; flex: none; }   /* brand/interactions.css makes every `.field label` inline-block, which would collapse the switch track */
+.cs-head .field > .row, .cs-pv-bar .field > .row { flex-wrap: nowrap; align-items: center; }
+.cs-pv-q { grid-column: span 2; }
+.cs-pv-list { display: grid; gap: var(--sp-3); }
+.cs-pv-project { margin: var(--sp-4) 0 0; font: 700 var(--fs-head)/1.3 var(--font-display); padding-block-end: var(--sp-1); border-block-end: 2px solid var(--border); }
+.cs-pv-cat { display: grid; gap: var(--sp-2); }
+.cs-pv-type { margin: var(--sp-2) 0 0; display: flex; align-items: center; gap: var(--sp-2); font: 700 1rem/1.3 var(--font-ui); }
+.cs-pv-sets { display: grid; gap: var(--sp-2); }
+.cs-pv-changed { margin-inline-start: auto; font: 400 1rem/1.3 var(--font-ui); }
+.cs-pv-set > summary .cs-pv-changed + .chev { margin-inline-start: var(--sp-3); }
+.cs-pv-entry { display: grid; gap: var(--sp-2); }
+.cs-pv-rows { display: grid; gap: 0; }
+.cs-pv-row { display: grid; gap: var(--sp-3); grid-template-columns: minmax(9rem, 14rem) 1fr; align-items: center; padding-block: var(--sp-2); border-block-end: 1px dashed var(--border); }
+.cs-pv-row:last-child { border-block-end: 0; }
+.cs-pv-label { font: 600 1rem/1.35 var(--font-ui); overflow-wrap: anywhere; }
+.cs-pv-val { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); min-inline-size: 0; }
+.cs-pv-val .field__ctl { inline-size: min(100%, 24rem); }
+.cs-code { font: 500 1rem/1.4 var(--font-ui); overflow-wrap: anywhere; unicode-bidi: plaintext; }
+.cs-pre { margin: 0; padding: var(--sp-2) var(--sp-3); border-radius: var(--r-md); background: var(--tint-neutral, var(--surface)); font: 400 1rem/1.5 var(--font-ui); white-space: pre-wrap; overflow-wrap: anywhere; unicode-bidi: plaintext; }
+.cs-pv-notes { margin-block-end: var(--sp-2); }
+
+@media (max-width: 900px) {
+  .cs-row { grid-template-columns: 1fr 1fr; }
+  .cs-row .cs-value { grid-column: 1 / -1; }
+  .cs-pv-q { grid-column: auto; }
+  .cs-pv-row { grid-template-columns: 1fr; }
+}
+@media print { #cred-preview, #cred-free { display: none !important; } }

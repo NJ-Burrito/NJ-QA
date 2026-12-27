@@ -1,0 +1,36 @@
+{
+ "v": 1,
+ "note": "Agents that never run in a normal crew run. Each runs only for a work whose on-demand switch is ON (<work>/ondemand.json, default OFF): `nj_qa.py ondemand --set on`, the work card button, or MCP set_on_demand. lease-start refuses a role that is OFF.",
+ "roles": {
+  "security": {
+   "agent": "nj-qa-security",
+   "name": "Awn",
+   "name_ar": "عون",
+   "emoji": "🛡️",
+   "label_en": "Security pass on demand",
+   "label_ar": "فحص أمني عند الطلب",
+   "why_en": "A passive security look at the test service (headers, cookies, TLS, exposed files). It touches the network, so it runs only when asked.",
+   "why_ar": "نظرة أمنية سلبية على خدمة بيئة الاختبار (الترويسات، الكوكيز، TLS، الملفات المكشوفة). تلمس الشبكة، فلا تعمل إلا عند الطلب."
+  },
+  "regression": {
+   "agent": "nj-qa-regression",
+   "name": "Hafiz",
+   "name_ar": "حافظ",
+   "emoji": "🔁",
+   "label_en": "Regression re-run on demand",
+   "label_ar": "إعادة اختبار الانحدار عند الطلب",
+   "why_en": "Re-runs the notes the previous review left open on the new build. The route testers already re-test open notes on every run, so this second pass is only worth its cost when asked.",
+   "why_ar": "يعيد تشغيل الملاحظات التي تركتها المراجعة السابقة مفتوحة على الإصدار الجديد. مختبرو المسارات يعيدون اختبار المفتوح أصلاً في كل تشغيل، فهذا المرور الثاني لا يستحق كلفته إلا عند الطلب."
+  },
+  "automator": {
+   "agent": "nj-qa-automator",
+   "name": "Sani",
+   "name_ar": "صانع",
+   "emoji": "🤖",
+   "label_en": "Automation package on demand",
+   "label_ar": "بناء حزمة الأتمتة عند الطلب",
+   "why_en": "Writes a Playwright project for your site inside the run folder and proves it there. It costs long agent leases, so it runs only when asked.",
+   "why_ar": "يكتب مشروع Playwright لموقعك داخل مجلد التشغيل ويثبته هناك. يكلّف فترات عمل طويلة، فلا يعمل إلا عند الطلب."
+  }
+ }
+}

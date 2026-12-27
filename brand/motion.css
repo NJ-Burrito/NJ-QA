@@ -1,0 +1,189 @@
+/* NJ-QA motion. Everything moves with transform and opacity only (compositor, no layout, no paint),
+   every state change is a CSS transition (it retargets from the live value, so it is interruptible),
+   and every loop is <= 3 s. Springs come from tools/springs.py (exact step response sampled into linear(),
+   cubic-bezier fits as the fallback). Hover changes colour, never geometry (QA Wrap rule); a press may move 1 step.
+   Needs tokens.css. Direction-aware: html[dir=rtl] flips every horizontal move. */
+
+:root {
+  /* ---- ONE duration scale, picked by the size of the thing and how far it travels (a spring has no duration; these are its
+        settle times). Every UI value is <= 300 ms except a quantity changing and the decorative one-shots (marked in brand/motion.md).
+        Closing is always quicker than opening (about half), so a dismissed thing gets out of the way. ---- */
+  --dur-press: 90ms;      /* pointer-down feedback: respond at once */
+  --dur-hover: 120ms;     /* colour on hover / focus, no travel (tab labels, chips, rows) */
+  --dur-exit: 120ms;      /* anything leaving: toast, dialog, drawer, panel */
+  --dur-fast: 140ms;      /* small reveal: opacity, a fold body, a tab panel's arrival */
+  --dur-base: 180ms;      /* small move: tab indicator, pill swap, chevron, press release */
+  --dur-slow: 240ms;      /* a surface arriving: segmented thumb, toast, dialog, drawer, card enter */
+  --dur-gauge: 480ms;     /* a quantity changing deserves to be watched (the one value over 300) */
+  --dur-sheen: 300ms;     /* the primary button's one hover sweep */
+  --dur-live: 1600ms;     /* one live pulse */
+  --dur-theme: 280ms;     /* no View Transitions: colours ease this long during a theme switch (core/motion.js removes the class a little later) */
+  --dur-wait: 400ms;      /* a wait still running after this shows it is alive (busy glyph, placeholder rows) */
+  --stagger: 20ms;        /* card-enter offset per item; the index stops at 7, so a list waits at most 140 ms */
+
+  /* ---- distance scale (px): in-place text 4, small reveal 8, a panel's slide 12. Enter carries it, exit halves it. ---- */
+  --dist-1: 4px;
+  --dist-2: 8px;
+  --dist-3: 12px;
+
+  /* ---- press scale by size: the bigger the thing, the smaller the squash (never below .92) ---- */
+  --press-chip: .96;      /* chips, tabs, small pills */
+  --press-ctl: .97;       /* buttons, segments */
+  --press-row: .99;       /* wide rows and cards */
+
+  /* ---- easings. critical = zeta 1.0 (no overshoot, the default); gentle = zeta 0.8 (4% overshoot, only after a
+        gesture that carried momentum); bounce = zeta 0.65 (13%, one celebration at most). Fallbacks first. ---- */
+  --ease-critical: cubic-bezier(.22, 1, .5, 1);
+  --ease-seg: cubic-bezier(.2, .8, .2, 1);   /* the segmented control's thumb and labels */
+  --ease-gentle: cubic-bezier(.22, 1.11, .38, 1.1);
+  --ease-bounce: cubic-bezier(.3, 1.5, .48, 1.12);
+  --ease-in: cubic-bezier(.4, 0, 1, 1);          /* exits: leave quickly, never linger */
+  --ease-fade: ease-out;                          /* opacity and colour fades: slow out, never linear (L6) */
+  --ease-linear: var(--ease-fade);                /* legacy name, same curve; real `linear` is for spinners and progress only */
+
+  --dir: 1;            /* -1 in RTL */
+  --tab-dir: 1;        /* set by the hub: 1 = moving forward through the tabs, -1 = back */
+  --shift: var(--dist-3);   /* horizontal travel of a panel; 0 under reduced motion */
+  --rise: var(--dist-2);    /* vertical travel of a card or toast; 0 under reduced motion */
+}
+[dir="rtl"] { --dir: -1; }
+
+@supports (transition-behavior: allow-discrete) {   /* a browser that has linear() springs (Chromium 117+, Safari 17.4+, Firefox 129+); older ones keep the bezier fallbacks above */
+  :root {
+    --ease-critical: linear(0, 0.043 1%, 0.116 2.7%, 0.203 5%, 0.296 7.8%, 0.387 10.8%, 0.475 14.2%, 0.557 17.9%, 0.63 21.9%, 0.695 26.2%, 0.752 30.6%, 0.8 35.4%, 0.84 40.3%, 0.874 45.4%, 0.901 50.8%, 0.924 56.3%, 0.941 62%, 0.955 67.9%, 0.966 74%, 0.975 80.3%, 0.981 86.7%, 0.986 93.3%, 1);
+    --ease-gentle: linear(0, 0.049 1%, 0.134 2.7%, 0.238 5%, 0.351 7.8%, 0.465 10.8%, 0.576 14.2%, 0.679 17.9%, 0.769 21.9%, 0.847 26.2%, 0.91 30.6%, 0.958 35.4%, 0.994 40.3%, 1.018 45.4%, 1.032 50.8%, 1.038 56.3%, 1.039 62%, 1.037 67.9%, 1.032 74%, 1.026 80.3%, 1.02 86.7%, 1.015 93.3%, 1);
+    --ease-bounce: linear(0, 0.047 1%, 0.13 2.7%, 0.235 5%, 0.353 7.8%, 0.477 10.8%, 0.601 14.2%, 0.72 17.9%, 0.828 21.9%, 0.922 26.2%, 0.999 30.6%, 1.058 35.4%, 1.098 40.3%, 1.122 45.4%, 1.131 50.8%, 1.128 56.3%, 1.116 62%, 1.098 67.9%, 1.078 74%, 1.058 80.3%, 1.039 86.7%, 1.023 93.3%, 1);
+  }
+}
+
+/* ===== 1. Tab switch ===================================================
+   The indicator is one bar moved by transform; the hub sets --tab-x (px from the inline start) and --tab-w
+   (the tab's width in px, the bar is 1px wide so scaleX = width). The panels cross-fade and slide 12px
+   in the direction of travel. Because both are transitions, clicking a third tab mid-flight retargets from
+   wherever they are. */
+.tabs { position: relative; display: flex; }
+.tab-indicator {
+  position: absolute; inset-block: 0; inset-inline-start: 0; inline-size: calc(var(--tab-w, 0) * 1px);
+  transform: translateX(calc(var(--tab-x, 0) * 1px * var(--dir)));   /* the glass lens under the selected tab (hub/css/shell.css): its real width, moved by this one transform */
+  transition: transform var(--dur-base) var(--ease-critical);
+}
+
+.panels { display: grid; }
+.panel { grid-area: 1 / 1; min-inline-size: 0; }
+.panel:not(.is-active) {
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transform: translateX(calc(var(--shift) * var(--dir) * var(--tab-dir) * -1));
+  transition: opacity var(--dur-exit) var(--ease-in), transform var(--dur-exit) var(--ease-in), visibility 0s var(--ease-fade) var(--dur-exit);
+}
+.panel.is-active {
+  opacity: 1; visibility: visible; transform: none;
+  transition: opacity var(--dur-fast) var(--ease-critical), transform var(--dur-base) var(--ease-critical);
+}
+@starting-style { .panel.is-active { opacity: 0; transform: translateX(calc(var(--shift) * var(--dir) * var(--tab-dir))); } }
+
+/* ===== 2. Card enter ==================================================
+   One shot when a card first appears. --i is its index; the stagger stops at 7 so a long list never waits. */
+@keyframes card-in { from { opacity: 0; transform: translateY(var(--rise)) scale(.985); } to { opacity: 1; transform: none; } }
+.card-enter { animation: card-in var(--dur-slow) var(--ease-critical) both; animation-delay: calc(min(var(--i, 0), 7) * var(--stagger)); }
+
+/* ===== 3. Status change ===============================================
+   The hub toggles .is-changed (remove, reflow, add) and sets --pill-prev to the OLD soft colour. The old
+   colour sits on ::before and fades out (no abrupt brightness jump), the icon and word rise in, and one ring
+   expands from the pill and fades. */
+.pill { position: relative; isolation: isolate; display: inline-flex; align-items: center; gap: var(--sp-2); }
+.pill::before, .pill::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; }
+.pill::before { background: var(--pill-prev, transparent); opacity: 0; z-index: -1; }
+.pill::after { border: 2px solid var(--pill-c, currentColor); opacity: 0; }
+@keyframes pill-swap { from { opacity: 0; transform: translateY(var(--dist-1)) scale(.92); } to { opacity: 1; transform: none; } }
+@keyframes pill-bg { from { opacity: 1; } to { opacity: 0; } }
+@keyframes pill-ring { from { opacity: .5; transform: scale(1); } to { opacity: 0; transform: scale(1.18); } }
+.pill.is-changed::before { animation: pill-bg var(--dur-slow) var(--ease-critical) both; }
+.pill.is-changed::after { animation: pill-ring var(--dur-sheen) var(--ease-critical) 1 both; }   /* the secondary flourish: smaller and later than the swap */
+.pill.is-changed .pill__ico { animation: pill-swap var(--dur-base) var(--ease-gentle) both; }
+.pill.is-changed .pill__word { animation: pill-swap var(--dur-base) var(--ease-critical) 30ms both; }   /* 30 ms behind the icon: one thing at a time */
+
+/* ===== 4. Gauge fill ==================================================
+   A gauge is a bar: scaleX of a full-width fill. The hub sets --v (0..1). Numbers beside it use tabular figures
+   and are NOT animated (a counting number is jitter); the bar carries the motion. */
+.gauge { position: relative; block-size: 10px; border-radius: var(--r-pill); background: var(--sunken); overflow: hidden; }
+.gauge__fill {
+  position: absolute; inset: 0; background: var(--gauge-c, var(--accent)); transform-origin: 0 50%;
+  transform: scaleX(var(--v, 0)); transition: transform var(--dur-gauge) var(--ease-critical);
+}
+[dir="rtl"] .gauge__fill { transform-origin: 100% 50%; }
+.num { font-variant-numeric: tabular-nums lining-nums; }
+
+/* ===== 5. Icon hover / press ==========================================
+   Hover: a tint fades in behind the icon and the ink changes. Nothing moves. Press (pointer-down, not click):
+   the glyph steps to .92 in 90 ms, and on release it returns with a gentle spring, because the press was an action. */
+.icon-btn { position: relative; display: inline-grid; place-items: center; inline-size: var(--hit); block-size: var(--hit);
+  color: var(--muted); background: none; border: 0; border-radius: var(--r-lg); cursor: pointer; transition: color var(--dur-hover) var(--ease-fade); }
+.icon-btn::before { content: ""; position: absolute; inset: 4px; border-radius: var(--r-md); background: var(--accent-soft); opacity: 0; transition: opacity var(--dur-hover) var(--ease-fade); }
+.icon-btn__glyph { position: relative; transition: transform var(--dur-base) var(--ease-gentle); }
+.icon-btn:hover { color: var(--accent-ink); }
+.icon-btn:hover::before { opacity: 1; }
+.icon-btn:active .icon-btn__glyph { transform: scale(.92); transition: transform var(--dur-press) var(--ease-critical); }
+:where(a, button, [role="tab"], [tabindex]):focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: var(--r-sm); }
+
+/* ===== 6. Live pulse (running agents) =================================
+   One ring leaves the halo every 1.6 s and fades; a small dot breathes. Only agents that are running pulse.
+   The hub sets html[data-paused] while the window is hidden, so nothing runs unseen. */
+.agent-live { position: relative; --live-c: var(--ag, var(--accent)); }
+.agent-live::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--live-c); opacity: 0; pointer-events: none;
+  animation: live-pulse var(--dur-live) ease-out infinite; }
+@keyframes live-pulse { 0% { opacity: .5; transform: scale(1); } 100% { opacity: 0; transform: scale(1.22); } }
+:root[data-paused] *, :root[data-paused] *::before, :root[data-paused] *::after { animation-play-state: paused !important; }
+
+/* ===== 7. Toast =======================================================
+   Rises 8px and fades in (240 ms); leaves in 120 ms, half as long, dropping 4px. The hub removes it after
+   5 s, and pauses that timer while it is hovered or focused. role="status", never steals focus. */
+.toast { position: fixed; inset-inline-end: var(--sp-5); inset-block-end: var(--sp-5); max-inline-size: min(28rem, calc(100vw - 2 * var(--sp-5)));
+  opacity: 0; transform: translateY(var(--rise)); pointer-events: none; }
+.toast.is-in { opacity: 1; transform: none; pointer-events: auto;
+  transition: opacity var(--dur-fast) var(--ease-fade), transform var(--dur-slow) var(--ease-critical); }
+.toast.is-out { opacity: 0; transform: translateY(calc(var(--rise) * .5));
+  transition: opacity var(--dur-exit) var(--ease-in), transform var(--dur-exit) var(--ease-in); }
+
+/* ===== Theme switch ====================================================
+   One page cross-fade (View Transitions) around a light/dark change; see swapTheme in hub/js/core/motion.js. */
+/* 2026-11-15: the switch is ONE cross-fade of the page (hub/js/core/motion.js swapTheme, View Transitions); per-element colour
+   transitions are off during it so every word changes in the same frame. The segmented thumb still glides. */
+html.theme-switching *, html.theme-switching *::before, html.theme-switching *::after { transition: none !important; }
+html.theme-switching .seg__thumb { transition: transform var(--dur-slow) var(--ease-critical) !important; }
+/* 2026-12-07: smooth, not instant. The old page stays whole underneath; only the new page arrives on top of it, so there is no dip
+   to the background and no half-themed frame. Theme: a circle grows from the pressed button (clip-path, 420 ms, started in motion.js) while
+   the new page also fades up, which softens the edge. Language: the new page fades in. Only compositor-friendly properties
+   (clip-path, opacity). Presses reach the live page through the snapshot, so a second press can interrupt (L24). */
+::view-transition { pointer-events: none; }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+:root[data-vt="fade"]::view-transition-new(root) { animation: vt-fade 240ms var(--ease-fade) both; }
+:root[data-vt="reveal"]::view-transition-new(root) { animation: vt-fade 260ms var(--ease-fade) both; }   /* the circle itself is a Web Animation (motion.js: it needs the button's position) */
+@keyframes vt-fade { from { opacity: 0; } }
+/* no View Transitions (an old engine): colours ease for --dur-theme during the switch, then the class is removed (motion.js) */
+@media (prefers-reduced-motion: no-preference) {
+  html.theme-fade, html.theme-fade *, html.theme-fade *::before, html.theme-fade *::after {
+    transition: color var(--dur-theme) var(--ease-fade), background-color var(--dur-theme) var(--ease-fade), border-color var(--dur-theme) var(--ease-fade), fill var(--dur-theme) var(--ease-fade) !important; }
+}
+@media (prefers-reduced-motion: reduce) { ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; } }
+
+/* ===== Reduced motion: gentler, not absent ============================
+   Slides, scales, springs and loops go; short fades stay because they explain what changed. A running agent keeps
+   a STATIC ring so "running" is still visible without motion. */
+@media (prefers-reduced-motion: reduce) {
+  :root { --shift: 0px; --rise: 0px; --dist-1: 0px; --dist-2: 0px; --dist-3: 0px; --press-chip: 1; --press-ctl: 1; --press-row: 1;
+    --dur-press: 0ms; --dur-base: 140ms; --dur-slow: 160ms; --dur-gauge: 160ms; --dur-sheen: 0ms; --stagger: 0ms; }
+  .tab-indicator { transition: none; }
+  .panel:not(.is-active), .panel.is-active { transform: none; }
+  @starting-style { .panel.is-active { transform: none; } }
+  .card-enter { animation-name: fade-in; animation-delay: 0ms; }
+  .pill.is-changed::before { animation-duration: var(--dur-fast); }
+  @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+  .pill.is-changed::after { animation: none; }
+  .pill.is-changed .pill__ico, .pill.is-changed .pill__word { animation-name: fade-in; animation-delay: 0ms; }
+  .gauge__fill { transition-property: opacity; }
+  .icon-btn:active .icon-btn__glyph { transform: none; }
+  .icon-btn__glyph { transition: none; }
+  .agent-live::after { animation: none; opacity: .35; }
+  .toast, .toast.is-out { transform: none; }
+  html.theme-fade, html.theme-fade * { transition: none !important; }
+}

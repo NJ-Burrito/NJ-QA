@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "language": "ar",
+  "theme": "system",
+  "notify": true,
+  "sound": { "dnd": true },
+  "budget_k": 3000,
+  "stop_k": 4000
+}

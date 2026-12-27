@@ -1,0 +1,1 @@
+monaco-editor 0.52.2 (npm), min/ build without the nls.* language packs; unmodified
