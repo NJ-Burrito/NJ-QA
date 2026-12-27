@@ -15,7 +15,7 @@
   fit(); addEventListener('resize', fit);
   function load() { if (!fr.src) fr.src = fr.dataset.src + '&theme=' + (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'); }
   new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { o.disconnect(); load(); } }, { rootMargin: '300px' }).observe(stage);
-  $('.skip').addEventListener('click', function () { fr.contentWindow.postMessage({ njqa: 'seek', t: 86 }, '*'); });
+  $('.skip').addEventListener('click', function () { stage.scrollIntoView({ block: 'start', behavior: still ? 'auto' : 'smooth' }); fr.contentWindow.postMessage({ njqa: 'seek', t: 86 }, '*'); });
   var d = $('.screen'), full = d.querySelector('video');
   $('.film').addEventListener('click', function () { d.showModal(); full.currentTime = 0; play(full); });
   d.querySelector('button').addEventListener('click', function () { d.close(); });
