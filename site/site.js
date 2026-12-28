@@ -34,3 +34,11 @@
   d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
   d.addEventListener('close', function () { full.pause(); });
 })();
+
+/* the header: it knows which part of the page is on screen, and when the opening has gone by */
+(function () {
+  const root = document.documentElement, links = [...document.querySelectorAll('.nav .sec')], parts = links.map((a) => document.querySelector(a.getAttribute('href')));
+  let due = false;
+  const look = () => { due = false; root.classList.toggle('past', scrollY > 60); let at = -1; parts.forEach((p, i) => { const r = p && p.getBoundingClientRect(); if (r && r.top < innerHeight * .45 && r.bottom > innerHeight * .25) at = i; }); links.forEach((a, i) => { if (i === at) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }); };
+  addEventListener('scroll', () => { if (!due) { due = true; requestAnimationFrame(look); } }, { passive: true }); addEventListener('resize', look); look();
+})();
