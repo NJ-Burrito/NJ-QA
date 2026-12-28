@@ -9,6 +9,7 @@ export const readVersion = (home = roots().home, fallback = '0.0.0') => {
   try { return fs.readFileSync(path.join(home, 'VERSION'), 'utf8').trim() || fallback; } catch { return fallback; }
 };
 export const toolVersion = (home = roots().home) => readVersion(home);
+export const cmpVersion = (a, b) => { const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number); for (let i = 0; i < 3; i++) { const d = (x[i] || 0) - (y[i] || 0); if (d) return Math.sign(d); } return 0; };
 
 /** The bridge's own code (newest mtime of mcp/*.mjs and mcp/lib/*): a bridge whose code changed under it hands over (a
  *  bridge started before an install kept serving the old ops for hours, because VERSION alone can't tell old code from new). */

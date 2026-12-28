@@ -3,7 +3,7 @@
 (function (w) {
   'use strict';
   var N = (w.NJQA = w.NJQA || {});
-  N.version = '2.0.58';   /* stamped from VERSION by tools/stamp-hub.mjs */
+  N.version = '2.0.59';   /* stamped from VERSION by tools/stamp-hub.mjs */
   N.contract = 1;
   N.t0 = w.performance && performance.now ? performance.now() : 0;
 
@@ -16,7 +16,7 @@
     del: function (k) { try { w.localStorage.removeItem(k); } catch (e) { /* ignore */ } }
   };
 
-  var DEFAULTS = { lang: 'ar', theme: 'system', notify: true, tray: true };
+  var DEFAULTS = { lang: 'ar', theme: 'system', notify: true, tray: true, updates: true };
   function stamp() { var d = new Date(), p = function (n, w) { n = String(n); while (n.length < (w || 2)) n = '0' + n; return n; };
     return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + 'T' + p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds()) + '.' + p(d.getMilliseconds(), 3); }
   var listeners = [];
@@ -27,6 +27,7 @@
                theme: /^(light|dark)$/.test(s.theme) ? s.theme : 'system',
                notify: s.notify === false ? false : true,
                tray: s.tray === false ? false : true,   /* minimize to the tray (NJ-QA.exe reads DATA/settings.local.json "tray") */
+               updates: s.updates === false ? false : true,   /* look for a newer version on GitHub when the hub opens */
                updated: typeof s.updated === 'string' ? s.updated : '' };
     },
     /* `updated` is stamped on every change (local ISO, like decisions): the copy in DATA/settings.local.json and this machine's copy

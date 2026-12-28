@@ -14,6 +14,7 @@ import { ensureNjqaMcp } from './wb-ext.mjs';
 import { dataState, assignData, readAssigned, assignFolder, unassignFolder, confineOut } from './folders.mjs';
 import { saveProfile, getSettings, setSettings, getBudget, setBudgetLimit, effectiveBudget, LANGS, THEMES } from './userdata.mjs';
 import { updateInspect, updateApply, updateStatus, updateScan } from './updater.mjs';
+import { updateCheck } from './update-online.mjs';
 import { exportVersion, exportStatus, exportReveal, shareNotes } from './exporter.mjs';
 import { listing as credListing, allAccounts, saveGroup, groupKeys, layers, redact, projectOf, projectList, editProjects } from './creds.mjs';
 import { freeOp, setsOfProject } from './creds-sets.mjs';
@@ -158,7 +159,7 @@ async function bridgeStatus(a = {}) {
 
 export function hubTools() {
   const settingsProps = {
-    lang: S({ enum: LANGS }), theme: S({ enum: THEMES }), notify: { type: 'boolean' }, browser: S(),
+    lang: S({ enum: LANGS }), theme: S({ enum: THEMES }), notify: { type: 'boolean' }, updates: { type: 'boolean', description: 'look for a newer version on GitHub when the hub opens' }, browser: S(),
     sound: { type: 'object', description: 'on, volume 0-100, dnd, types {type:bool}, quiet {on, from HH:MM, to HH:MM}, crew {on, replace, members {name:bool}}' },
     inbox: { type: 'object', description: 'where Jira emails are read from: source outlook_classic|off, jira_sender (the address Jira sends from), me (your Jira display name)' },
   };
@@ -196,8 +197,10 @@ export function hubTools() {
       inputSchema: { type: 'object', properties: {} }, handler: () => paths() },
     { name: 'update_inspect', description: 'Look inside an update package (a folder, .zip or .7z) and say what it is: from/to version, older|same|newer, how many files change, are added, are removed. Changes nothing. Errors: not-found, not-package, damaged, unsafe, no-7z.',
       inputSchema: { type: 'object', required: ['path'], properties: { path: S() } }, handler: (a) => updateInspect(a) },
-    { name: 'update_apply', description: 'Install an update package. Needs confirm:true (explicit consent); an older package also needs allow_downgrade:true. Verifies every hash, backs up, swaps only the tool\'s own files, runs setup, rolls back on any failure; personal data is never touched. Runs as a job: read update_status, or pass wait:true to get the final result. `setup` (full|lite|none) is for tests on a copy of the tool.',
-      inputSchema: { type: 'object', required: ['path'], properties: { path: S(), confirm: { type: 'boolean' }, allow_downgrade: { type: 'boolean' }, wait: { type: 'boolean' }, timeout_s: { type: 'integer', minimum: 5 }, setup: S({ enum: ['full', 'lite', 'none'] }) } }, handler: (a) => updateApply(a) },
+    { name: 'update_check', description: 'Is a newer NJ-QA released on GitHub? {state: newer|latest|none|no_access|offline|off|source, current, latest, notes}. Changes nothing. Asks GitHub at most every 6 hours unless force:true. Install it with update_apply {latest:true, confirm:true}, only after the person agreed.',
+      inputSchema: { type: 'object', properties: { force: { type: 'boolean' } } }, handler: (a) => updateCheck(a) },
+    { name: 'update_apply', description: 'Install an update package: path (on this computer) or latest:true (the newest GitHub release). Needs confirm:true (explicit consent); an older package also needs allow_downgrade:true. Verifies every hash, backs up, swaps only the tool\'s own files, runs setup, rolls back on any failure; personal data is never touched. Runs as a job: read update_status, or pass wait:true to get the final result. `setup` (full|lite|none) is for tests on a copy of the tool.',
+      inputSchema: { type: 'object', properties: { path: S(), latest: { type: 'boolean' }, confirm: { type: 'boolean' }, allow_downgrade: { type: 'boolean' }, wait: { type: 'boolean' }, timeout_s: { type: 'integer', minimum: 5 }, setup: S({ enum: ['full', 'lite', 'none'] }) } }, handler: (a) => updateApply(a) },
     { name: 'update_status', description: 'Progress and result of the last update: {state: idle|starting|verifying|backing-up|swapping|setup|checking|done|failed, pct, from, to, message [ar, en], ok, code, log, running}. The hub card shows the same file.',
       inputSchema: { type: 'object', properties: {} }, handler: () => updateStatus() },
     { name: 'update_folder', description: 'The updates folder the hub watches for NJ-QA-x.y.z.zip|.7z: with path assigns it, with clear:true stops watching; always returns the folder and the newest package newer than this build.',

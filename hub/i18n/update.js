@@ -3,7 +3,12 @@
   'use strict';
   N.i18n.add({
     ar: {
-      'upd.title': 'تحديث الأداة', 'upd.sub': 'ثبّت نسخة أحدث من NJ-QA أرسلها لك نادر.',
+      'upd.title': 'تحديث الأداة', 'upd.sub': 'ثبّت أحدث نسخة من GitHub بضغطة، أو من ملف أُرسل إليك.',
+      'upd.check': 'ابحث عن تحديث', 'upd.checking': 'يبحث في GitHub…', 'upd.now': 'حدّث الآن', 'upd.news': 'ما الجديد', 'upd.auto': 'ابحث عن نسخة أحدث تلقائياً عند فتح NJ-QA',
+      'upd.auto.desc': 'يسأل GitHub عن رقم آخر نسخة كل ست ساعات على الأكثر. لا يُرسل شيئاً عنك أو عن عملك، ولا يثبّت شيئاً دون ضغطتك.',
+      'upd.online.newer': 'صدرت النسخة {v}.', 'upd.online.latest': 'أنت على أحدث نسخة.', 'upd.online.none': 'لا توجد نسخة جاهزة للتثبيت على GitHub الآن.', 'upd.online.offline': 'تعذّر الوصول إلى GitHub. تحقق من الإنترنت ثم أعد المحاولة.',
+      'upd.online.no_access': 'هذه النسخة تُحدَّث من مستودع خاص، وحساب GitHub على هذا الجهاز لا يصل إليه. نفّذ gh auth login بحساب له صلاحية، أو اختر ملف التحديث.', 'upd.online.source': 'هذا مجلد المصدر، ويُحدَّث بأمر git pull.',
+      'upd.step.downloading': 'تنزيل التحديث',
       'upd.current': 'النسخة عندك:', 'upd.choose': 'اختر ملف التحديث',
       'upd.safe': 'التحديث يغيّر ملفات الأداة فقط. عملك وقراراتك وإعداداتك وكلمات المرور تبقى كما هي، وتُحفظ نسخة من الأداة الحالية فتعود إليها تلقائياً إن لم ينجح.',
       'upd.ready': 'التحديث {v} جاهز للتثبيت.', 'upd.install': 'ثبّت الآن',
@@ -21,7 +26,12 @@
       'upd.counts': 'تتغيّر {c} ملفاً، وتُضاف {a}، ويُزال {r}.', 'upd.install.older': 'ارجع إلى هذه النسخة الأقدم', 'upd.choose.other': 'اختر ملفاً آخر'
     },
     en: {
-      'upd.title': 'Update NJ-QA', 'upd.sub': 'Install a newer copy of NJ-QA that the owner sent you.',
+      'upd.title': 'Update NJ-QA', 'upd.sub': 'Install the newest version from GitHub with one click, or from a file someone sent you.',
+      'upd.check': 'Check for updates', 'upd.checking': 'Asking GitHub…', 'upd.now': 'Update now', 'upd.news': 'What is new', 'upd.auto': 'Look for a newer version when NJ-QA opens',
+      'upd.auto.desc': 'Asks GitHub for the latest version number, at most every six hours. It sends nothing about you or your work, and installs nothing until you press the button.',
+      'upd.online.newer': 'Version {v} is out.', 'upd.online.latest': 'You have the newest version.', 'upd.online.none': 'GitHub has no version ready to install right now.', 'upd.online.offline': 'GitHub could not be reached. Check the internet connection and try again.',
+      'upd.online.no_access': 'This edition updates from a private repository that the GitHub account on this computer cannot open. Run gh auth login with an account that can, or choose the update file.', 'upd.online.source': 'This is the source folder. git pull updates it.',
+      'upd.step.downloading': 'Downloading the update',
       'upd.current': 'Your version:', 'upd.choose': 'Choose update file',
       'upd.safe': 'An update changes only the tool\'s own files. Your work, decisions, settings and passwords stay as they are, and a copy of the current tool is kept so it goes back by itself if anything fails.',
       'upd.ready': 'Update {v} is ready to install.', 'upd.install': 'Install now',

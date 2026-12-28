@@ -2,6 +2,9 @@
 (function (N) {
   'use strict';
   N.shareNotes = [
+    { v: '2.0.59', date: '2026-12-28',
+      ar: ['نسخة جديدة من NJ-QA: ‏2.0.59', '', 'يخبرك NJ-QA حين تصدر نسخة أحدث، ويثبّتها بزر واحد من GitHub.', 'إن لم ينجح التحديث يعود وحده إلى نسختك.'].join('\n'),
+      en: ['New NJ-QA version: 2.0.59', '', 'NJ-QA tells you when a newer version is out and installs it from GitHub with one button.', 'If an update fails it goes back to your version by itself.'].join('\n') },
     { v: '2.0.58', date: '2026-12-27',
       ar: ['نسخة NJ-QA العامة الأولى: ‏2.0.58', '', 'فريق من 14 يفحص ما قيل إنه أُصلح، ومع كل حكم صورة.', 'القرار لك قبل إرسال أي شيء.'].join('\n'),
       en: ['First public NJ-QA: 2.0.58', '', 'A crew of 14 checks what was called fixed, with a picture for every verdict.', 'You decide before anything is sent.'].join('\n') }

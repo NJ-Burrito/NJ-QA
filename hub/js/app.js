@@ -157,6 +157,8 @@
     if (N.bridge.downFor() && bs === 'wait') { clearTimeout(banners.t); banners.t = setTimeout(banners, N.bridge.grace + 100 - N.bridge.downFor()); }
     if (N.live.state.reload) items.push({ id: 'reload', text: N.t('banner.reload'), btn: N.t('banner.reloadBtn'), act: 'reload' });
     if (N.live.state.outdated) items.push({ id: 'update', text: N.t('banner.update'), btn: null });
+    var rel = N.update && N.update.offer();   /* a newer version on GitHub (js/components/update-card.js) */
+    if (rel) items.push({ id: 'release', text: N.t('banner.release', { v: rel }), btn: N.t('banner.releaseBtn'), act: 'release', later: N.t('banner.later') });
     /* the bridge is NJ-QA's own helper process (reads and writes the folders, holds the folder picker); without it live data still
        updates, and saving to files waits: one line says so, once the first attempt has failed */
     if (bs === 'down') items.push({ id: 'bridge', text: N.t('banner.bridgeDown'), btn: N.t('banner.retry'), act: 'bridge' });
@@ -166,11 +168,12 @@
       return h('div', { class: 'banner', role: 'status', data: { id: it.id } }, h('p', null, it.text),
         it.btn ? h('button', { class: 'btn', type: 'button', on: { click: function () {
           /* reload: decisions already sit in the localStorage journal (written at once, flushed to the file later), so nothing is lost */
-          if (it.act === 'reload') location.reload(); else if (it.act === 'bridge') N.bridge.retryNow(); else if (it.act === 'flush') N.journal.flush(); else N.router.go('settings');
-        } } }, it.btn) : null);
+          if (it.act === 'reload') location.reload(); else if (it.act === 'bridge') N.bridge.retryNow(); else if (it.act === 'flush') N.journal.flush(); else if (it.act === 'release') N.router.go('settings/update'); else N.router.go('settings');
+        } } }, it.btn) : null,
+        it.later ? h('button', { class: 'btn', type: 'button', on: { click: function () { N.update.later(); } } }, it.later) : null);
     });
   }
-  N.fsa.on(banners); N.bridge.onState(banners); N.journal.on(banners); N.live.onState(function () { banners(); updateFooter(); });
+  N.fsa.on(banners); N.bridge.onState(banners); N.journal.on(banners); N.live.onState(function () { banners(); updateFooter(); }); if (N.update) N.update.on(banners);
 
   /* ---------- language ---------- */
   N.i18n.onChange(function () {

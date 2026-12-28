@@ -26,6 +26,7 @@ import { createPicker } from './lib/picker.mjs';
 import { fsRead, fsWrite, fsList, fsMkdir, dataState, assignData, assignFolder, unassignFolder, readAssigned } from './lib/folders.mjs';
 import { saveProfile, readProfile, getSettings, setSettings, getBudget, setBudgetLimit } from './lib/userdata.mjs';
 import { updateInspect, updateApply, updateStatus, updateScan, statusFile } from './lib/updater.mjs';
+import { updateCheck } from './lib/update-online.mjs';
 import { exportVersion, exportStatus, exportPlan, exportReveal, exportStatusFile } from './lib/exporter.mjs';
 import { refreshFolderIcons, resetFolderIcons } from './lib/firstrun.mjs';
 import { toolVersion, codeStamp } from './lib/version.mjs';
@@ -186,6 +187,7 @@ export async function startBridge({ idleMs = 120000, graceMs = 0, log = () => {}
     'icons.apply': () => refreshFolderIcons(),   // Settings → «📁 أيقونات المجلدات» · «تطبيق الأيقونات» (same function as the MCP tool folder_icons_apply)
     'icons.reset': () => resetFolderIcons(),   // … · «استعادة الافتراضي» (same function as the MCP tool folder_icons_reset)
     'service.ack': (a) => ackGuard({ run: a.run, key: a.key, guard: a.guard, note: a.note, by: a.by || 'Nader (hub)' }),
+    'update.check': (a) => updateCheck({ force: a.force === true }),
     'update.inspect': (a) => updateInspect(a),
     'update.apply': (a) => updateApply(a),
     'update.status': () => updateStatus(),

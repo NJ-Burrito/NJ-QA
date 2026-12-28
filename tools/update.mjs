@@ -1,6 +1,7 @@
 // NJ-QA updater: replaces the tool's core files from a package (folder, .zip or .7z) and nothing else (docs/UPDATING.md).
 //   node tools/update.mjs inspect <package>                   what it is and what would change (JSON), changes nothing
 //   node tools/update.mjs apply <package> --yes [--allow-downgrade] [--setup full|lite|none] [--home <folder>] [--status <file>] [--job <id>]
+//     <package> may be the word `latest`: the newest GitHub release is downloaded and checked first (mcp/lib/update-online.mjs).
 //     --yes is the consent: without it nothing is changed and the plan comes back (code confirm_required). --status: progress as JSON
 //     (state, step, pct, from, to, message, ok, code), rewritten at every step; the hub's update card and the update_status MCP tool read it.
 //     No dialog anywhere: the hub card, the MCP tools (update_inspect / update_apply) and tools/update.ps1 all end here.
@@ -21,7 +22,8 @@ import { fileURLToPath } from 'node:url';
 
 import { homeFromEnv } from '../mcp/lib/roots.mjs';
 import { roots } from '../mcp/lib/paths.mjs';
-import { readVersion as readVer } from '../mcp/lib/version.mjs';
+import { readVersion as readVer, cmpVersion } from '../mcp/lib/version.mjs';
+import { downloadLatest } from '../mcp/lib/update-online.mjs';
 import { samePath as same, isoOfMs, sendToRecycleBin } from '../mcp/lib/util.mjs';
 import { writeProgress } from '../mcp/lib/job.mjs';
 const SELF_HOME = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -58,11 +60,10 @@ const log = (m) => { if (LOG) try { fs.mkdirSync(path.dirname(LOG), { recursive:
 
 // progress: one JSON file, rewritten (tmp + rename) at every step
 let STATUS = null, JOB = '', STARTED = '';
-const PCT = { starting: 2, verifying: 10, 'backing-up': 30, swapping: 50, setup: 62, checking: 94, done: 100 };
+const PCT = { starting: 2, downloading: 3, verifying: 10, 'backing-up': 30, swapping: 50, setup: 62, checking: 94, done: 100 };
 const prog = (state, extra = {}) => writeProgress(STATUS, { job: JOB, started: STARTED, pcts: PCT }, state, extra);
 
 // ---------------------------------------------------------------- versions, hashes, manifest
-export const cmpVersion = (a, b) => { const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number); for (let i = 0; i < 3; i++) { const d = (x[i] || 0) - (y[i] || 0); if (d) return Math.sign(d); } return 0; };
 const sha = (f) => crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex');
 const readVersion = (dir) => readVer(dir, null);
 
@@ -282,7 +283,10 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
           message: ['التحديث يحتاج تأكيداً صريحاً: أعد الأمر مع ‎--yes‎.', 'The update needs your consent: run it again with --yes.'] };
       } else {
         prog('starting', { source: src });
-        res = apply(src, { home, allowDowngrade: rest.includes('--allow-downgrade'), setup: opt('--setup') || process.env.NJQA_UPDATE_SETUP || 'full' });
+        const online = src === 'latest';
+        const pkg = online ? await downloadLatest({ onProgress: (p, to) => prog('downloading', { to, pct: 3 + Math.floor(p * 0.07) }) }) : src;
+        try { res = apply(pkg, { home, allowDowngrade: !online && rest.includes('--allow-downgrade'), setup: opt('--setup') || process.env.NJQA_UPDATE_SETUP || 'full' }); }
+        finally { if (online) fs.rmSync(pkg, { force: true }); }
         prog(res.ok ? 'done' : 'failed', { ok: res.ok, code: res.code, message: res.message, backup: res.backup || null, log: res.log || LOG, from: res.from, to: res.to, changed: res.changed, added: res.added, removed: res.removed, rolled_back: !!res.rolled_back, pct: res.ok ? 100 : undefined });
       }
     }
@@ -290,8 +294,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   } catch (e) {
     const code = e instanceof UpdateError ? e.code : 'failed';
     if (!(e instanceof UpdateError)) log(`error: ${e.stack || e}`);
-    res = { ok: false, code, message: say(code, { ...(e.p || {}), log: LOG || '' }) };
-    if (cmd === 'apply') prog('failed', { ok: false, code, message: res.message });
+    res = { ok: false, code: e.code || code, message: e.message_ar ? [e.message_ar, e.message] : say(code, { ...(e.p || {}), log: LOG || '' }) };
+    if (cmd === 'apply') prog('failed', { ok: false, code: res.code, message: res.message });
   }
   process.stdout.write(JSON.stringify(res) + '\n');
   process.exitCode = res.ok ? 0 : 1;   // no process.exit after work: Node 24 on Windows can hang in its exit handler (uv_thread_join), and setup, pack and update wait on this process

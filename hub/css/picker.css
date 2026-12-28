@@ -46,6 +46,7 @@ dialog.sheet.picker[open] { display: flex; }
 .upd-ready { display: grid; gap: var(--sp-2); padding: var(--sp-3) var(--sp-4); margin-block-start: var(--sp-3); border: 1px solid var(--border); border-radius: var(--r-lg); background: var(--surface); }
 .upd-failed, .upd-bad { border-color: var(--st-not-fixed); }
 .upd-done { border-color: var(--st-fixed); }
+.upd-notes { white-space: pre-line; max-block-size: 16rem; overflow: auto; }
 @media (prefers-reduced-motion: reduce) { .upd-bar__fill { transition: none; } }
 /* Export › share-ready release notes (export-card.js paintShare) */
 .exp-share__text { inline-size: 100%; resize: vertical; padding: var(--sp-3); border: 1px solid var(--border); border-radius: var(--r-md, 8px); background: var(--bg); color: var(--text); font: inherit; line-height: 1.7; white-space: pre-wrap; }

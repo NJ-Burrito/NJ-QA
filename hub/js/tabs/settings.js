@@ -176,7 +176,7 @@
     var p = N.prefs.get();
     return N.fsa.update('settings.local.json', function (o) {
       if (o.updated && String(p.updated || '') < String(o.updated)) return o;   /* the file is newer (another window, set_settings): pullSettings applies it here */
-      o.v = 1; o.notify = p.notify; o.tray = p.tray; o.lang = p.lang; o.theme = p.theme; if (p.updated) o.updated = p.updated;
+      o.v = 1; o.notify = p.notify; o.tray = p.tray; o.updates = p.updates; o.lang = p.lang; o.theme = p.theme; if (p.updated) o.updated = p.updated;
     }).then(function () { return true; }, function () { return false; });
   }
   /* The newest `updated` wins, this machine's copy or the file's (an MCP set_settings writes the file): a newer file is applied through
@@ -191,6 +191,7 @@
       if (/^(light|dark|system)$/.test(o.theme) && o.theme !== p.theme) N.motion.setTheme(o.theme);
       if (typeof o.notify === 'boolean' && o.notify !== p.notify) N.prefs.set({ notify: o.notify });
       if (typeof o.tray === 'boolean' && o.tray !== p.tray) N.prefs.set({ tray: o.tray });
+      if (typeof o.updates === 'boolean' && o.updates !== p.updates) N.prefs.set({ updates: o.updates });
       N.prefs.restamp(o.updated);
       return { ok: true, applied: true };
     }, function () { return { ok: false }; });

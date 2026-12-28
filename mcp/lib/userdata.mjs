@@ -44,7 +44,7 @@ export function readSettings() {
 export function getSettings() {
   const o = readSettings(), s = o.sound && typeof o.sound === 'object' ? o.sound : {};
   return {
-    lang: LANGS.includes(o.lang) ? o.lang : 'ar', theme: THEMES.includes(o.theme) ? o.theme : 'system', notify: o.notify !== false, tray: o.tray !== false,
+    lang: LANGS.includes(o.lang) ? o.lang : 'ar', theme: THEMES.includes(o.theme) ? o.theme : 'system', notify: o.notify !== false, tray: o.tray !== false, updates: o.updates !== false,
     browser: typeof o.browser === 'string' ? o.browser : null,
     sound: {
       on: s.on !== false, volume: Number.isFinite(+s.volume) && s.volume !== '' && s.volume != null ? Math.max(0, Math.min(100, Math.round(+s.volume))) : 100,
@@ -64,6 +64,7 @@ export function setSettings(patch = {}) {
   if (patch.theme !== undefined && !THEMES.includes(patch.theme)) bad('theme must be light, dark or system');
   if (patch.notify !== undefined && typeof patch.notify !== 'boolean') bad('notify must be true or false');
   if (patch.tray !== undefined && typeof patch.tray !== 'boolean') bad('tray must be true or false');
+  if (patch.updates !== undefined && typeof patch.updates !== 'boolean') bad('updates must be true or false');
   if (patch.browser !== undefined && !/^[a-z][a-z0-9_-]{0,30}$/.test(String(patch.browser))) bad('browser must be a browser id like chrome');
   const sp = patch.sound;
   if (sp !== undefined) {
@@ -82,7 +83,7 @@ export function setSettings(patch = {}) {
   fsUpdateJson({ rel: SETTINGS }, (o) => {
     o.v = 1;
     if (ib) { o.inbox = { ...o.inbox }; for (const k of ['source', 'jira_sender', 'me']) if (ib[k] !== undefined) o.inbox[k] = clip(ib[k], 120); }
-    for (const k of ['lang', 'theme', 'notify', 'tray']) if (patch[k] !== undefined) o[k] = patch[k];
+    for (const k of ['lang', 'theme', 'notify', 'tray', 'updates']) if (patch[k] !== undefined) o[k] = patch[k];
     if (patch.browser !== undefined) o.browser = String(patch.browser);
     if (sp) {
       const s = (o.sound && typeof o.sound === 'object') ? o.sound : {};

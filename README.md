@@ -43,6 +43,7 @@ You need Windows 10 or 11 and your own Claude Code account. The app opens in Ara
 
 - Test only what you own or may test.
 - There is no NJ-QA server. Your runs stay in `NJ-QA-data` in your user folder. The agents run through your own Claude Code account.
+- **Updates:** NJ-QA asks GitHub for the latest version number when it opens and tells you when there is a newer one. **Settings → Update NJ-QA → Update now** installs it, and puts the old version back if anything fails. It sends nothing about you, and one switch turns it off.
 - This is the public edition. The client work it grew up on is not in it, so Sani writes a plain Playwright project for your site.
 
 <details><summary>For developers</summary>

@@ -9,8 +9,9 @@ import { readJson } from './util.mjs';
 import { runDetachedJob, isEnded, writeStarting } from './job.mjs';
 import { NjqaError, say } from './messages.mjs';
 import { readAssigned } from './folders.mjs';
-import { toolVersion } from './version.mjs';
-import { inspect as inspectPackage, cmpVersion } from '../../tools/update.mjs';
+import { toolVersion, cmpVersion } from './version.mjs';
+import { updateCheck } from './update-online.mjs';
+import { inspect as inspectPackage } from '../../tools/update.mjs';
 
 const PKG = /^NJ-QA-(\d+\.\d+\.\d+)\.(zip|7z)$/i;
 export const statusFile = () => path.join(roots().local, 'update-status.json');
@@ -54,10 +55,16 @@ const UPDATE_MSG = {
   'extract-failed': ['تعذّر فتح ملف التحديث. اطلب نسخة جديدة منه.', 'The update file could not be opened. Ask for a fresh copy.'],
 };
 
-/** Start the update as a detached job. confirm:true is required; an older package also needs allow_downgrade:true. wait:true returns the final status. */
-export async function updateApply({ path: src, confirm, allow_downgrade = false, setup, wait = false, timeout_s = 900 } = {}) {
+/** Start the update as a detached job. confirm:true is required; an older package also needs allow_downgrade:true. wait:true returns the final status.
+ *  latest:true installs the newest GitHub release instead of a package on this computer (the job downloads it). */
+export async function updateApply({ path: src, latest = false, confirm, allow_downgrade = false, setup, wait = false, timeout_s = 900 } = {}) {
   if (confirm !== true) throw new NjqaError('confirm_required');
-  const plan = updateInspect({ path: src });
+  let plan;
+  if (latest === true) {
+    const c = await updateCheck({ force: true });
+    if (c.state !== 'newer') throw new NjqaError(`update_${c.state}`);
+    plan = { from: c.current, to: c.latest, source: 'latest' };
+  } else plan = updateInspect({ path: src });
   if (plan.needs_allow_downgrade && allow_downgrade !== true) throw new NjqaError('downgrade_refused');
   if (updateStatus().running) throw new NjqaError('update_running');
   const R = roots(), job = `u${Date.now().toString(36)}`;
