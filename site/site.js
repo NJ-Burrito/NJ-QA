@@ -9,6 +9,18 @@
     films.forEach(function (v) { io.observe(v); });
     document.querySelectorAll('.crew li').forEach(function (li) { li.addEventListener('pointerenter', function () { var v = li.querySelector('video'); v.currentTime = 0; play(v); }); });
   }
+  /* the opening: the wall and the eye are made from the crew below, so the names and rooms have one source */
+  var crew = [].map.call(document.querySelectorAll('.crew li'), function (li) { var v = li.querySelector('video'); return { src: v.getAttribute('src'), poster: v.poster, name: li.querySelector('h3').textContent, job: li.querySelector('p').textContent }; });
+  var look = $('.look'), lid = $('.lid'), wall = $('.wall'), who = $('.who'), at = 4, seenHero = true;
+  var cells = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 4].map(function (n) { var c = document.createElement('i'); c.style.backgroundImage = 'url("' + crew[n].poster + '")'; wall.appendChild(c); return c; });
+  ['ring', 'rim', 'see'].forEach(function (k) { var e = document.createElement('div'); e.className = k; lid.appendChild(e); });
+  var see = document.createElement('video'); see.muted = true; see.loop = true; see.playsInline = true; see.setAttribute('playsinline', ''); lid.lastChild.appendChild(see); look.classList.add('on');
+  function open(n) { at = n; var c = crew[n]; see.poster = c.poster; see.src = c.src; if (!still) play(see); who.firstChild.textContent = c.name; who.lastChild.textContent = c.job; cells.forEach(function (x, i) { x.classList.toggle('on', i === n); }); }
+  open(at);
+  if (!still) {
+    new IntersectionObserver(function (es) { seenHero = es[0].isIntersecting; if (seenHero) play(see); else see.pause(); }).observe(look);
+    setInterval(function () { if (!seenHero || document.hidden) return; lid.classList.add('shut'); setTimeout(function () { open((at + 5) % 14); setTimeout(function () { lid.classList.remove('shut'); }, 90); }, 140); }, 3600);
+  }
   /* the app needs room: on a small screen it is drawn at its smallest good width and scaled to fit */
   var stage = $('.stage'), fr = stage.querySelector('iframe'), MIN = 1024;
   function fit() { var w = stage.clientWidth, h = stage.clientHeight, k = Math.min(1, w / MIN); if (w < 700) k = Math.min(1, w / 460); fr.style.width = w / k + 'px'; fr.style.height = h / k + 'px'; fr.style.transform = 'scale(' + k + ')'; }
