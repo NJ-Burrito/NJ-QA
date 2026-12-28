@@ -46,11 +46,13 @@ export function readRelease(j, current) {
   return { state: 'newer', latest: m[1], notes, asset: { id: a.id, size: a.size, sha256: sha[1].toLowerCase() } };
 }
 
-/** {state: newer|latest|none|no_access|offline|off|source, current, latest?, notes?, asset?, checked?}. Without `force` it honours the switch in Settings and
+/** The developer's folder: it asks GitHub like any other, but `git pull` updates it, because an install would write over uncommitted work. */
+export const isSource = (home = roots().home) => exists(path.join(home, '.git'));
+
+/** {state: newer|latest|none|no_access|offline|off, current, latest?, notes?, asset?, checked?}. Without `force` it honours the switch in Settings and
  *  asks GitHub at most every 6 hours (10 minutes after a failure). Never throws: a check that fails is a state. */
 export async function updateCheck({ force = false } = {}) {
   const R = roots(), current = toolVersion(R.home), src = source();
-  if (exists(path.join(R.home, '.git'))) return { state: 'source', current };   // the developer's folder: git updates it, and an install would write over uncommitted work
   if (!src || !/^[\w.-]+\/[\w.-]+$/.test(src.repo || '')) return { state: 'none', current };
   if (!force && (process.env.NJQA_NO_UPDATE_CHECK || !getSettings().updates)) return { state: 'off', current };
   const c = readJson(cacheFile(), null), age = c ? Date.now() - c.checked : NaN;

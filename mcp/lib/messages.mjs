@@ -31,7 +31,6 @@ const M = {
   update_none: ['لا توجد نسخة جاهزة للتثبيت على GitHub الآن.', 'GitHub has no version ready to install right now.'],
   update_offline: ['تعذّر الوصول إلى GitHub. تحقق من الإنترنت ثم أعد المحاولة.', 'GitHub could not be reached. Check the internet connection and try again.'],
   update_no_access: ['هذه النسخة تُحدَّث من مستودع خاص، وحساب GitHub على هذا الجهاز لا يصل إليه. نفّذ gh auth login بحساب له صلاحية، أو اختر ملف التحديث.', 'This edition updates from a private repository that the GitHub account on this computer cannot open. Run gh auth login with an account that can, or choose the update file.'],
-  update_source: ['هذا مجلد المصدر، ويُحدَّث بأمر git pull.', 'This is the source folder. git pull updates it.'],
   update_download: ['لم يكتمل تنزيل التحديث، فلم يتغيّر شيء: {detail}', 'The update could not be downloaded, so nothing changed: {detail}'],
   update_running: ['يجري تحديث الآن. انتظر حتى ينتهي.', 'An update is already running. Wait until it finishes.'],
   export_confirm: ['التصدير يحتاج تأكيداً صريحاً (confirm: true).', 'The export needs an explicit confirmation (confirm: true).'],

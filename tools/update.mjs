@@ -23,7 +23,7 @@ import { fileURLToPath } from 'node:url';
 import { homeFromEnv } from '../mcp/lib/roots.mjs';
 import { roots } from '../mcp/lib/paths.mjs';
 import { readVersion as readVer, cmpVersion } from '../mcp/lib/version.mjs';
-import { downloadLatest } from '../mcp/lib/update-online.mjs';
+import { downloadLatest, updateCheck, isSource } from '../mcp/lib/update-online.mjs';
 import { samePath as same, isoOfMs, sendToRecycleBin } from '../mcp/lib/util.mjs';
 import { writeProgress } from '../mcp/lib/job.mjs';
 const SELF_HOME = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -45,6 +45,7 @@ const MSG = {
   'failed': ['لم ينجح التحديث، فأُعيدت الأداة كما كانت ({from}). عملك لم يُمسّ. أرسل لنادر الملف: {log}', 'The update did not work, so NJ-QA was put back as it was ({from}). Your work was not touched. Send Nader this file: {log}'],
   'rollback-failed': ['لم ينجح التحديث ولم تكتمل الإعادة. عملك لم يُمسّ. النسخة السابقة محفوظة في: {backup}', 'The update failed and putting it back did not finish. Your work was not touched. The previous copy is saved in: {backup}'],
   'ok': ['تم التحديث إلى {to}. عملك وإعداداتك كما هي.', 'Updated to {to}. Your work and settings are as they were.'],
+  'pull': ['لم يستطع git جلب النسخة الجديدة، فلم يتغيّر شيء. السبب: {why}', 'git could not bring the new version in, so nothing changed. Reason: {why}'],
   'same': ['أنت على هذا الإصدار ({to}) أصلاً. لم يتغيّر شيء.', 'You already have this version ({to}). Nothing changed.'],
 };
 const say = (code, p = {}) => MSG[code].map((t) => t.replace(/\{(\w+)\}/g, (_, k) => p[k] ?? ''));
@@ -256,6 +257,22 @@ export function rollback(R, plan, backup, setup = 'full') {
   return ok;
 }
 
+/** The source folder: a fast-forward pull, then setup. git refuses by itself when a local change or commit is in the way, and then nothing has changed. */
+async function pullSource(R, setup) {
+  LOG = path.join(R.local, 'logs', 'update.log');
+  const from = readVersion(R.home), c = await updateCheck({ force: true });
+  if (c.state !== 'newer') return { ok: true, code: 'same', from, to: from, log: LOG, message: say('same', { to: from }) };
+  prog('swapping', { from, to: c.latest });
+  const g = spawnSync('git', ['-C', R.home, 'pull', '--ff-only'], { encoding: 'utf8', windowsHide: true, env: { ...process.env, GIT_TERMINAL_PROMPT: '0' } });
+  log(`git pull --ff-only: exit ${g.status}\n${g.stdout || ''}${g.stderr || ''}`);
+  const to = readVersion(R.home), fail = (why) => ({ ok: false, code: 'pull', from, to: c.latest, log: LOG, message: say('pull', { why }) });
+  if (g.status !== 0) return fail((g.stderr || String(g.error || '')).trim().split('\n').filter((l) => !/^(From|hint:)|->/.test(l.trim())).slice(0, 2).join(' ').slice(0, 200));
+  if (cmpVersion(to, c.latest) < 0) return fail(`main is still ${to}`);
+  prog('setup');
+  const s = runSetup(R.home, setup); log(`setup (${setup}): ${s.ok ? 'ok' : 'FAILED'}\n${s.out || ''}`);
+  return { ok: s.ok, code: s.ok ? 'ok' : 'failed', from, to, log: LOG, message: s.ok ? say('ok', { to }) : [`وصلت النسخة ${to}، لكن تجهيزها لم يكتمل. شغّل setup.cmd. السجل: ${LOG}`, `Version ${to} is here, but setting it up did not finish. Run setup.cmd. Log: ${LOG}`] };
+}
+
 // ---------------------------------------------------------------- CLI
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const [cmd, src, ...rest] = process.argv.slice(2);
@@ -284,9 +301,12 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
       } else {
         prog('starting', { source: src });
         const online = src === 'latest';
+        if (online && isSource(rootsOf(home).home)) { res = await pullSource(rootsOf(home), opt('--setup') || process.env.NJQA_UPDATE_SETUP || 'full'); }
+        else {
         const pkg = online ? await downloadLatest({ onProgress: (p, to) => prog('downloading', { to, pct: 3 + Math.floor(p * 0.07) }) }) : src;
         try { res = apply(pkg, { home, allowDowngrade: !online && rest.includes('--allow-downgrade'), setup: opt('--setup') || process.env.NJQA_UPDATE_SETUP || 'full' }); }
         finally { if (online) fs.rmSync(pkg, { force: true }); }
+        }
         prog(res.ok ? 'done' : 'failed', { ok: res.ok, code: res.code, message: res.message, backup: res.backup || null, log: res.log || LOG, from: res.from, to: res.to, changed: res.changed, added: res.added, removed: res.removed, rolled_back: !!res.rolled_back, pct: res.ok ? 100 : undefined });
       }
     }
