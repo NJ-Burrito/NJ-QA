@@ -33,6 +33,18 @@
   d.querySelector('button').addEventListener('click', function () { d.close(); });
   d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
   d.addEventListener('close', function () { full.pause(); });
+  /* the longer film, One night: a page of 24 MB, so it loads only when asked for and is let go on close */
+  var n = $('.screen.long'), nf = n.querySelector('iframe');
+  function night() { nf.src = nf.dataset.src; n.showModal(); }
+  $('.night').addEventListener('click', night);
+  n.querySelector('button').addEventListener('click', function () { n.close(); });
+  n.addEventListener('click', function (e) { if (e.target === n) n.close(); });
+  n.addEventListener('close', function () { nf.removeAttribute('src'); });
+  addEventListener('message', function (e) {
+    if (e.source !== nf.contentWindow || !e.data || !e.data.njqaDemo) return;
+    if (e.data.close) n.close(); else nf.contentWindow.postMessage({ njqaDemo: 1, lang: document.documentElement.lang, glass: { '--sunken': '#05070F', '--overlay': '#10162A', '--text': '#E3E1DA', '--muted': '#B0B7CA', '--accent': '#D2A863', '--border': '#39435F', '--glass-edge': '#39435F', '--glass-shade': '#05070F' } }, '*');
+  });
+  if (location.hash === '#one-night') night();
 })();
 
 /* the header: it knows which part of the page is on screen, and when the opening has gone by */

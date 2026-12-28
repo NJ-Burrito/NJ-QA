@@ -2,6 +2,9 @@
 (function (N) {
   'use strict';
   N.shareNotes = [
+    { v: '2.0.61', date: '2026-12-28',
+      ar: ['نسخة جديدة من NJ-QA: ‏2.0.61', '', 'فيلمان في الإعدادات › عرض توضيحي: «ليلة واحدة» بالصوت، و«الملاحظة 07» في دقيقة.'].join('\n'),
+      en: ['New NJ-QA version: 2.0.61', '', 'Two films in Settings › Demo: One night, with voice, and Note 07 in one minute.'].join('\n') },
     { v: '2.0.60', date: '2026-12-28',
       ar: ['نسخة جديدة من NJ-QA: ‏2.0.60', '', '«ابحث عن تحديث» يجيبك دائماً: أنت على أحدث نسخة، أو صدرت نسخة جديدة.', '«حدّث الآن» يعمل أيضاً في النسخة المأخوذة بأمر git clone.'].join('\n'),
       en: ['New NJ-QA version: 2.0.60', '', 'Check for updates always answers: you have the newest version, or a new one is out.', 'Update now also works in a copy made with git clone.'].join('\n') },

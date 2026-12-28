@@ -6,6 +6,7 @@ const R = path.resolve(import.meta.dirname, '..'), OUT = path.resolve(process.ar
 fs.mkdirSync(OUT, { recursive: true });
 fs.cpSync(path.join(R, 'site'), OUT, { recursive: true });
 for (const d of ['brand/nj-font', 'brand/sounds/crew']) if (fs.existsSync(path.join(R, d))) fs.cpSync(path.join(R, d), path.join(OUT, d), { recursive: true });
+for (const f of ['hub/film/one-night.html', 'brand/characters/characters.classic.js']) { fs.mkdirSync(path.dirname(path.join(OUT, f)), { recursive: true }); fs.copyFileSync(path.join(R, f), path.join(OUT, f)); }   // the film One night and the faces it draws
 for (const f of ['brand/logo/mark.svg', 'brand/logo/mark-animated-dark.svg', 'brand/logo/lockup-rich-ltr-dark.svg']) { fs.mkdirSync(path.join(OUT, 'brand/logo'), { recursive: true }); fs.copyFileSync(path.join(R, f), path.join(OUT, f)); }
 const src = fs.readFileSync(path.join(R, 'hub/index.html'), 'utf8'), seen = new Set();
 const NOT = /app\.js|vendor|workbench|wb-|intro\.|folder-picker\.js|settings|profile|inbox|dailymail|knowledge|lessons|claude-account|export|update/;

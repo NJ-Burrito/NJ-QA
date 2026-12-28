@@ -14,6 +14,10 @@ NJ-QA is a free Windows app for Claude Code. Its crew checks what was called fix
 
 Twenty-four notes say *Fixed*. The client comes on Wednesday. Note 07 was never fixed. [Watch it, 1 minute](https://nj-burrito.github.io/NJ-QA/).
 
+<a href="https://nj-burrito.github.io/NJ-QA/#one-night"><img src="hub/img/demo-film.en.webp" width="720" alt="One night: an empty chair, and a screen where six of the crew are working"></a>
+
+The longer one, *One night*: three services to test before eight, and one engineer. The crew works through the night, floor by floor. [Watch it, 4 minutes with voice](https://nj-burrito.github.io/NJ-QA/#one-night). Both films are in the app too, under **Settings → Demo**.
+
 ## Four buttons, all yours
 
 | | |

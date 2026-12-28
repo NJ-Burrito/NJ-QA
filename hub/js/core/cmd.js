@@ -134,8 +134,8 @@
     var ok = a.crew ? N.sound.previewCrew(a.crew, a.mood && String(a.mood)) : N.sound.preview(String(a.type || ''));
     return { played: !!ok };
   });
-  reg('demo.play', 'Open a demo in Settings › Demo, as its button does. {id: film | live}.', function (a) {
-    var id = (a && a.id) || 'film', open = id === 'film' ? N.demo.open : id === 'live' && N.demo.live && N.demo.live.open;
+  reg('demo.play', 'Open a demo in Settings › Demo, as its button does. {id: film | note | live}.', function (a) {
+    var id = (a && a.id) || 'film', open = id === 'film' || id === 'note' ? function () { N.demo.open(id); } : id === 'live' && N.demo.live && N.demo.live.open;
     if (!open) throw fail('bad_args', 'no demo named ' + id); open(); return { playing: id };
   });
   reg('demo.about', 'Put an agent or a category in focus in Settings › Demo. {id: an agent such as tester, or lead | test | facts | build | watch}.', function (a) {
