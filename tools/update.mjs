@@ -1,6 +1,6 @@
 // NJ-QA updater: replaces the tool's core files from a package (folder, .zip or .7z) and nothing else (docs/UPDATING.md).
 //   node tools/update.mjs inspect <package>                   what it is and what would change (JSON), changes nothing
-//   node tools/update.mjs apply <package> --yes [--allow-downgrade] [--setup full|lite|none] [--home <folder>] [--status <file>] [--job <id>]
+//   node tools/update.mjs apply <package> --yes [--allow-downgrade] [--allow-removals] [--setup full|lite|none] [--home <folder>] [--status <file>] [--job <id>]
 //     <package> may be the word `latest`: the newest GitHub release is downloaded and checked first (mcp/lib/update-online.mjs).
 //     --yes is the consent: without it nothing is changed and the plan comes back (code confirm_required). --status: progress as JSON
 //     (state, step, pct, from, to, message, ok, code), rewritten at every step; the hub's update card and the update_status MCP tool read it.
@@ -26,6 +26,7 @@ import { readVersion as readVer, cmpVersion } from '../mcp/lib/version.mjs';
 import { downloadLatest, updateCheck, isSource } from '../mcp/lib/update-online.mjs';
 import { samePath as same, isoOfMs, sendToRecycleBin } from '../mcp/lib/util.mjs';
 import { writeProgress } from '../mcp/lib/job.mjs';
+import { BASE, readBase, planMerge } from '../mcp/lib/edition-merge.mjs';
 const SELF_HOME = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const MANIFEST = 'MANIFEST.sha256';
 const MUST = ['VERSION', 'hub/index.html', 'mcp/server.mjs', 'launcher/NJQA.cs', 'tools/setup.ps1'];
@@ -38,7 +39,9 @@ const MSG = {
   'not-package': ['هذا ليس ملف تحديث NJ-QA. اطلب من نادر ملف التحديث الصحيح.', 'This is not an NJ-QA update. Ask Nader for the right update file.'],
   'damaged': ['ملف التحديث ناقص أو تالف، فلم يُغيَّر شيء. اطلب نسخة جديدة منه.', 'The update file is incomplete or damaged, so nothing was changed. Ask for a fresh copy.'],
   'unsafe': ['ملف التحديث يحاول الكتابة خارج مكانه، فرُفض ولم يُغيَّر شيء.', 'The update file tries to write where it must not, so it was refused and nothing changed.'],
-  edition: ['هذه هي النسخة العامة من NJ-QA، ونسختك هي نسخة الفريق. تثبيتها يحذف ملفات فريقك، فلم يُغيَّر شيء. اطلب من نادر حزمة الفريق.', 'This is the public edition of NJ-QA and yours is the team edition. Installing it would remove your team\'s files, so nothing was changed. Ask Nader for the team package.'],
+  'edition': ['هذه هي النسخة العامة، ونسختك من نسخة الفريق أقدم من أن تُدمج معها، فلم يُغيَّر شيء. ثبّت حزمة الفريق من نادر مرة واحدة، وبعدها تتحدّث من النسخة العامة وتبقى ملفات فريقك.', 'This is the public edition, and your team copy is too old to merge with it, so nothing was changed. Install the team package from Nader once; after that it updates from the public edition and keeps your team\'s files.'],
+  'edition-conflict': ['غيّر هذا التحديث أسطراً غيّرها فريقك أيضاً في {n} ملفاً برمجياً، فلم يُغيَّر شيء. اطلب من نادر حزمة الفريق لهذه النسخة.', 'This update changes lines your team changed too, in {n} program files, so nothing was changed. Ask Nader for the team package of this version.'],
+  'removals': ['هذا التحديث سيزيل {n} ملفاً من نسختك، وهذا كثير على تحديث عادي، فلم يُغيَّر شيء. تأكد أنه الملف الصحيح. إن كان مقصوداً فاختر الملف بنفسك من الإعدادات › تحديث الأداة ووافق على الإزالة.', 'This update would remove {n} files from your copy, far more than an update normally does, so nothing was changed. Check that it is the right file. If it is meant, choose the file yourself in Settings › Update NJ-QA and agree to the removal.'],
   'no-7z': ['لا أستطيع فتح ملف ‎.7z‎ على هذا الجهاز. اطلب نسخة ‎.zip‎ من التحديث.', 'This computer cannot open .7z files. Ask for the .zip copy of the update.'],
   'extract-failed': ['تعذّر فتح ملف التحديث. اطلب نسخة جديدة منه.', 'The update file could not be opened. Ask for a fresh copy.'],
   'downgrade': ['هذا الإصدار ({to}) أقدم من الذي عندك ({from}).', 'This version ({to}) is older than the one you have ({from}).'],
@@ -135,20 +138,24 @@ function packageRoot(dir) {
 }
 
 // ---------------------------------------------------------------- inspect: verify + plan
+/** An update that takes away more than 50 files and a tenth of the installed ones needs its own consent: no release up to 2.0.62 removed more than 33. */
+const tooMany = (removed, installed) => removed > 50 && removed > installed / 10;
 /** The public edition, by the repository it updates from. No file, or one that cannot be read = the team edition, so its files are protected. */
 const isPublic = (dir) => { try { return JSON.parse(fs.readFileSync(path.join(dir, 'tools', 'update-source.json'), 'utf8')).private === false; } catch { return false; } };
+/** A mixed copy (the public package merged by hand into a team one) names the public repository but still holds the team's files: nj-jira ships in the team edition only. */
+const hasTeamFiles = (dir) => !isPublic(dir) || fs.existsSync(path.join(dir, 'skills', 'nj-jira', 'SKILL.md'));
 export function inspect(source, { home } = {}) {
   const R = rootsOf(home);
   const src = path.resolve(String(source || '').replace(/^"|"$/g, ''));
   if (!source || !fs.existsSync(src)) throw new UpdateError('not-found');
   const isDir = fs.statSync(src).isDirectory();
   if (!isDir && !['.zip', '.7z'].includes(path.extname(src).toLowerCase())) throw new UpdateError('not-package');
-  const stage = isDir ? null : extract(src);
+  let stage = isDir ? null : extract(src);
   try {
-    const pkg = packageRoot(stage || src);
+    let pkg = packageRoot(stage || src);
     if (!pkg) throw new UpdateError('not-package');
     if (same(pkg, R.home)) throw new UpdateError('not-package');
-    const files = parseManifest(fs.readFileSync(path.join(pkg, MANIFEST), 'utf8'));
+    let files = parseManifest(fs.readFileSync(path.join(pkg, MANIFEST), 'utf8'));
     for (const m of MUST) if (!files.has(m)) throw new UpdateError('not-package');
     for (const rel of files.keys()) if (!safeRel(rel) || PROTECTED.some((r) => r.test(rel))) { log(`unsafe path in manifest: ${rel}`); throw new UpdateError('unsafe'); }
     for (const [rel, h] of files) {
@@ -157,14 +164,27 @@ export function inspect(source, { home } = {}) {
     }
     const to = readVersion(pkg), from = readVersion(R.home) || '0.0.0';
     if (!/^\d+\.\d+\.\d+$/.test(to || '')) throw new UpdateError('not-package');
-    // the public edition lists none of the team's files, so the swap would retire them all (2026-12-28: 2,331 files on a coworker's machine). The other way stays open: it repairs a mixed copy.
-    if (isPublic(pkg) && !isPublic(R.home)) { log(`public edition ${to} refused on a team install`); throw new UpdateError('edition'); }
+    let old = new Map(); try { old = parseManifest(fs.readFileSync(path.join(R.home, MANIFEST), 'utf8')); } catch { /* first update: nothing known to remove */ }
+    let merged = null;
+    // the public edition on a team copy: only what changed in public is merged in, and the team's own files stay (mcp/lib/edition-merge.mjs; 2026-12-28: a plain swap retired 2,331 files)
+    if (isPublic(pkg) && hasTeamFiles(R.home)) {
+      const base = readBase(R.home);
+      if (!base || !old.size) { log(`public edition ${to} on a team copy without ${BASE}`); throw new UpdateError('edition'); }
+      const m = planMerge(R.home, pkg, [...files.keys()], base, to);
+      if (m.conflicts.length) { log(`merge conflicts: ${m.conflicts.join(', ')}`); throw new UpdateError('edition-conflict', { n: m.conflicts.length }); }
+      stage = stage || stageDir(); pkg = path.join(stage, 'merged');
+      const gone = new Set(m.remove); files = new Map([...old].filter(([rel]) => !gone.has(rel)));
+      for (const [rel, bytes] of [...m.write, [BASE, m.base]]) { const p = path.join(pkg, rel); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, bytes); files.set(rel, sha(p)); }
+      fs.writeFileSync(path.join(pkg, MANIFEST), `# NJ-QA ${to}, team copy merged with the public edition.\n${[...files].map(([rel, h]) => `${h}  ${rel}`).join('\n')}\n`);
+      files = new Map([...files].filter(([rel]) => m.write.has(rel) || rel === BASE));   // only these are written; the others are the team's own
+      merged = { from: base.version, kept: m.kept, retired: m.remove };
+      log(`merged the public edition ${base.version} -> ${to} into the team copy: ${m.write.size} files${m.kept.length ? `; the team's text kept in ${m.kept.join(', ')}` : ''}`);
+    }
     const changed = [], added = [];
     for (const [rel, h] of files) { const t = path.join(R.home, rel); if (!fs.existsSync(t)) added.push(rel); else if (sha(t) !== h) changed.push(rel); }
-    let old = new Map(); try { old = parseManifest(fs.readFileSync(path.join(R.home, MANIFEST), 'utf8')); } catch { /* first update: nothing known to remove */ }
-    const removed = [...old.keys()].filter((rel) => !files.has(rel) && safeRel(rel) && !PROTECTED.some((r) => r.test(rel)) && fs.existsSync(path.join(R.home, rel)));
+    const removed = [...old.keys()].filter((rel) => (merged ? merged.retired.includes(rel) : !files.has(rel)) && safeRel(rel) && !PROTECTED.some((r) => r.test(rel)) && fs.existsSync(path.join(R.home, rel)));
     const c = cmpVersion(to, from);
-    return { ok: true, from, to, cmp: c > 0 ? 'newer' : c < 0 ? 'older' : 'same', pkg, stage, home: R.home, files: files.size, changed, added, removed };
+    return { ok: true, from, to, cmp: c > 0 ? 'newer' : c < 0 ? 'older' : 'same', pkg, stage, home: R.home, files: files.size, changed, added, removed, many_removed: tooMany(removed.length, old.size), merged };
   } catch (e) { if (stage) fs.rmSync(stage, { recursive: true, force: true }); throw e; }
 }
 
@@ -193,7 +213,7 @@ function runSetup(home, mode) {
   return run('powershell.exe', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', path.join(home, 'tools', 'setup.ps1'), '/quiet']);
 }
 
-export function apply(source, { home, allowDowngrade = false, setup = 'full' } = {}) {
+export function apply(source, { home, allowDowngrade = false, allowRemovals = false, setup = 'full' } = {}) {
   const R = rootsOf(home);
   LOG = path.join(R.local, 'logs', 'update.log');
   const lock = path.join(R.local, 'update.lock');
@@ -207,6 +227,7 @@ export function apply(source, { home, allowDowngrade = false, setup = 'full' } =
     prog('verifying', { from: plan.from, to: plan.to, changed: plan.changed.length, added: plan.added.length, removed: plan.removed.length, pct: 20 });
     log(`package ${plan.to} (installed ${plan.from}): ${plan.files} files, ${plan.changed.length} changed, ${plan.added.length} new, ${plan.removed.length} retired`);
     if (plan.cmp === 'older' && !allowDowngrade) throw new UpdateError('downgrade', { from: plan.from, to: plan.to });
+    if (plan.many_removed && !allowRemovals) throw new UpdateError('removals', { n: plan.removed.length });
     const touched = plan.changed.length + plan.added.length + plan.removed.length;
     const hadManifest = fs.existsSync(path.join(R.home, MANIFEST));
     if (touched) {
@@ -289,7 +310,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
       LOG = path.join(rootsOf(home).local, 'logs', 'update.log');
       const p = inspect(src, { home });
       if (p.stage) fs.rmSync(p.stage, { recursive: true, force: true });
-      res = { ok: true, from: p.from, to: p.to, cmp: p.cmp, files: p.files, changed: p.changed.length, added: p.added.length, removed: p.removed.length,
+      res = { ok: true, from: p.from, to: p.to, cmp: p.cmp, files: p.files, changed: p.changed.length, added: p.added.length, removed: p.removed.length, many_removed: p.many_removed, merged: p.merged,
         message: p.cmp === 'older' ? say('downgrade', p) : null };
       if (rest.includes('--list')) Object.assign(res, { changed_files: p.changed, added_files: p.added, removed_files: p.removed });
     } else if (cmd === 'manifest') {   // pack.ps1: write <dir>/MANIFEST.sha256 for the staged package
@@ -301,7 +322,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
         LOG = path.join(rootsOf(home).local, 'logs', 'update.log');
         const p = inspect(src, { home });
         if (p.stage) fs.rmSync(p.stage, { recursive: true, force: true });
-        res = { ok: false, code: 'confirm_required', from: p.from, to: p.to, cmp: p.cmp, changed: p.changed.length, added: p.added.length, removed: p.removed.length,
+        res = { ok: false, code: 'confirm_required', from: p.from, to: p.to, cmp: p.cmp, changed: p.changed.length, added: p.added.length, removed: p.removed.length, many_removed: p.many_removed,
           message: ['التحديث يحتاج تأكيداً صريحاً: أعد الأمر مع ‎--yes‎.', 'The update needs your consent: run it again with --yes.'] };
       } else {
         prog('starting', { source: src });
@@ -309,13 +330,13 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
         if (online && isSource(rootsOf(home).home)) { res = await pullSource(rootsOf(home), opt('--setup') || process.env.NJQA_UPDATE_SETUP || 'full'); }
         else {
         const pkg = online ? await downloadLatest({ onProgress: (p, to) => prog('downloading', { to, pct: 3 + Math.floor(p * 0.07) }) }) : src;
-        try { res = apply(pkg, { home, allowDowngrade: !online && rest.includes('--allow-downgrade'), setup: opt('--setup') || process.env.NJQA_UPDATE_SETUP || 'full' }); }
+        try { res = apply(pkg, { home, allowDowngrade: !online && rest.includes('--allow-downgrade'), allowRemovals: !online && rest.includes('--allow-removals'), setup: opt('--setup') || process.env.NJQA_UPDATE_SETUP || 'full' }); }
         finally { if (online) fs.rmSync(pkg, { force: true }); }
         }
         prog(res.ok ? 'done' : 'failed', { ok: res.ok, code: res.code, message: res.message, backup: res.backup || null, log: res.log || LOG, from: res.from, to: res.to, changed: res.changed, added: res.added, removed: res.removed, rolled_back: !!res.rolled_back, pct: res.ok ? 100 : undefined });
       }
     }
-    else { process.stderr.write('usage: node tools/update.mjs inspect|apply <folder|.zip|.7z> [--yes] [--allow-downgrade] [--setup full|lite|none] [--home <folder>]\n'); process.exit(2); }
+    else { process.stderr.write('usage: node tools/update.mjs inspect|apply <folder|.zip|.7z> [--yes] [--allow-downgrade] [--allow-removals] [--setup full|lite|none] [--home <folder>]\n'); process.exit(2); }
   } catch (e) {
     const code = e instanceof UpdateError ? e.code : 'failed';
     if (!(e instanceof UpdateError)) log(`error: ${e.stack || e}`);

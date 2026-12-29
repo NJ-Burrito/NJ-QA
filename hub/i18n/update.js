@@ -23,7 +23,9 @@
       'upd.reloadHint': 'سيظهر شريط «التحديث جاهز» فأعد تحميل النافذة. عملك لم يُمسّ.',
       'upd.older': 'هذه النسخة ({to}) أقدم من نسختك ({from}).', 'upd.nothing': 'أنت على النسخة {v} وكل ملفاتها سليمة. لا حاجة لشيء.',
       'upd.repair': 'أنت على النسخة {v}. يمكن إصلاح ملفات الأداة من هذا الملف.',
-      'upd.counts': 'تتغيّر {c} ملفاً، وتُضاف {a}، ويُزال {r}.', 'upd.install.older': 'ارجع إلى هذه النسخة الأقدم', 'upd.choose.other': 'اختر ملفاً آخر'
+      'upd.counts': 'تتغيّر {c} ملفاً، وتُضاف {a}، ويُزال {r}.', 'upd.install.older': 'ارجع إلى هذه النسخة الأقدم',
+      'upd.merged': 'هذه النسخة العامة. تُدمج تغييراتها في نسخة فريقك، وتبقى سكربتات الفريق وقواعده ودروسه.',
+      'upd.many': 'سيزيل هذا التحديث {n} ملفاً من نسختك، وهذا كثير على تحديث عادي. تأكد أنه الملف الصحيح قبل التثبيت.', 'upd.install.many': 'ثبّته وأزل {n} ملفاً', 'upd.choose.other': 'اختر ملفاً آخر'
     },
     en: {
       'upd.title': 'Update NJ-QA', 'upd.sub': 'Install the newest version from GitHub with one click, or from a file someone sent you.',
@@ -46,7 +48,9 @@
       'upd.reloadHint': 'The “Update ready” bar will appear: reload the window. Your work was not touched.',
       'upd.older': 'This version ({to}) is older than yours ({from}).', 'upd.nothing': 'You are on {v} and all its files are intact. Nothing to do.',
       'upd.repair': 'You are on {v}. The files of the tool can be repaired from this file.',
-      'upd.counts': '{c} files change, {a} are added, {r} are removed.', 'upd.install.older': 'Go back to this older version', 'upd.choose.other': 'Choose another file'
+      'upd.counts': '{c} files change, {a} are added, {r} are removed.', 'upd.install.older': 'Go back to this older version',
+      'upd.merged': 'This is the public edition. Its changes are merged into your team copy, and the team’s scripts, rules and lessons stay.',
+      'upd.many': 'This update removes {n} files from your copy, far more than an update normally does. Check that it is the right file before you install it.', 'upd.install.many': 'Install and remove {n} files', 'upd.choose.other': 'Choose another file'
     }
   });
 })(window.NJQA);

@@ -1,5 +1,5 @@
-// Is a newer NJ-QA on GitHub, and its download. tools/update-source.json names the ONE repository this edition updates from: the public and the internal
-// edition share version numbers, and installing one over the other would remove files, so neither ever looks at the other's releases.
+// Is a newer NJ-QA on GitHub, and its download. tools/update-source.json names the repository this edition updates from. The team edition asks the private one and,
+// when this person's GitHub account cannot open it, the public one (`fallback`): tools/update.mjs merges a public package into a team copy and keeps the team's files.
 // What leaves the machine: a GET for the latest release (and its zip when the person presses Update). Nothing about the person, the runs or this computer.
 // The private repository needs the person's own GitHub sign-in (`gh auth token`); the token is held in memory for the request only.
 // Installing is not here: tools/update.mjs verifies, backs up, swaps and rolls back.
@@ -56,14 +56,17 @@ export async function updateCheck({ force = false } = {}) {
   if (!src || !/^[\w.-]+\/[\w.-]+$/.test(src.repo || '')) return { state: 'none', current };
   if (!force && (process.env.NJQA_NO_UPDATE_CHECK || !getSettings().updates)) return { state: 'off', current };
   const c = readJson(cacheFile(), null), age = c ? Date.now() - c.checked : NaN;
-  if (!force && c?.repo === src.repo && c.current === current && age >= 0 && age < (c.state === 'offline' ? RETRY_MS : FRESH_MS)) return c;
-  let r;
-  try {
-    const res = await fetch(`${apiBase()}/repos/${src.repo}/releases/latest`, { headers: headers(src, 'application/vnd.github+json'), signal: AbortSignal.timeout(10000) });
-    if (res.ok) r = readRelease(await res.json(), current);
-    else r = { state: src.private && [401, 403, 404].includes(res.status) ? 'no_access' : res.status === 404 ? 'none' : 'offline' };
-  } catch { r = { state: 'offline' }; }
-  const out = { ...r, current, repo: src.repo, checked: Date.now() };
+  if (!force && (c?.repo === src.repo || (src.fallback && c?.repo === src.fallback)) && c.current === current && age >= 0 && age < (c.state === 'offline' ? RETRY_MS : FRESH_MS)) return c;
+  const ask = async (s) => {
+    try {
+      const res = await fetch(`${apiBase()}/repos/${s.repo}/releases/latest`, { headers: headers(s, 'application/vnd.github+json'), signal: AbortSignal.timeout(10000) });
+      if (res.ok) return readRelease(await res.json(), current);
+      return { state: s.private && [401, 403, 404].includes(res.status) ? 'no_access' : res.status === 404 ? 'none' : 'offline' };
+    } catch { return { state: 'offline' }; }
+  };
+  let r = await ask(src), repo = src.repo;
+  if (r.state === 'no_access' && src.fallback) { repo = src.fallback; r = await ask({ repo, private: false }); }   // a team copy whose person cannot open the private repository: the public release, merged in by tools/update.mjs
+  const out = { ...r, current, repo, checked: Date.now() };
   try { fs.mkdirSync(R.local, { recursive: true }); atomicWrite(cacheFile(), JSON.stringify(out)); } catch { /* sabotage-ok: a cache that cannot be written only means the next check asks again */ }
   return out;
 }
@@ -72,7 +75,7 @@ export async function updateCheck({ force = false } = {}) {
 export async function downloadLatest({ onProgress = () => {} } = {}) {
   const c = await updateCheck({ force: true });
   if (c.state !== 'newer') throw new NjqaError(`update_${c.state}`);
-  const src = source(), dir = path.join(roots().local, 'updates'), file = path.join(dir, `NJ-QA-${c.latest}.zip`), part = `${file}.${process.pid}.part`;
+  const own = source(), src = c.repo === own.repo ? own : { repo: c.repo, private: false }, dir = path.join(roots().local, 'updates'), file = path.join(dir, `NJ-QA-${c.latest}.zip`), part = `${file}.${process.pid}.part`;
   fs.mkdirSync(dir, { recursive: true });
   const hash = crypto.createHash('sha256');
   let got = 0, shown = -1;

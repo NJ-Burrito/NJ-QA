@@ -26,10 +26,10 @@
     if (!N.bridge.up()) { N.toast(t('bridge.down.short'), { kind: 'warn' }); return; }
     N.ui.picker.open('update-package').catch(function () {});   /* the plan appears when the picker closes (handler below, also for a package an MCP tool chose) */
   }
-  function apply(allowDowngrade) {
+  function apply() {   /* the button names what the person agrees to: an older version, many removals, or a plain install */
     if (!plan || plan.error) return;
     busy = true; status = { state: 'starting', pct: 1 }; paint();
-    N.bridge.call('update.apply', { path: plan.source, confirm: true, allow_downgrade: !!allowDowngrade }).then(function () { busy = false; }, function (e) {
+    N.bridge.call('update.apply', { path: plan.source, confirm: true, allow_downgrade: plan.cmp === 'older', allow_removals: !!plan.needs_allow_removals }).then(function () { busy = false; }, function (e) {
       busy = false; status = { state: 'failed', ok: false, message: errText(e) }; paint();
     });
   }
@@ -110,12 +110,14 @@
     if (plan && !running) {
       if (plan.error) ui.plan.appendChild(h('div', { class: 'upd-ready upd-bad', role: 'alert' }, h('p', null, h('strong', { text: ':warn: ' + plan.error }))));
       else {
-        var older = plan.cmp === 'older', same = plan.cmp === 'same', nothing = plan.nothing_to_do;
+        var many = plan.needs_allow_removals, older = plan.cmp === 'older', same = plan.cmp === 'same', nothing = plan.nothing_to_do;
         ui.plan.appendChild(h('div', { class: 'upd-ready upd-plan', role: 'status', data: { cmp: plan.cmp } },
           h('p', null, h('strong', { text: older ? t('upd.older', { to: plan.to, from: plan.from }) : nothing ? t('upd.nothing', { v: plan.to }) : same ? t('upd.repair', { v: plan.to }) : t('upd.ready', { v: plan.to }) })),
           h('p', { class: 'muted num' }, t('upd.counts', { c: plan.changed, a: plan.added, r: plan.removed }), ' · ', h('bdi', { dir: 'ltr', class: 'path', text: plan.source })),
+          plan.merged ? h('p', { text: t('upd.merged') }) : null,
+          many ? h('p', null, h('strong', { text: ':warn: ' + t('upd.many', { n: plan.removed }) })) : null,
           h('div', { class: 'row' },
-            nothing ? null : older ? b('upd.install.older', function () { apply(true); }, false) : b('upd.install', function () { apply(false); }, true),
+            nothing ? null : many ? h('button', { class: 'btn', type: 'button', disabled: busy, text: t('upd.install.many', { n: plan.removed }), on: { click: apply } }) : b(older ? 'upd.install.older' : 'upd.install', apply, !older),
             b('upd.choose.other', choose))));
       }
     }

@@ -3,7 +3,7 @@
 (function (w) {
   'use strict';
   var N = (w.NJQA = w.NJQA || {});
-  N.version = '2.0.62';   /* stamped from VERSION by tools/stamp-hub.mjs */
+  N.version = '3.0.0';   /* stamped from VERSION by tools/stamp-hub.mjs */
   N.contract = 1;
   N.t0 = w.performance && performance.now ? performance.now() : 0;
 

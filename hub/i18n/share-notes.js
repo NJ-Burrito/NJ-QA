@@ -2,6 +2,9 @@
 (function (N) {
   'use strict';
   N.shareNotes = [
+    { v: '3.0.0', date: '2026-12-29',
+      ar: ['نسخة جديدة من NJ-QA: ‏3.0.0', '', 'إن كان التحديث سيزيل ملفات كثيرة، يتوقف ويخبرك بالعدد قبل أي تغيير.'].join('\n'),
+      en: ['New NJ-QA version: 3.0.0', '', 'An update that would remove many files stops and tells you how many before anything changes.'].join('\n') },
     { v: '2.0.62', date: '2026-12-29',
       ar: ['نسخة جديدة من NJ-QA: ‏2.0.62', '', 'لا تُثبَّت هذه النسخة العامة فوق نسخة فريق خاصة، فلا تُحذف ملفات الفريق.'].join('\n'),
       en: ['New NJ-QA version: 2.0.62', '', 'This public edition no longer installs over a private team edition, so the team files stay.'].join('\n') },

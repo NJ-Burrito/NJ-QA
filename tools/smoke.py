@@ -120,7 +120,7 @@ class Site(http.server.BaseHTTPRequestHandler):
 
 
 def main():
-    real = pathlib.Path(os.environ.get("USERPROFILE") or pathlib.Path.home()) / "NJ-QA-data"
+    real = pathlib.Path(os.environ.get("USERPROFILE") or pathlib.Path.home()) / "NJ-QA-data"  # roots-literal-ok: the real folder this test must not touch
     listing = lambda: sorted(p.name for p in real.glob("runs/*")) if real.is_dir() else []
     before = listing()
     check(DATA != real and TMP in DATA.parents, "the data folder is a temporary one")

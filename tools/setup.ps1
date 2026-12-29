@@ -52,10 +52,11 @@ function Same-Path([string]$a, [string]$b) {
 # A team install below 2.0.62 has an updater that does not know the editions. This file is the first of the public edition's code it runs, after the swap: a failure here makes it put every
 # file back. The updater's own backup.json says what it removed; engine/services/ exists in the team edition only.
 if ($Quiet) {
-  $last = Get-ChildItem (Join-Path $Local 'backups') -Directory -ErrorAction SilentlyContinue | Where-Object { Test-Path -LiteralPath (Join-Path $_.FullName 'backup.json') } | Sort-Object LastWriteTime -Descending | Select-Object -First 1
+  $last = @(if (Test-Path (Join-Path $Local 'backups')) { Get-ChildItem (Join-Path $Local 'backups') -Directory }) | Where-Object { Test-Path -LiteralPath (Join-Path $_.FullName 'backup.json') } | Sort-Object LastWriteTime -Descending | Select-Object -First 1
+  $mixed = Test-Path -LiteralPath (Join-Path $HomeDir 'skills\nj-jira\SKILL.md')   # a copy merged by hand: the team's files are still here
   if ($last) {
     $bk = [IO.File]::ReadAllText((Join-Path $last.FullName 'backup.json')) | ConvertFrom-Json
-    if ((Same-Path $bk.home $HomeDir) -and $bk.to -eq $Version -and @($bk.removed -like 'engine/services/*').Count) {
+    if ((Same-Path $bk.home $HomeDir) -and $bk.to -eq $Version -and ($mixed -or @($bk.removed -like 'engine/services/*').Count)) {
       Write-Host 'QUIET-FAIL edition: this is the public edition and this install is the team edition; its files are put back. Ask the owner for the team package.'
       exit 1
     }

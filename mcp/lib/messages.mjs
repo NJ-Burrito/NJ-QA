@@ -27,6 +27,7 @@ const M = {
   conflict: ['تغيّر الملف أثناء الحفظ. أعد المحاولة.', 'The file changed while saving. Try again.'],
   confirm_required: ['التحديث يحتاج تأكيداً صريحاً (confirm: true).', 'The update needs an explicit confirmation (confirm: true).'],
   downgrade_refused: ['هذا الإصدار أقدم من الذي عندك. أضف allow_downgrade: true إن أردت الرجوع إليه.', 'This version is older than the one you have. Add allow_downgrade: true to go back to it.'],
+  removals_refused: ['هذا التحديث سيزيل {n} ملفاً من نسختك. أضف allow_removals: true إن كان ذلك مقصوداً.', 'This update would remove {n} files from your copy. Add allow_removals: true if that is meant.'],
   update_latest: ['أنت على أحدث نسخة.', 'You have the newest version.'],
   update_none: ['لا توجد نسخة جاهزة للتثبيت على GitHub الآن.', 'GitHub has no version ready to install right now.'],
   update_offline: ['تعذّر الوصول إلى GitHub. تحقق من الإنترنت ثم أعد المحاولة.', 'GitHub could not be reached. Check the internet connection and try again.'],
