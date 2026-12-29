@@ -51,6 +51,7 @@ const UPDATE_MSG = {
   'not-package': ['هذا ليس ملف تحديث NJ-QA. اطلب من نادر ملف التحديث الصحيح.', 'This is not an NJ-QA update. Ask the owner for the right update file.'],
   damaged: ['ملف التحديث ناقص أو تالف، فلم يُغيَّر شيء. اطلب نسخة جديدة منه.', 'The update file is incomplete or damaged, so nothing was changed. Ask for a fresh copy.'],
   unsafe: ['ملف التحديث يحاول الكتابة خارج مكانه، فرُفض ولم يُغيَّر شيء.', 'The update file tries to write where it must not, so it was refused and nothing changed.'],
+  edition: ['هذه هي النسخة العامة من NJ-QA، ونسختك هي نسخة الفريق. تثبيتها يحذف ملفات فريقك، فلم يُغيَّر شيء. اطلب من صاحب الأداة حزمة الفريق.', 'This is the public edition of NJ-QA and yours is the team edition. Installing it would remove your team\'s files, so nothing was changed. Ask the owner for the team package.'],
   'no-7z': ['لا أستطيع فتح ملف ‎.7z‎ على هذا الجهاز. اطلب نسخة ‎.zip‎ من التحديث.', 'This computer cannot open .7z files. Ask for the .zip copy of the update.'],
   'extract-failed': ['تعذّر فتح ملف التحديث. اطلب نسخة جديدة منه.', 'The update file could not be opened. Ask for a fresh copy.'],
 };

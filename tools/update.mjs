@@ -38,6 +38,7 @@ const MSG = {
   'not-package': ['هذا ليس ملف تحديث NJ-QA. اطلب من نادر ملف التحديث الصحيح.', 'This is not an NJ-QA update. Ask Nader for the right update file.'],
   'damaged': ['ملف التحديث ناقص أو تالف، فلم يُغيَّر شيء. اطلب نسخة جديدة منه.', 'The update file is incomplete or damaged, so nothing was changed. Ask for a fresh copy.'],
   'unsafe': ['ملف التحديث يحاول الكتابة خارج مكانه، فرُفض ولم يُغيَّر شيء.', 'The update file tries to write where it must not, so it was refused and nothing changed.'],
+  edition: ['هذه هي النسخة العامة من NJ-QA، ونسختك هي نسخة الفريق. تثبيتها يحذف ملفات فريقك، فلم يُغيَّر شيء. اطلب من نادر حزمة الفريق.', 'This is the public edition of NJ-QA and yours is the team edition. Installing it would remove your team\'s files, so nothing was changed. Ask Nader for the team package.'],
   'no-7z': ['لا أستطيع فتح ملف ‎.7z‎ على هذا الجهاز. اطلب نسخة ‎.zip‎ من التحديث.', 'This computer cannot open .7z files. Ask for the .zip copy of the update.'],
   'extract-failed': ['تعذّر فتح ملف التحديث. اطلب نسخة جديدة منه.', 'The update file could not be opened. Ask for a fresh copy.'],
   'downgrade': ['هذا الإصدار ({to}) أقدم من الذي عندك ({from}).', 'This version ({to}) is older than the one you have ({from}).'],
@@ -134,6 +135,8 @@ function packageRoot(dir) {
 }
 
 // ---------------------------------------------------------------- inspect: verify + plan
+/** The public edition, by the repository it updates from. No file, or one that cannot be read = the team edition, so its files are protected. */
+const isPublic = (dir) => { try { return JSON.parse(fs.readFileSync(path.join(dir, 'tools', 'update-source.json'), 'utf8')).private === false; } catch { return false; } };
 export function inspect(source, { home } = {}) {
   const R = rootsOf(home);
   const src = path.resolve(String(source || '').replace(/^"|"$/g, ''));
@@ -154,6 +157,8 @@ export function inspect(source, { home } = {}) {
     }
     const to = readVersion(pkg), from = readVersion(R.home) || '0.0.0';
     if (!/^\d+\.\d+\.\d+$/.test(to || '')) throw new UpdateError('not-package');
+    // the public edition lists none of the team's files, so the swap would retire them all (2026-12-28: 2,331 files on a coworker's machine). The other way stays open: it repairs a mixed copy.
+    if (isPublic(pkg) && !isPublic(R.home)) { log(`public edition ${to} refused on a team install`); throw new UpdateError('edition'); }
     const changed = [], added = [];
     for (const [rel, h] of files) { const t = path.join(R.home, rel); if (!fs.existsSync(t)) added.push(rel); else if (sha(t) !== h) changed.push(rel); }
     let old = new Map(); try { old = parseManifest(fs.readFileSync(path.join(R.home, MANIFEST), 'utf8')); } catch { /* first update: nothing known to remove */ }

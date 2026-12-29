@@ -2,6 +2,9 @@
 (function (N) {
   'use strict';
   N.shareNotes = [
+    { v: '2.0.62', date: '2026-12-29',
+      ar: ['نسخة جديدة من NJ-QA: ‏2.0.62', '', 'لا تُثبَّت هذه النسخة العامة فوق نسخة فريق خاصة، فلا تُحذف ملفات الفريق.'].join('\n'),
+      en: ['New NJ-QA version: 2.0.62', '', 'This public edition no longer installs over a private team edition, so the team files stay.'].join('\n') },
     { v: '2.0.61', date: '2026-12-28',
       ar: ['نسخة جديدة من NJ-QA: ‏2.0.61', '', 'فيلمان في الإعدادات › عرض توضيحي: «ليلة واحدة» بالصوت، و«الملاحظة 07» في دقيقة.'].join('\n'),
       en: ['New NJ-QA version: 2.0.61', '', 'Two films in Settings › Demo: One night, with voice, and Note 07 in one minute.'].join('\n') },
