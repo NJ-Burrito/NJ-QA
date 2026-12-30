@@ -250,13 +250,18 @@ $state = @{}; if (Test-Path $stateFile) { try { $j = Get-Content $stateFile -Raw
 $lock = Join-Path $engine 'package-lock.json'
 if (-not (Test-Path $lock)) { Row 'warn' 'engine packages' 'engine\package-lock.json is missing (re-extract the folder)' }
 else {
-  $sha = Sha256 $lock
-  if ($state['npmLockSha'] -eq $sha -and (Test-Path (Join-Path $engine 'node_modules'))) { Row 'skip' 'engine packages' 'already (npm ci done for this lock file)' }
-  elseif ($Check) { Would 'engine packages' 'npm ci in engine\' }
-  elseif (-not (Get-Command npm -ErrorAction SilentlyContinue)) { Row 'warn' 'engine packages' 'npm not found: install Node.js, then run setup again' }
+  # the files decide, not a stamp: an emptied node_modules passed for installed (2026-12-30)
+  $ep = Join-Path $PSScriptRoot 'engine-packages.mjs'
+  if (-not (Get-Command node -ErrorAction SilentlyContinue)) { Row 'warn' 'engine packages' 'Node.js not found: install it, then run setup again' }
   else {
-    Push-Location $engine; & npm ci --ignore-scripts --no-audit --no-fund 2>&1 | ForEach-Object { Log ("npm ci: " + $_) }; $rc = $LASTEXITCODE; Pop-Location
-    if ($rc -eq 0) { $state['npmLockSha'] = $sha; Row 'ok' 'engine packages' 'npm ci done' } else { Row 'warn' 'engine packages' "npm ci failed (exit $rc); see $LogFile" }
+    $rr = Run-Quiet 'node' @($ep, 'check'); $code = $script:LastCode
+    if ($code -eq 0) { Row 'skip' 'engine packages' 'already (every package checked)' }
+    elseif ($Check) { Would 'engine packages' 'install the packages in engine\' }
+    else {
+      Log "engine packages: $rr"
+      $rr = Run-Quiet 'node' @($ep, 'install'); $code = $script:LastCode; Log "engine packages: $rr"
+      if ($code -eq 0) { Row 'ok' 'engine packages' 'installed and checked' } else { Row 'warn' 'engine packages' "could not be installed (internet, or antivirus holding files): run setup.cmd again. Log: $LogFile" }
+    }
   }
 }
 $pwOk = [bool](Find-Chrome)
@@ -353,18 +358,28 @@ else {
 $exe = Join-Path $HomeDir 'NJ-QA.exe'; $cs = Join-Path $HomeDir 'launcher\NJQA.cs'
 $csc = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
 $icoFile = Join-Path $HomeDir 'brand\logo\nj-qa.ico'
-# fresh = built from exactly this source and icon (hash, not time: an update can bring files older than the exe)
+# fresh = this very exe was built from exactly this source and icon (hashes, not times: an update can bring files older than the exe).
+# exeBuilt replaces exeSrc, which was also stamped when the compile had failed because NJ-QA was open, so the old exe stayed for good (2026-12-30)
 $exeSrc = (Sha256 $cs) + $(if (Test-Path $icoFile) { Sha256 $icoFile } else { '' })
-$exeFresh = (Test-Path $exe) -and $(if ($state['exeSrc']) { $state['exeSrc'] -eq $exeSrc } else { (Get-Item $exe).LastWriteTime -ge (Get-Item $cs).LastWriteTime -and (-not (Test-Path $icoFile) -or (Get-Item $exe).LastWriteTime -ge (Get-Item $icoFile).LastWriteTime) })
-if ($exeFresh -and -not $state['exeSrc'] -and -not $Check) { $state['exeSrc'] = $exeSrc }
+$exeFresh = (Test-Path $exe) -and $state['exeBuilt'] -eq ($exeSrc + ':' + (Sha256 $exe))
 if ($exeFresh) { Row 'skip' 'NJ-QA.exe' 'already compiled' }
 elseif ($Check) { Would 'NJ-QA.exe' 'compile launcher\NJQA.cs with csc.exe' }
 elseif (-not (Test-Path $csc)) { Row 'warn' 'NJ-QA.exe' 'csc.exe (.NET Framework 4) not found; use NJ-QA.cmd instead' }
 else {
-  $out = & $csc /nologo /target:winexe /r:System.Windows.Forms.dll /r:System.Drawing.dll /r:System.Management.dll "/win32icon:$(Join-Path $HomeDir 'brand\logo\nj-qa.ico')" "/out:$exe" $cs 2>&1 | Out-String
+  $newExe = Join-Path $Local 'NJ-QA.new.exe'; $oldExe = Join-Path $HomeDir 'NJ-QA.old.exe'
+  $out = & $csc /nologo /target:winexe /r:System.Windows.Forms.dll /r:System.Drawing.dll /r:System.Management.dll "/win32icon:$(Join-Path $HomeDir 'brand\logo\nj-qa.ico')" "/out:$newExe" $cs 2>&1 | Out-String; $rc = $LASTEXITCODE
   Log "csc: $out"
-  if (Test-Path $exe) { $state['exeSrc'] = $exeSrc; $script:ExeCompiled = $true }
-  Row $(if (Test-Path $exe) { 'ok' } else { 'warn' }) 'NJ-QA.exe' $(if (Test-Path $exe) { 'compiled' } else { 'compile failed (see log); use NJ-QA.cmd' })
+  if ($rc -ne 0) { Row 'warn' 'NJ-QA.exe' 'compile failed (see log); use NJ-QA.cmd' }
+  else {
+    # NJ-QA is usually open during an update: Windows refuses to overwrite a running exe but lets it be renamed
+    try {
+      if (Test-Path $oldExe) { Remove-Item $oldExe -Force -ErrorAction Stop }
+      if (Test-Path $exe) { Move-Item $exe $oldExe -ErrorAction Stop }
+      try { Move-Item $newExe $exe -ErrorAction Stop } catch { if (Test-Path $oldExe) { Move-Item $oldExe $exe }; throw }
+      $state['exeBuilt'] = $exeSrc + ':' + (Sha256 $exe); $script:ExeCompiled = $true
+      Row 'ok' 'NJ-QA.exe' 'compiled'
+    } catch { Log "exe swap: $_"; if (Test-Path $exe) { Row 'skip' 'NJ-QA.exe' 'the present one stays (in use); the next setup replaces it' } else { Row 'warn' 'NJ-QA.exe' 'could not be put in place (see log); use NJ-QA.cmd' } }
+  }
 }
 # installed browsers and the machine default, for Settings (NJ-QA.exe reads the registry and writes LOCAL\browsers.json)
 if (-not $Check -and (Test-Path $exe)) {
@@ -486,7 +501,7 @@ Write-Host ("Summary: {0} done, {1} already fine, {2} need attention, {3} would 
 if ($Check) { Write-Host "Check mode: nothing was changed. Lines marked 'would:' are what a real run does." }
 # /quiet (after an update): these steps prove the new version works; one failing makes the updater roll back
 if ($Quiet) {
-  $critical = 'first run', 'hub build stamp', 'env.js', 'MCP self-test', 'nj-qa self-test', 'NJ-QA.exe'
+  $critical = 'engine packages', 'first run', 'hub build stamp', 'env.js', 'MCP self-test', 'nj-qa self-test', 'NJ-QA.exe'
   $bad = @($Rows | Where-Object { $_.State -eq 'warn' -and $critical -contains $_.Step -and $_.Text -notlike 'skipped*' -and $_.Text -notlike 'csc.exe*' })
   foreach ($rr in $bad) { Write-Host ("QUIET-FAIL {0}: {1}" -f $rr.Step, $rr.Text) }
   exit $(if ($bad.Count) { 1 } else { 0 })

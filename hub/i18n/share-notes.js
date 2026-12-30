@@ -2,6 +2,9 @@
 (function (N) {
   'use strict';
   N.shareNotes = [
+    { v: '3.0.2', date: '2026-12-30',
+      ar: ['نسخة جديدة من NJ-QA: ‏3.0.2', '', 'إذا حذف برنامج تنظيف ملفات تحتاجها الأداة، يعيدها التحديث وحده ثم يكمل.', 'برنامج NJ-QA نفسه يتجدد حتى لو كان مفتوحاً وقت التحديث.'].join('\n'),
+      en: ['New NJ-QA version: 3.0.2', '', 'If a cleaning program removed files NJ-QA needs, the update puts them back by itself and carries on.', 'The NJ-QA program itself is renewed even when it is open during the update.'].join('\n') },
     { v: '3.0.1', date: '2026-12-30',
       ar: ['نسخة جديدة من NJ-QA: ‏3.0.1', '', 'إذا توقف الاتصال، يظهر ذلك باللون الأحمر دائماً ولا تبقى الشاشة وكأنها ما زالت تتصل.', 'تغيير المظهر ثم اللغة مباشرة يعمل بسلاسة.'].join('\n'),
       en: ['New NJ-QA version: 3.0.1', '', 'When the connection stops, the screen always says so in red and no longer looks as if it is still connecting.', 'Changing the theme and then the language right away works cleanly.'].join('\n') },
