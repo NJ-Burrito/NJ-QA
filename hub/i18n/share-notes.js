@@ -2,6 +2,9 @@
 (function (N) {
   'use strict';
   N.shareNotes = [
+    { v: '3.0.5', date: '2026-12-30',
+      ar: ['نسخة جديدة من NJ-QA: ‏3.0.5', '', 'نسخ الفرق التي فيها محرك فحص تأخذ إصلاحاته مع التحديث.', 'الملف الذي عدّلته على جهازك يبقى كما هو.'].join('\n'),
+      en: ['New NJ-QA version: 3.0.5', '', 'Team copies that hold a test engine get its fixes with the update.', 'A file you edited on your computer stays as it is.'].join('\n') },
     { v: '3.0.4', date: '2026-12-30',
       ar: ['نسخة جديدة من NJ-QA: ‏3.0.4', '', 'نسخة واحدة للجميع: الفرق وغيرها تحدّث من المكان نفسه.', 'إذا كُتب اسم المديرية بشكل مختلف، تبقى خدماتها في مجموعة واحدة.', 'إذا حُذف برنامج تحتاجه الأداة، يكتشفه الإعداد ويعيده.', 'لا تُنشر مراجعة مبنية على تقرير قديم.'].join('\n'),
       en: ['New NJ-QA version: 3.0.4', '', 'One version for everyone: teams and everybody else update from the same place.', 'One directorate stays one group, however its name is written.', 'If a program NJ-QA needs was deleted, setup notices and puts it back.', 'A review built from an old report cannot be published.'].join('\n') },

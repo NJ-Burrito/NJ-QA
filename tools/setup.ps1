@@ -466,6 +466,9 @@ else {
     if ($code -ne 0 -or -not $fi -or -not $fi.ok) { Row 'warn' 'folder icons' 'node mcp\cli.mjs folder-icons failed: see log'; Log $rr }
     elseif ($fi.skipped -eq 'default') { Row 'skip' 'folder icons' 'left at the Windows default (Settings -> Folder icons -> Apply to bring the custom ones back)' }
     else { Row 'ok' 'folder icons' ("{0} folders + data folder ({1} rewritten)" -f $fi.folders, $fi.changed) }
+    # the test engine's shared files: a public package carries them beside the engine, because a team copy already holds them (tools\engine-share.mjs)
+    $es = Run-Quiet $nodeRun @((Join-Path $HomeDir 'tools\engine-share.mjs')); $code = $script:LastCode; Log "engine share: $es"
+    if ($code -ne 0) { Row 'warn' 'engine files' 'node tools\engine-share.mjs failed: see log' }
     # hub\build.js: the hash an open hub compares on its heartbeat to offer «Update ready — reload» (tools\stamp-hub.mjs)
     $rr = Run-Quiet $nodeRun @((Join-Path $HomeDir 'tools\stamp-hub.mjs')); $code = $script:LastCode
     $st = $null; try { $st = $rr | ConvertFrom-Json } catch {}
