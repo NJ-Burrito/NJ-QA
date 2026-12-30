@@ -8,7 +8,7 @@ frontmatter). Standard library only, so a hook starts fast and fails the same wa
  * quote_problems   «quoted on-screen text» a review cites must exist in something an agent actually wrote
  * decide            the hook's whole decision as one pure function (Jira, Azure and mail secrets and writes are the director's only)
 """
-import datetime as dt, hashlib, json, os, pathlib, posixpath, re, struct, tempfile, zlib
+import datetime as dt, hashlib, json, os, pathlib, posixpath, re, struct, sys, tempfile, zlib
 from leases import LEASE_GRACE_MIN
 
 # ---------------------------------------------------------------- tamper scan (objection 2, T2)
@@ -446,3 +446,18 @@ def decide(event, role, now=None, agent=None):
             if tool == "Agent":
                 return _deny(f"{why}: no new agents")
     return {"deny": False}
+
+
+def scan_paths(paths):
+    """`guards.py --scan <file|folder> ...` (engine/tools/live.ts, before it runs a command file): the lines report-check would refuse later."""
+    out = []
+    for p in map(pathlib.Path, paths):
+        for f in sorted(p.rglob("*")) if p.is_dir() else [p]:
+            if f.is_file() and f.suffix in (".ts", ".mjs", ".js", ".cjs") and "node_modules" not in f.parts:
+                out += [f"{f.as_posix()}:{n} ({sign})" for n, sign in scan_text(f.read_text(encoding="utf-8", errors="ignore"))]
+    return out
+
+
+if __name__ == "__main__" and sys.argv[1:2] == ["--scan"]:
+    sys.stdout.reconfigure(encoding="utf-8")
+    print("\n".join(scan_paths(sys.argv[2:])))

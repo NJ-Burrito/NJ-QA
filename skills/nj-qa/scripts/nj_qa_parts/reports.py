@@ -251,7 +251,7 @@ def publish(run, thumbs=True):
         log(run, ev="review-blocked", problems=["review.json is missing"])
         return False, ["review.json is missing"]
     tamper_scan(run)
-    problems = review_problems(read_json(rp, None), run) + branch_problems(run) + qa_crew.judge_problems(run, sys.modules[__name__])
+    problems = stale_problems(read_json(rp, None) or {}, run) + review_problems(read_json(rp, None), run) + branch_problems(run) + qa_crew.judge_problems(run, sys.modules[__name__])
     if problems:
         log(run, ev="review-blocked", problems=problems)
         return False, problems

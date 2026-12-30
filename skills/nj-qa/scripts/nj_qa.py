@@ -107,7 +107,7 @@ usage: python -X utf8 nj_qa.py <cmd> --run SERVICE_RUN_DIR [...]
   service-record --host H     the one test host a security pass may touch -> service.json (production-looking and link-local hosts refused)
   security-pass --url U [--agent Awn]     passive only: headers, cookies, TLS, commonly exposed files -> reports/<agent>/report.json (switch ON + recorded host)
 """
-import argparse, datetime as dt, filecmp, json, os, pathlib, re, shutil, subprocess, sys
+import argparse, datetime as dt, filecmp, hashlib, json, os, pathlib, re, shutil, subprocess, sys
 NOWIN = 0x08000000 if __import__('os').name == 'nt' else 0  # CREATE_NO_WINDOW: no console window pops up
 import evidence_name  # evidence names are Arabic <issue>-<service>-<date>-<HH.MM>
 import lessons_store as ls  # NJ-QA 2: lessons that outlive one run (durable store in the DATA folder)

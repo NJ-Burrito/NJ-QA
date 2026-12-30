@@ -104,6 +104,7 @@ export async function watch({ run, batch = 1, session, services, once = false })
     if (finished) return;
     try {
       const tg = readToasted();
+      batchDoc = readJson(batchFile, null) || batchDoc;   // a service added to the batch while it runs is watched too
       monitorWork();
       try { if (plaintextSecrets()) protectLocal(); } catch { /* F-09: the next tick tries again */ }
       // every run, unchanged ones skipped by signature (a run started without its own Batch Monitor never reached «المراجعة»

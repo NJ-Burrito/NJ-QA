@@ -176,7 +176,9 @@ const nextId = (doc, prefix) => {
   let n = 1; while (used.has(`${prefix}-${n}`)) n++;
   return `${prefix}-${n}`;
 };
-const findByName = (list, name) => list.find((x) => x.name === name.trim() || x.id === name.trim());
+// Exact first, then the folded name: another spelling of a project or a group files into the one that exists.
+const sameName = (a, b) => fold(a).toLowerCase() === fold(b).toLowerCase();
+const findByName = (list, name) => list.find((x) => x.name === name.trim() || x.id === name.trim()) || list.find((x) => sameName(x.name, name));
 
 /**
  * set_hierarchy. Two forms:
@@ -194,6 +196,12 @@ export function setHierarchy(input = {}) {
   if (!key) throw new HierarchyError('bad_input', 'give either hierarchy, or key with group');
   if (!('group' in input)) throw new HierarchyError('bad_input', 'group is required (a name or id, or null for Ungrouped)');
   const doc = JSON.parse(JSON.stringify(readHierarchy() || { v: 1, projects: [] }));
+  const own = directorateOf(input.name_ar || doc.names?.[key]);
+  if (input.group === 'auto') {
+    const w = where(doc, key);
+    if (w || !own) return { ok: true, key, project: w?.project.name ?? null, group: w?.group.name ?? null, ...summary(doc) };
+    input = { ...input, group: own };
+  }
   for (const p of doc.projects) for (const g of p.groups) g.services = g.services.filter((k) => k !== key);
   let placed = null;
   if (input.group != null) {
@@ -210,6 +218,8 @@ export function setHierarchy(input = {}) {
       proj = doc.projects.length === 1 ? doc.projects[0] : findByName(doc.projects, 'DEMO');
       if (!proj) doc.projects.push((proj = { id: nextId(doc, 'p'), name: 'DEMO', groups: [] }));
     }
+    // a directorate typed in other words goes to the service's own directorate group, never to a new one
+    if (!grp && own && /^مديرية\s/.test(gname)) grp = findByName(proj.groups, own);
     if (!grp) proj.groups.push((grp = { id: nextId(doc, 'g'), name: gname, services: [] }));
     grp.services.push(key);
     placed = { project: proj.name, group: grp.name };

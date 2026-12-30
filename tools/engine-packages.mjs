@@ -14,6 +14,9 @@ const RECORD = '.njqa-files.json';   // inside node_modules: how many files a pr
 const fits = (list, me) => !list || (!list.includes(`!${me}`) && (list.every((x) => x.startsWith('!')) || list.includes(me)));
 const count = (dir) => fs.readdirSync(dir, { recursive: true, withFileTypes: true }).filter((e) => e.isFile() && e.name !== RECORD).length;
 
+// a package made for one system carries its program (esbuild.exe): a cleaner took only that file and left package.json, so the version alone proved nothing (2026-12-30)
+const hollow = (dir) => !fs.readdirSync(dir, { recursive: true }).some((f) => /\.(exe|node|dll)$/i.test(String(f)));
+
 /** What is wrong with <engine>/node_modules; '' = every package the lock file wants on this computer is there, at its version, with its files. */
 export function problem(engine, modules = path.join(engine, 'node_modules')) {
   const lock = readJson(path.join(engine, 'package-lock.json'), null)?.packages;
@@ -21,6 +24,8 @@ export function problem(engine, modules = path.join(engine, 'node_modules')) {
   const bad = Object.entries(lock).filter(([rel, p]) => rel && !p.link && fits(p.os, process.platform) && fits(p.cpu, process.arch)
     && readJson(path.join(modules, path.relative('node_modules', rel), 'package.json'), null)?.version !== p.version).map(([rel]) => rel.replace(/^node_modules\//, ''));
   if (bad.length) return `${bad.length} package(s) missing or another version (${bad.slice(0, 3).join(', ')}${bad.length > 3 ? ', …' : ''})`;
+  const empty = process.platform === 'win32' ? Object.entries(lock).filter(([rel, p]) => rel && !p.link && p.os && fits(p.os, process.platform) && fits(p.cpu, process.arch) && hollow(path.join(modules, path.relative('node_modules', rel)))) : [];
+  if (empty.length) return `the program is missing from ${empty.map(([rel]) => rel.replace(/^node_modules\//, '')).join(', ')}`;
   const want = readJson(path.join(modules, RECORD), null)?.files;   // none: installed by npm itself, before this check existed
   const have = want ? count(modules) : 0;
   return want && have < want ? `${want - have} file(s) missing` : '';

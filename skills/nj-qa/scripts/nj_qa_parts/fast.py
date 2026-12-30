@@ -164,6 +164,10 @@ def fast_setup(run, keys, service_from=None, by="director"):
         (run / "harvest" / "user.md").write_text(f"<!-- not harvested (fast mode, {by}, {now().date().isoformat()}) -->\n# Screens: not harvested\nNo earlier harvest of this service was found; read the screens live.\n", encoding="utf-8")
         (run / "navigation.md").write_text("# No earlier run of this service: read the form and the desks live; write what you learn below.\n", encoding="utf-8")
     (run / "shared-requests.md").write_text("# Shared requests\n", encoding="utf-8")
+    try:
+        name_service(run)
+    except (OSError, subprocess.SubprocessError):
+        pass
     log(run, ev="fast-setup", keys=keys, harvest=harvest_state(run))
     write_fast_state(run)
     return []
@@ -176,6 +180,31 @@ def fast_escalate(run, reason):
     write_json(run / "mode.json", {**mj, "leader_required": True, "leader_reason": reason})
     log(run, ev="fast-escalated", reason=reason)
     write_fast_state(run)
+
+
+def report_stamp(run, agent):
+    """sha1 of an agent's report.json: review.json keeps it, publish compares it."""
+    f = pathlib.Path(run) / "reports" / agent / "report.json"
+    return hashlib.sha1(f.read_bytes()).hexdigest() if f.is_file() else ""
+
+
+def stale_problems(rv, run):
+    """The tester swapped two pictures after the review was built and a ticket was closed with the old ones."""
+    return [f"reports/{a}/report.json changed after the review was built: run `review-from-report --force` and set the decisions again" for a, h in (rv.get("built_from") or {}).items() if report_stamp(run, a) != h]
+
+
+def name_service(run):
+    """A new run has no service.json, so the hub showed the key and left it Ungrouped: take the name from the ticket's «...» and file it under its directorate."""
+    run = pathlib.Path(run)
+    if not _service_name(run):
+        summary = ((read_json(run / "raw" / f"{run.name}.json", {}) or {}).get("fields") or {}).get("summary") or ""
+        m = re.search(r"«([^«»]{6,})»", summary)
+        if m:
+            write_json(run / "service.json", {**(read_json(run / "service.json", {}) or {}), "name_ar": m.group(1).strip()})
+    name, cli = _service_name(run), pathlib.Path(__file__).resolve().parents[3] / "mcp" / "cli.mjs"
+    if name and cli.is_file() and data_of(run):
+        subprocess.run(["node", str(cli), "set_hierarchy", "--json", json.dumps({"key": run.name, "group": "auto", "name_ar": name}, ensure_ascii=False)],
+                       capture_output=True, timeout=30, env={**os.environ, "NJQA_DATA": str(data_of(run))})  # the hub's tree is a convenience: a failure never stops the setup
 
 
 def review_from_report(run, agents, leader_notes=None, force=False):
@@ -257,7 +286,10 @@ def review_from_report(run, agents, leader_notes=None, force=False):
                              "expected": f.get("expected", ""), "evidence": [ev(rp, e) for e in f.get("evidence") or []], "class": f.get("class") or "defect", "found_while": f.get("found_while"),
                              "leader": {"decision": "pending", "why": ""}, "draft": None})
         for t in rep.get("unlisted_observations") or []:
-            findings.append({"id": f"F{len(findings) + 1}", "title": str(t)[:80], "screen": "", "agent": agent, "seen": str(t), "expected": "", "evidence": [], "class": "defect",
+            t = t if isinstance(t, dict) else {"seen": str(t)}  # testers write a line or {screen, seen, evidence}; the dict was printed raw as the title (2026-12-30)
+            seen = str(t.get("seen") or t.get("text") or t.get("title") or "")
+            findings.append({"id": f"F{len(findings) + 1}", "title": str(t.get("title") or seen)[:80], "screen": t.get("screen", ""), "agent": agent, "seen": seen, "expected": t.get("expected", ""),
+                             "evidence": [ev(rp, e) for e in t.get("evidence") or []], "class": "defect",
                              "leader": {"decision": "pending", "why": ""}, "draft": None})
     order = list(plan)
     out = sorted(by_id.values(), key=lambda x: order.index(x["id"]))  # the plan's order, whichever report a note came from
@@ -265,6 +297,7 @@ def review_from_report(run, agents, leader_notes=None, force=False):
     svc = read_json(run / "service.json", {}) or {}
     codes = sorted(_codes_of(run))
     write_json(run / "review.json", {"v": 1, "run": run.parent.name, "service": {"key": run.name, "name_ar": _service_name(run), "code": svc.get("code") or (codes[0] if codes else ""), "task": "notes"},
+                                     "built_from": {a: report_stamp(run, a) for a in agents},  # its own line: team and public word the next one differently, and every team copy must be able to merge this file
                                      "state": "draft", "label": "", "build": build, "notes": out, "findings": findings, "tickets": []})
     log(run, ev="review-built", agent=",".join(agents), notes=len(out), findings=len(findings))
     return [], len(out)
