@@ -144,7 +144,7 @@
     info: function () { return { state: st.state, port: st.port, error: st.error }; },
     up: function () { return st.state === 'up'; },
     link: function () { return st.state === 'up' ? 'up' : st.downAt && Date.now() - st.downAt > GRACE_MS ? 'down' : 'wait'; },
-    downFor: function () { return st.downAt ? Date.now() - st.downAt : 0; },
+    downFor: function () { return st.downAt ? Math.max(1, Date.now() - st.downAt) : 0; },   /* never 0 while down: a paint in the very millisecond of the drop read 0 as «not down», set no timer, and the chip and the banner stayed on «wait» */
     grace: GRACE_MS,
     call: call,
     errText: function (e) { return (N.i18n.lang === 'ar' && e && e.message_ar) || (e && e.message) || ''; },   /* the error's text in the page language */

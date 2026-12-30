@@ -95,7 +95,7 @@
 .work__type { font-weight: 500; }
 .work__chip { white-space: nowrap; }
 .work__faces { display: inline-flex; flex-wrap: wrap; align-items: flex-start; gap: var(--sp-2) var(--sp-3); }
-.work__face { display: inline-grid; line-height: 0; border-radius: 50%; }
+.work__face { display: inline-grid; line-height: 0; }
 .work__crew-l { color: var(--muted); font-size: var(--fs-body); }
 .work__need { font-weight: 700; color: var(--st-blocked-ink); }
 .work__walls.is-on { font-weight: 700; color: var(--st-wall-ink, var(--st-not-fixed-ink)); }

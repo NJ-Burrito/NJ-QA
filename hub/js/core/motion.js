@@ -29,7 +29,7 @@
      cross-fade (240 ms). Both are CSS on ::view-transition-new(root) (brand/motion.css, html[data-vt]); this code only sets the
      origin. Reduced motion: instant. No View Transitions: the theme eases colours for 280 ms, the language is instant. A second
      press mid-way skips the first (the browser ends it) and starts again from where the page is. */
-  var swapId = 0;
+  var swapId = 0, fadeTimer = 0;
   function swap(apply0, mode, from, commit) {
     var id = ++swapId;
     var apply = commit ? function () { commit(); apply0(); } : apply0;   /* commit: the segmented control's own state, inside the transition (dom.seg `late`) */
@@ -39,7 +39,7 @@
       root.classList.remove('theme-switching'); root.removeAttribute('data-vt');
     }); }); };
     if (!reduce && !document.startViewTransition) {   /* fallback: eased colours only (theme), then removed */
-      if (mode !== 'fade-lang') { root.classList.add('theme-fade'); setTimeout(function () { if (id === swapId) root.classList.remove('theme-fade'); }, 320); }
+      if (mode !== 'fade-lang') { root.classList.add('theme-fade'); clearTimeout(fadeTimer); fadeTimer = setTimeout(function () { root.classList.remove('theme-fade'); }, 320); }   /* its own timer: a language press right after the theme took swapId and left the class on for good */
       apply(); return;
     }
     root.classList.add('theme-switching');
